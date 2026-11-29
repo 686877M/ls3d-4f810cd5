@@ -3,9 +3,9 @@
    (2) adds each culvert in MSITE.culv as a facility of the "Culverts" group, from its drawn outline or a small marker;
    (3) shows the revision line (letter, date, what changed, sources) at the top of the site pane.
    Rows of MSITE.rev.fac: {m: name prefix, yb, h, en, ar, x0,z0,x1,z1 (new footprint), dx,dz (shift)}; with new:true the row is a new facility {m, mar, x0,z0,x1,z1, yb, h, col, en, ar, grp}. Rows of MSITE.culv: {id, type, count, size, L, S, us, ds, xy:[x,y], outline:[x,y,...]|null, text}.
-   Load after c_msite_mass.js and before the site is first built. ====== */
-(function(){ if(typeof MSITE==='undefined'||!MSITE.rev||typeof SPS==='undefined')return;
- const R=MSITE.rev, L=()=>lang==='ar'?1:0;
+   Load after c_msite_mass.js and before the site is first built. revApply() and revBoxDraw() are called again by the revision switch (c_rev_switch.js); SPS0 keeps the facility rows as they were before masses and revision updates. ====== */
+const SPS0=typeof SPS==='undefined'?[]:SPS.slice(0,SPS.length-((typeof MSITE!=='undefined'&&MSITE.masses)||[]).length).map(r=>r.slice());
+function revApply(){ if(typeof MSITE==='undefined'||!MSITE.rev||typeof SPS==='undefined')return; const R=MSITE.rev;
  (R.fac||[]).forEach(u=>{ if(u.new){ SPS.push([u.m,u.mar||u.m,u.x0,u.z0,u.x1,u.z1,u.yb||0,u.h||1,u.col||0x8d6e63,u.en||'',u.ar||'',u.grp||'tank',0]); return; }
   const s=SPS.find(r=>String(r[0]).indexOf(u.m)===0); if(!s){ console.warn('msite rev: no facility '+u.m); return; }
   if(u.x0!=null){ s[2]=u.x0; s[3]=u.z0; s[4]=u.x1; s[5]=u.z1; } /* footprint from the new drawings */
@@ -18,10 +18,15 @@
   const en=[c.type==='box'?'Box culvert':c.type==='pipe'?'Pipe culvert':'Drainage structure',size,c.L!=null?'L = '+c.L+' m':'',c.S!=null?'S = '+c.S+' %':'',lvl].filter(Boolean).join(', ')+'. From the culverts and channels drawing ('+R.rev+')'+(c.outline?'':'; outline not drawn, marker only')+'.';
   const ar=[c.type==='box'?'عبارة صندوقية':c.type==='pipe'?'عبارة مواسير':'منشأ صرف',size,c.L!=null?'الطول '+c.L+' م':'',c.S!=null?'الميل '+c.S+' %':'',c.us!=null?'منسوب القاع أعلى '+c.us+(c.ds!=null?'، أسفل '+c.ds:''):''].filter(Boolean).join('، ')+'. من لوحة العبارات والقنوات ('+R.rev+')'+(c.outline?'':'؛ المسقط مش مرسوم، علامة بس')+'.';
   SPS.push([c.id+' ('+(c.type==='box'?'box culvert':c.type==='pipe'?'pipe culvert':'structure')+')','العبارة '+c.id,x0,z0,x1,z1,0,.6,0x26c6da,en,ar,'culv',0]); });
+}
+let revBox=null;
+function revBoxDraw(){ if(!revBox)return; const R=MSITE.rev, L=()=>lang==='ar'?1:0;
+ if(!R){ revBox.replaceChildren(el('b',{text:b2('Revision A · earlier drawings (archived)','المراجعة A · اللوح القديمة (مؤرشفة)')}),el('div',{text:b2('Base map, storm network and tanks as before the Rev B drawings. Levels on the real datum.','الخريطة وشبكة المطر والخزانات زي ما كانت قبل لوح Rev B. المناسيب على المنسوب الحقيقي.')})); return; }
+revBox.replaceChildren(el('b',{text:b2('Revision '+R.rev+' · '+R.date,'المراجعة '+R.rev+' · '+R.date)}),el('div',{text:R.note[L()]}),
+   ...(R.changes||[]).map(c=>el('div',{text:'• '+c[L()]})),el('details',{},el('summary',{text:b2('Sources','المصادر')+' ('+(R.sources||[]).length+')'}),...(R.sources||[]).map(s=>el('div',{text:s}))));
+}
+(function(){ revApply();
  try{ if(typeof spGrpName!=='undefined')spGrpName.culv=['Culverts','العبارات']; SP.grp.culv=1; }catch(e){} /* masses are drawn only when their group is on */
- if(typeof pSite!=='undefined'&&pSite){ const box=el('div',{class:'small',style:'margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px'});
-  const draw=()=>{ box.replaceChildren(el('b',{text:b2('Revision '+R.rev+' · '+R.date,'المراجعة '+R.rev+' · '+R.date)}),el('div',{text:R.note[L()]}),
-   ...(R.changes||[]).map(c=>el('div',{text:'• '+c[L()]})),el('details',{},el('summary',{text:b2('Sources','المصادر')+' ('+(R.sources||[]).length+')'}),...(R.sources||[]).map(s=>el('div',{text:s})))); };
-  draw(); pSite.insertBefore(box,pSite.children[1]||null); }
- try{ XDESC.ms_rev=['Site revision: what changed and the drawings it came from','مراجعة الموقع: إيه اللي اتغير ومن أنهي لوحات']; XCMD('ms_rev','info','Site revision','مراجعة الموقع',()=>{ try{ xpane('site')(); }catch(e){} xSt(b2('Revision ','المراجعة ')+R.rev+' · '+R.date); }); }catch(e){}
+ if(typeof pSite!=='undefined'&&pSite){ revBox=el('div',{class:'small',style:'margin:6px 0;padding:6px 8px;border:1px solid var(--line);border-radius:8px'}); revBoxDraw(); pSite.insertBefore(revBox,pSite.children[1]||null); }
+ try{ XDESC.ms_rev=['Site revision: what changed and the drawings it came from','مراجعة الموقع: إيه اللي اتغير ومن أنهي لوحات']; XCMD('ms_rev','info','Site revision','مراجعة الموقع',()=>{ try{ xpane('site')(); }catch(e){} const R=MSITE.rev; xSt(b2('Revision ','المراجعة ')+(R?R.rev+' · '+R.date:'A')); }); }catch(e){}
 })();

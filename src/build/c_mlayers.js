@@ -27,7 +27,7 @@ function mlyApply(){ try{ if(typeof MSITE==='undefined'||!MSITE.lay)return; scen
   if(!o.userData.mlyH){ const h=base.clone(); h.visible=false; o.userData.mlyH=h; }
   o.geometry.clearGroups(); L.forEach(r=>o.geometry.addGroup(r[1]*2,r[2]*2,hid(r)?1:0)); o.material=[base,o.userData.mlyH]; });
   (MLY.dashObjs||[]).concat(MLY.wideObjs||[]).forEach(d=>{ d.material.visible=!MLY.off[d.userData.mk+'|'+d.userData.mlyL]; }); }catch(e){ console.warn('mly',e); } }
-(function(){ if(typeof MSITE==='undefined'||!MSITE.lay||typeof pSite==='undefined'||!pSite)return;
+function mlyPane(){ const old=mlyPane.box; mlyPane.box=null; if(typeof MSITE==='undefined'||!MSITE.lay||typeof pSite==='undefined'||!pSite){ if(old)old.remove(); return; } /* run again by the revision switch: the new box takes the old one's place */
  const CN={road:['Roads','الطرق'],redge:['Road edges','حواف الطرق'],curb:['Curbs','البردورات'],fence:['Fences','الأسوار'],bldg:['Buildings','المباني'],struc:['Structure','الإنشائي'],mark:['Markings','العلامات'],sew:['Sewer','الصرف'],storm:['Storm','المطر'],mech:['Mechanical','الميكانيكا'],plumb:['Plumbing','السباكة'],topo:['Topography','الطبوغرافيا'],misc:['Other','أخرى']};
  const box=el('details',{style:'margin:10px 0'},el('summary',{style:'cursor:pointer;font-weight:600',text:b2('Drawing layers (names as drawn)','طبقات اللوحة (بأسمائها زي اللوحة)')+'  '+Object.keys(MSITE.lay).reduce((a,k)=>a+MSITE.lay[k].length,0)}));
  Object.keys(MSITE.lay).forEach(k=>{ const L=MSITE.lay[k], cks=[]; const d=el('details',{style:'margin:3px 0 3px 10px'}); const all=el('input',{type:'checkbox',checked:'',title:b2('All layers of this group','كل طبقات المجموعة'),onclick:e=>e.stopPropagation(),onchange:e=>{ L.forEach(r=>{ if(e.target.checked)delete MLY.off[k+'|'+r[0]]; else MLY.off[k+'|'+r[0]]=1; }); cks.forEach(c=>{c.checked=e.target.checked;}); mlyApply(); }});
@@ -41,6 +41,7 @@ function mlyApply(){ try{ if(typeof MSITE==='undefined'||!MSITE.lay)return; scen
   // layers frozen or off in the drawing start hidden, as drawn; the colours and this state apply once the site is built
   Object.keys(MSITE.lay).forEach(k=>MSITE.lay[k].forEach(r=>{ if(r[4])MLY.off[k+'|'+r[0]]=1; }));
   let n=0; const t=setInterval(()=>{ n++; if(n>60){clearInterval(t);return;} try{ if(!SP.built)return; clearInterval(t); mlyColors(true); mlyDashes(true); mlyWide(true); }catch(e){} },500); }
- pSite.appendChild(box);
+ if(old)old.replaceWith(box); else pSite.appendChild(box); mlyPane.box=box;
  try{ TOXAPI.siteLayer=(name,on)=>{ let n=0; Object.keys(MSITE.lay).forEach(k=>MSITE.lay[k].forEach(r=>{ if(r[0].toLowerCase()===String(name).toLowerCase()){ n++; if(on)delete MLY.off[k+'|'+r[0]]; else MLY.off[k+'|'+r[0]]=1; } })); mlyApply(); return n; }; }catch(e){}
-})();
+}
+mlyPane();
