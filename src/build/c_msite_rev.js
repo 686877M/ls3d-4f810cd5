@@ -2,11 +2,14 @@
    (1) applies its facility updates to SPS (base level, height, notes from new drawings and calculations), matched by name prefix;
    (2) adds each culvert in MSITE.culv as a facility of the "Culverts" group, from its drawn outline or a small marker;
    (3) shows the revision line (letter, date, what changed, sources) at the top of the site pane.
-   Rows of MSITE.rev.fac: {m: name prefix, yb, h, en, ar}. Rows of MSITE.culv: {id, type, count, size, L, S, us, ds, xy:[x,y], outline:[x,y,...]|null, text}.
+   Rows of MSITE.rev.fac: {m: name prefix, yb, h, en, ar, x0,z0,x1,z1 (new footprint), dx,dz (shift)}; with new:true the row is a new facility {m, mar, x0,z0,x1,z1, yb, h, col, en, ar, grp}. Rows of MSITE.culv: {id, type, count, size, L, S, us, ds, xy:[x,y], outline:[x,y,...]|null, text}.
    Load after c_msite_mass.js and before the site is first built. ====== */
 (function(){ if(typeof MSITE==='undefined'||!MSITE.rev||typeof SPS==='undefined')return;
  const R=MSITE.rev, L=()=>lang==='ar'?1:0;
- (R.fac||[]).forEach(u=>{ const s=SPS.find(r=>String(r[0]).indexOf(u.m)===0); if(!s){ console.warn('msite rev: no facility '+u.m); return; }
+ (R.fac||[]).forEach(u=>{ if(u.new){ SPS.push([u.m,u.mar||u.m,u.x0,u.z0,u.x1,u.z1,u.yb||0,u.h||1,u.col||0x8d6e63,u.en||'',u.ar||'',u.grp||'tank',0]); return; }
+  const s=SPS.find(r=>String(r[0]).indexOf(u.m)===0); if(!s){ console.warn('msite rev: no facility '+u.m); return; }
+  if(u.x0!=null){ s[2]=u.x0; s[3]=u.z0; s[4]=u.x1; s[5]=u.z1; } /* footprint from the new drawings */
+  if(u.dx||u.dz){ s[2]+=u.dx||0; s[4]+=u.dx||0; s[3]+=u.dz||0; s[5]+=u.dz||0; } /* move a group of parts together */
   if(u.yb!=null)s[6]=u.yb; if(u.h!=null)s[7]=u.h; if(u.en)s[9]=u.en; if(u.ar)s[10]=u.ar; });
  (MSITE.culv||[]).forEach(c=>{ let x0,z0,x1,z1;
   if(c.outline&&c.outline.length>=6){ const xs=c.outline.filter((v,i)=>i%2===0), zs=c.outline.filter((v,i)=>i%2===1); x0=Math.min(...xs); x1=Math.max(...xs); z0=Math.min(...zs); z1=Math.max(...zs); }
