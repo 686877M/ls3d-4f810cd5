@@ -101,18 +101,18 @@ function clxRun(){ const R=[], add=(item,a,b,x,z,type,meas,req,fix)=>R.push([R.l
  const C={add,P:clxPipes(),F:SPS.filter(s=>(s[11]==='bldg'||s[11]==='tank'||s[11]==='pit'||s[11]==='equip'||s[11]==='pad')&&!/shade/i.test(s[0])).map(clxRect),CU:SPS.filter(s=>s[11]==='culv').map(clxRect)};
  CLX.CHECKS.forEach(([n,f])=>{ try{ f(C); }catch(e){ console.warn('clash check '+n,e); } }); return R; }
 const CLXH=[['No.','م'],['Item type','نوع العنصر'],['Code A','كود أ'],['Code B','كود ب'],['x (m)','x (م)'],['y (m)','y (م)'],['Plan code','كود البلان'],['Clash or issue type','نوع التعارض أو الملاحظة'],['Measured','المقاس'],['Required (clause)','المطلوب (البند)'],['Suggested fix','الحل المقترح']];
-const clxTitle=()=>'PRELIMINARY DETECTION · Rev '+SRV.cur+' · roads and utilities drawings not included yet';
-function clxFrame(r){ try{ if(!SP.on){ SP.master=true; spShow(true); } tw=null; const gy=G?G.GY:0, x=r[4], z=r[5];
+const clxTitle=()=>'PRELIMINARY DETECTION · '+revLbl(SRV.cur)+' · roads and utilities drawings not included yet';
+function clxFrame(r){ try{ if(!SP.on){ SP.master=true; spShow(true); } tw=null; const gy=G?G.GY:0, x=r[4]+SPOFF.x, z=r[5]+SPOFF.z; /* site frame to scene */
  if(!CLX.mk){ CLX.mk=new T.Mesh(new T.SphereGeometry(1.2,16,12),new T.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.8,depthTest:false})); CLX.mk.renderOrder=9; scene.add(CLX.mk); }
  CLX.mk.position.set(x,gy-1,z); CLX.mk.visible=true; controls.target.set(x,gy-1,z); camera.position.set(x+18,gy+14,z-18); controls.update(); xSt(b2('Item ','بند ')+r[0]+': '+r[7]+' · '+r[2]+' / '+r[3]); }catch(e){ console.warn('clash frame',e); } }
 function clxBox(){ const box=el('details',{class:'clx',style:'margin:8px 0'}), sum=el('summary',{style:'cursor:pointer;font-weight:600',text:b2('Clash report (preliminary)','تقرير التعارضات (مبدئي)')}), body=el('div'); box.append(sum,body);
  const draw=()=>{ const t0=performance.now(); CLX.rows=CLX.rows||clxRun(); const R=CLX.rows, by={}; R.forEach(r=>{ const k=r[1]+' · '+r[7]; by[k]=(by[k]||0)+1; });
   const sel=el('select',{onchange:()=>fill()},el('option',{value:'',text:b2('All','الكل')+' ('+R.length+')'}),...Object.keys(by).sort().map(k=>el('option',{value:k,text:k+' ('+by[k]+')'}))), hold=el('div');
   const fill=()=>hold.replaceChildren(rvTable(CLXH,R.filter(r=>!sel.value||r[1]+' · '+r[7]===sel.value),r=>clxFrame(r)));
-  sum.textContent=b2('Clash report (preliminary)','تقرير التعارضات (مبدئي)')+' · Rev '+SRV.cur+'  '+R.length;
-  body.replaceChildren(el('div',{class:'clxpre',style:'font-weight:700;color:#ff9100;margin:4px 0',text:b2(clxTitle(),'كشف مبدئي · Rev '+SRV.cur+' · لوح الطرق واليوتيليتي لسه ما دخلتش')}),
+  sum.textContent=b2('Clash report (preliminary)','تقرير التعارضات (مبدئي)')+' · '+revLbl(SRV.cur)+'  '+R.length;
+  body.replaceChildren(el('div',{class:'clxpre',style:'font-weight:700;color:#ff9100;margin:4px 0',text:b2(clxTitle(),'كشف مبدئي · '+revLbl(SRV.cur)+' · لوح الطرق واليوتيليتي لسه ما دخلتش')}),
    el('div',{class:'small',text:b2('Saudi Building Code clauses where SBC gives a value (SBC 701 plumbing, SBC 801 fire to NFPA 24); otherwise the common-practice value is named. Water and fire pipes have no depth in the model: their crown is taken 1.0 m below ground. Plan code: 100 m squares from the site corner, letters along x, numbers along y. Click a row to see it in 3D. ','بنود الكود السعودي لما يكون فيه قيمة (SBC 701 سباكة، SBC 801 حريق لـ NFPA 24)؛ غير كده القيمة المعتادة مكتوبة. مواسير المياه والحريق مالهاش عمق في الموديل: الراس متاخد 1.0 م تحت الأرض. كود البلان: مربعات 100 م من ركن الموقع، حروف على x وأرقام على y. دوس على سطر يوريك مكانه 3D. ')+Math.round(performance.now()-t0)+' ms'}),
-   el('div',{style:'display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap'},sel,el('button',{text:'CSV',onclick:()=>out('site_clash_report_rev'+SRV.cur+'.csv',clxCsv(R))}),el('button',{text:b2('Rerun','إعادة الفحص'),onclick:()=>CLX.redraw()})),hold); fill(); };
+   el('div',{style:'display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap'},sel,el('button',{text:'CSV',onclick:()=>out('site_clash_report_'+revLbl(SRV.cur).replace(' ','')+'.csv',clxCsv(R))}),el('button',{text:b2('Rerun','إعادة الفحص'),onclick:()=>CLX.redraw()})),hold); fill(); };
  box.addEventListener('toggle',()=>{ if(box.open&&!CLX.rows)draw(); }); CLX.redraw=()=>{ CLX.rows=null; if(CLX.mk)CLX.mk.visible=false; body.replaceChildren(); sum.textContent=b2('Clash report (preliminary)','تقرير التعارضات (مبدئي)'); if(box.open)draw(); }; return box; }
 const clxCsv=R=>{ const s=srvCsv(CLXH,R); return '﻿'+clxTitle()+'\r\n'+s.slice(1); };
 (function(){ if(typeof pSite==='undefined'||!pSite||typeof NETS==='undefined'||typeof SPS==='undefined')return;

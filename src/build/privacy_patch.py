@@ -19,7 +19,7 @@ def rep(a, b, n=None, minn=1):
 rep('Lift Station Viewer', 'T.O X')                                   # IFC application + header author
 rep('LiftStation', 'Project')                                        # LiftStation_*.pdf/.dxf/.xlsx/.json, zip entries, .xer/.ifc
 # ---- 2. title block / sheet defaults: shape only ----
-rep("title:'Sewage Lift Station',sheet:'LS-01'", "title:'Sample project (demo)',sheet:'SH-01'", 1)
+rep("title:'Sewage Lift Station',sheet:'LS-01'", "title:'Lift Station & Site Works',sheet:'SH-01'", 1)
 rep("sub:'(Circular Concrete Wet Well)',dwg:'LS-3D-01'", "sub:'',dwg:'DWG-01'", 1)
 rep("proj:'',date:'2026-11-19',fmt:''", "proj:'',date:new Date().toISOString().slice(0,10),fmt:''", 1)
 rep("exported:'2026-11-19'", "exported:new Date().toISOString().slice(0,10)", 1)
@@ -34,8 +34,8 @@ rep("q('Lift Station')", "q('Building')", 1)
 rep("2026-11-19T00:00:00", "1970-01-01T00:00:00", 1)
 # ---- 4. sample project is explicit: card + header strings say 'Sample project' ----
 rep("n:['Sewage lift station','محطة رفع صرف'],title:['Sewage Lift Station','Sewage Lift Station']",
-    "n:['Pump station sample (mechanical)','عيّنة: محطة طلمبات (ميكانيكا)'],title:['Sample project (demo)','مشروع تجريبي (عيّنة)']", 1)
-rep("d('title','Sewage Lift Station: 3D model','محطة طلمبات الصرف: موديل 3D')", "d('title','Sample project: pump station 3D model','مشروع تجريبي: موديل 3D لمحطة طلمبات')", 1)
+    "n:['Pump station sample (mechanical)','عيّنة: محطة طلمبات (ميكانيكا)'],title:['Lift Station & Site Works','محطة الرفع والأعمال الخارجية']", 1)
+rep("d('title','Sewage Lift Station: 3D model','محطة طلمبات الصرف: موديل 3D')", "d('title','Lift station and site works: 3D model','محطة الرفع والأعمال الخارجية: موديل 3D')", 1)
 rep("<title>Lift Station 3D Model</title>", "<title>T.O X</title>", 1)
 rep("b2('Lift Station 3D Model','موديل 3D لمحطة الصرف')", "b2('T.O X','T.O X')", 1)
 rep("project name Sewage Station.", "project name My Project.", 1)
