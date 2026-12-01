@@ -732,7 +732,7 @@ Recommended zero-subscription workflow [E]:
 
 | Item | Fact | Label |
 |---|---|---|
-| IGS stations in Saudi Arabia | Three stations joined in January 2026, operated with GEOSA: Bisha (AS0200SAU), Ar'Ar (NB0100SAU), An Na'ayim (QS0700SAU). RINEX at CDDIS and IGN | [V 58] |
+| IGS stations in Saudi Arabia | Three stations joined in January 2026, operated with GEOSA: Ar'Ar (NB0100SAU), An Na'ayim (QS0700SAU). RINEX at CDDIS and IGN | [V 58] |
 | IGS data access | CDDIS (NASA Earthdata, free login), BKG and IGN mirrors; 30 s daily and hourly files, Hatanaka-compressed RINEX 2 and 3 | [V 58] |
 | Egypt | A paper states that lack of IGS coverage is a major obstacle in Egypt. The Egyptian Survey Authority runs a CORS network over the Nile valley and delta; I found no open access to it | [V 58] |
 | KSA-CORS | 209 stations, registration through GEOSA; reference station coordinates are in GEOSA open data. Whether the correction stream is free was not found | [V 18,47] |

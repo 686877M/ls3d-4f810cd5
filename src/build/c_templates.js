@@ -110,7 +110,7 @@ function tpApply(tp){
 }
 const tpLP=loadProject; loadProject=function(t){ tpLP.apply(this,arguments); let j=null; try{ j=JSON.parse(t); }catch(e){} tpApply(j&&j.tp); };
 /* every R.X / GIS / issues / MOM change is one toolbar-undo entry (CAD + schedule already do it: cadCommit and p6Save call persist -> hiSnap) */
-[['rvChanged'],['gmSave'],['isSave'],['mmSave']].forEach(([n])=>{ const f=eval(n); if(typeof f!=='function')return; const w=function(){ const r=f.apply(this,arguments); try{ hiSnap(); }catch(e){} return r; }; eval(n+'=w'); });
+{ const wrap=f=>function(){ const r=f.apply(this,arguments); try{ hiSnap(); }catch(e){} return r; }; /* CSP-ready, without the eval function */ try{ if(typeof rvChanged==='function')rvChanged=wrap(rvChanged); }catch(e){} try{ if(typeof gmSave==='function')gmSave=wrap(gmSave); }catch(e){} try{ if(typeof isSave==='function')isSave=wrap(isSave); }catch(e){} try{ if(typeof mmSave==='function')mmSave=wrap(mmSave); }catch(e){} }
 
 const tpCleanSh=sh=>{ Object.keys(sh).forEach(k=>{ if(Array.isArray(sh[k])&&/notes|legend|callouts/.test(k))sh[k]=[]; else if(typeof sh[k]==='string'&&k==='notes')sh[k]=''; }); return sh; };
 /* boot: the page constants still hold the sample's title and sheet text, so a clean project must not show them */

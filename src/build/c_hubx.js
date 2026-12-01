@@ -23,7 +23,7 @@ try{ Object.assign(TOXAPI,{addNews:t=>{ HX.news.unshift(String(t).slice(0,200));
 /* leave guard: ask only for main project tabs with real unsaved changes; "do not ask again here" is remembered per tab type. */
 const HXG=['model','draft','survey','sched','office','plant'], XSV={i:null,dirty:false};
 { const _ps=projSave; projSave=function(){ const r=_ps.apply(this,arguments); XSV.dirty=false; return r; }; }
-setTimeout(()=>{ ['rvChanged','hiSnap'].forEach(n=>{ try{ const f=eval(n); eval(n+'=function(){ XSV.dirty=true; return f.apply(this,arguments); }'); }catch(e){} }); },5000);
+setTimeout(()=>{ try{ const f=rvChanged; rvChanged=function(){ XSV.dirty=true; return f.apply(this,arguments); }; }catch(e){} try{ const f=hiSnap; hiSnap=function(){ XSV.dirty=true; return f.apply(this,arguments); }; }catch(e){} /* CSP-ready, without the eval function */ },5000);
 setTimeout(()=>{ try{ if(XSV.i===null)XSV.i=HI.i; }catch(e){} },6000);
 
 try{ RIBSET.hub=['home','ctrl','dc','team','set','ws']; RIBDEF.hub='home'; }catch(e){}

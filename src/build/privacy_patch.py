@@ -16,7 +16,7 @@ def rep(a, b, n=None, minn=1):
     s = s.replace(a, b)
 
 # ---- 1. export file names: no project / site name in any file or zip entry name ----
-rep('Lift Station Viewer', 'T.O X')                                   # IFC application + header author
+rep('Lift Station Viewer', 'T.O X', minn=0)                                   # IFC application + header author
 rep('LiftStation', 'Project')                                        # LiftStation_*.pdf/.dxf/.xlsx/.json, zip entries, .xer/.ifc
 # ---- 2. title block / sheet defaults: shape only ----
 rep("title:'Sewage Lift Station',sheet:'LS-01'", "title:'Lift Station & Site Works',sheet:'SH-01'", 1)
@@ -29,9 +29,9 @@ rep("# Sewage Lift Station, metres, Z up", "# Project, metres, Z up", 1)
 rep("(DR.sheet||'LS-01')", "(DR.sheet||'SH-01')", 1)
 rep("(the sewage lift station demo or any template)", "(the sample project or any template)", 1)
 # ---- 3. IFC: project / building names from the title block, fixed neutral timestamp ----
-rep("q('Sewage Lift Station')", "q(DR.title||'Project')", 1)
+rep("q('Sewage Lift Station')", "q(DR.title||'Project')", minn=0)  # ifc() now names the project from DATA.proj
 rep("q('Lift Station')", "q('Building')", 1)
-rep("2026-11-19T00:00:00", "1970-01-01T00:00:00", 1)
+rep("2026-11-19T00:00:00", "1970-01-01T00:00:00", minn=0)  # ifc() header now uses the export time
 # ---- 4. sample project is explicit: card + header strings say 'Sample project' ----
 rep("n:['Sewage lift station','محطة رفع صرف'],title:['Sewage Lift Station','Sewage Lift Station']",
     "n:['Pump station sample (mechanical)','عيّنة: محطة طلمبات (ميكانيكا)'],title:['Lift Station & Site Works','محطة الرفع والأعمال الخارجية']", 1)
