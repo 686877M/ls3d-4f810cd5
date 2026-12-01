@@ -3139,18 +3139,24 @@ const TANKS3D=[
  {hide:'Potable & firefighting water tank', en:'Potable & firefighting water tank 2500 m3', ar:'خزان المياه والحريق 2500 م³',
   src:['Tank sheet and tank calculation REV 01. Wall lines are the base map (400 mm); the sheet and the calculation say 500 mm. Levels from tank zero (ground); no absolute level on the sheet.','لوحة الخزان وحسابات الخزان REV 01. خطوط الحوائط من الخريطة (400 مم)؛ اللوحة والحسابات بتقول 500 مم. المناسيب من صفر الخزان (الأرض)؛ مفيش منسوب مطلق على اللوحة.'],
   parts:[
-   ['raft',[-6,47.12,27.8,73.32],-5.1,-4.5,'Tank raft: top -4.50, 600 mm, T16@125, add top T16@250','لبشة الخزان: السطح -4.50، 600 مم، T16@125 وإضافي علوي T16@250'],
+   ['raft',[-6,47.12,27.8,73.32],-5.1,-4.5,'Tank raft: top -4.50, 600 mm, T16@125, add top T16@250','لبشة الخزان: السطح -4.50، 600 مم، T16@125 وإضافي علوي T16@250',[-5.5,57.92,-3.5,62.52]],
+   ['raft',[-5.5,59.92,-3.5,60.52],-5.5,-4.5,'Raft under the dividing wall, between the two sumps','اللبشة تحت الحائط الفاصل بين البيارتين'],
+   ['raft',[-5.5,57.92,-3.5,62.52],-6.4,-5.5,'Sump floors: B.L -5.50; underside -6.40 scaled from the section','قاع البيارات: B.L -5.50؛ أسفل اللبشة -6.40 مقاس من القطاع'],
+   ['water',[-5.5,57.92,-3.5,59.92],-5.5,-4.5,'Suction sump, cell 1: 2.0 x 2.0 m, B.L -5.50 (-5.20 at the top of its floor slope). The 1.0 m ramp around it is not drawn','بيارة السحب، خلية 1: 2.0 × 2.0 م، B.L -5.50 (و-5.20 عند أعلى ميل القاع). المنحدر 1.0 م حواليها مش مرسوم'],
+   ['water',[-5.5,60.52,-3.5,62.52],-5.5,-4.5,'Suction sump, cell 2: 2.0 x 2.0 m, B.L -5.50 (-5.20 at the top of its floor slope). The 1.0 m ramp around it is not drawn','بيارة السحب، خلية 2: 2.0 × 2.0 م، B.L -5.50 (و-5.20 عند أعلى ميل القاع). المنحدر 1.0 م حواليها مش مرسوم'],
    ['wall',[-6,47.12,27.8,73.32],-4.5,-.5,'Tank walls, 2 cells 33.0 x 12.5 m clear','حوائط الخزان، خليتين 33.0 × 12.5 م صافي',[-5.6,47.52,27.4,72.92],60.02,60.42],
    ['water',[-5.6,47.52,27.4,60.02],-4.5,-1.5,'Cell 1: water level -1.50, depth 3.00 m. Two cells hold 2475 m3 (2500 stated). Pipe inverts -0.95 / -1.25 / -1.40 / -1.45 / -1.70','خلية 1: منسوب المياه -1.50، العمق 3.00 م. الخليتين 2475 م³ (المذكور 2500). مناسيب المواسير -0.95 / -1.25 / -1.40 / -1.45 / -1.70'],
    ['water',[-5.6,60.42,27.4,72.92],-4.5,-1.5,'Cell 2: water level -1.50, depth 3.00 m','خلية 2: منسوب المياه -1.50، العمق 3.00 م'],
-   ['roof',[-6,47.12,27.8,73.32],-.5,-.15,'Tank roof: -0.15 (taken as top of slab), 350 mm, T16@150, add top T16@300','سقف الخزان: -0.15 (معتبر سطح البلاطة)، 350 مم، T16@150 وإضافي علوي T16@300'],
+   ['roof',[-6,47.12,27.8,73.32],-.5,-.15,'Tank roof: top of slab -0.15 (section), 350 mm, T16@150, add top T16@300','سقف الخزان: سطح البلاطة -0.15 (من القطاع)، 350 مم، T16@150 وإضافي علوي T16@300'],
    ['raft',[-14.39,47.12,-6,71.42],-6.4,-5.8,'Pump room raft: top -5.80, 600 mm, T16@125, add bottom T16@250','لبشة غرفة الطلمبات: السطح -5.80، 600 مم، T16@125 وإضافي سفلي T16@250'],
    ['wall',[-14.39,47.12,-6,71.42],-5.8,-.1,'Pump room walls, 8.0 x 23.6 m clear. Pumps and main pipes are placed from the sheet plan','حوائط غرفة الطلمبات، 8.0 × 23.6 م صافي. الطلمبات والمواسير الرئيسية متسقطة من مسقط اللوحة',[-14,47.47,-6,71.07]],
-   ['roof',[-14.39,47.12,-6,71.42],-.1,.3,'Pump room roof: +0.30 (taken as top of slab), 400 mm, T20@150, add top T20@300','سقف غرفة الطلمبات: +0.30 (معتبر سطح البلاطة)، 400 مم، T20@150 وإضافي علوي T20@300']]},
+   ['roof',[-14.39,47.12,-6,71.42],-.1,.3,'Pump room roof: top of slab +0.30 (section), 400 mm, T20@150, add top T20@300','سقف غرفة الطلمبات: سطح البلاطة +0.30 (من القطاع)، 400 مم، T20@150 وإضافي علوي T20@300']]},
  {en:'Irrigation water tank', ar:'خزان مياه الري',
   src:['Irrigation tank sheet and tank calculation REV 01. Zero = road level (sheet note); no absolute level. Roof levels -0.15 / +0.30 are on the sheet: tank taken as -0.15 and chamber as +0.30, as on the potable tank. Volume at W.L is 502 m3; the sheet title says 400.','لوحة خزان الري وحسابات الخزان REV 01. الصفر = منسوب الطريق (ملاحظة اللوحة)؛ مفيش منسوب مطلق. مناسيب السقف -0.15 / +0.30 على اللوحة: الخزان معتبر -0.15 والغرفة +0.30 زي خزان الشرب. الحجم عند منسوب المياه 502 م³ وعنوان اللوحة 400.'],
   parts:[
-   ['raft',[4.36,17.91,22.16,28.71],-5,-4.5,'Tank raft: top -4.50, 500 mm, T16@125','لبشة الخزان: السطح -4.50، 500 مم، T16@125'],
+   ['raft',[4.36,17.91,22.16,28.71],-5,-4.5,'Tank raft: top -4.50, 500 mm, T16@125','لبشة الخزان: السطح -4.50، 500 مم، T16@125',[4.87,18.41,6.87,20.41]],
+   ['raft',[4.87,18.41,6.87,20.41],-6.3,-5.5,'Sump floor: B.L -5.50; underside -6.30 scaled from the section','قاع البيارة: B.L -5.50؛ أسفل اللبشة -6.30 مقاس من القطاع'],
+   ['water',[4.87,18.41,6.87,20.41],-5.5,-4.5,'Suction sump: 2.0 x 2.0 m, B.L -5.50 (-5.20 at the top of its floor slope). The 1.0 m ramp around it is not drawn','بيارة السحب: 2.0 × 2.0 م، B.L -5.50 (و-5.20 عند أعلى ميل القاع). المنحدر 1.0 م حواليها مش مرسوم'],
    ['wall',[4.36,17.91,22.16,28.71],-4.5,-.45,'Tank walls 400 mm, 17.0 x 10.0 m clear','حوائط الخزان 400 مم، 17.0 × 10.0 م صافي',[4.76,18.31,21.76,28.31]],
    ['water',[4.76,18.31,21.76,28.31],-4.5,-1.55,'Water level -1.55, depth 2.95 m. Pipe inverts -1.25 / -1.45 / -1.70','منسوب المياه -1.55، العمق 2.95 م. مناسيب المواسير -1.25 / -1.45 / -1.70'],
    ['roof',[4.36,17.91,22.16,28.71],-.45,-.15,'Tank roof: 300 mm, T12@125','سقف الخزان: 300 مم، T12@125'],
@@ -3158,18 +3164,18 @@ const TANKS3D=[
    ['wall',[-1.04,17.91,4.36,26.22],-5.8,0,'Chamber walls 400 mm, 5.0 x 7.5 m clear. Pump set and main pipes are placed from the sheet plan','حوائط الغرفة 400 مم، 5.0 × 7.5 م صافي. مجموعة الطلمبات والمواسير الرئيسية متسقطة من مسقط اللوحة',[-.64,18.31,4.36,25.82]],
    ['roof',[-1.04,17.91,4.36,26.22],0,.3,'Chamber roof: 300 mm, T12@125','سقف الغرفة: 300 مم، T12@125']]},
  {hide:'UG sewage storage tank', en:'UG sewage storage tank 1000 m3', ar:'خزان الصرف الأرضي 1000 م³',
-  src:['Sewage tank sheets; thicknesses (raft 600, cover slab 350, walls 500 mm) are from the tank calculation REV 01, which was made for 5.50 m of water, while the sheet gives 4.85 to 4.90 m. Wall lines are the base map (500 mm); the sheet outline shows about 300 mm outer walls: not settled. Zero = G.L +1164.71. End pits stay as boxes (top assumed).','لوح خزان الصرف؛ السماكات (لبشة 600، بلاطة غطاء 350، حوائط 500 مم) من حسابات الخزان REV 01 المعمولة على مياه 5.50 م، واللوحة 4.85 إلى 4.90 م. خطوط الحوائط من الخريطة (500 مم)؛ مسقط اللوحة فيه حوائط خارجية حوالي 300 مم: لسه مش محسوم. الصفر = G.L +1164.71. غرف الأطراف فاضلة صناديق (السطح مفترض).'],
+  src:['Sewage tank structural formwork drawing REV 01 (plan and section A-A) and the tank sheets. Walls and dividing wall 500 mm, raft 600 mm with a 0.60 m toe, cover slab 350 mm, water depth 4.90 m: all dimensioned. Zero = G.L +1164.71. The tank calculation REV 01 used 5.50 m of water. Screed 50 mm, lean concrete 100 mm and the roof edge kerb (top +1165.01) are not drawn. End pits stay as boxes (top assumed).','لوحة الشدة الإنشائية لخزان الصرف REV 01 (مسقط وقطاع A-A) ولوح الخزان. الحوائط والحائط الفاصل 500 مم، اللبشة 600 مم ببروز 0.60 م، بلاطة الغطاء 350 مم، عمق المياه 4.90 م: كلها مكتوبة أبعاد. الصفر = G.L +1164.71. حسابات الخزان REV 01 واخدة مياه 5.50 م. الفرشة 50 مم والخرسانة العادية 100 مم وكمرة حافة السقف (السطح +1165.01) مش مرسومين. غرف الأطراف فاضلة صناديق (السطح مفترض).'],
   parts:[
-   ['raft',[7.76,-17.33,25.76,-3.83],-6.7,-6.1,'Raft: floor (B.L) -6.10 on the sheet, with +1158.56 beside it (= -6.15: the sheet differs by 5 cm). Drawn at -6.10. 600 mm (calculation REV 01)','اللبشة: القاع -6.10 على اللوحة وجنبه +1158.56 (= -6.15: اللوحة فيها فرق 5 سم). مرسوم على -6.10. 600 مم (حسابات REV 01)'],
-   ['wall',[7.76,-17.33,25.76,-3.83],-6.1,-.05,'Walls 500 mm, 2 cells 17.0 x 6.0 m clear','حوائط 500 مم، خليتين 17.0 × 6.0 م صافي',[8.26,-16.82,25.27,-4.33],-10.83,-10.33],
-   ['water',[8.26,-16.82,25.27,-10.83],-6.1,-1.25,'Cell A: W.L -1.25 = +1163.46, depth 4.85 m by the relative levels (4.90 by the absolute ones); inlet I.L -1.35 = +1163.36. Two cells hold 999.6 m3 at 4.90 m','خلية A: منسوب المياه -1.25 = +1163.46، العمق 4.85 م بالمناسيب النسبية (4.90 بالمطلقة)؛ مدخل -1.35 = +1163.36. الخليتين 999.6 م³ عند 4.90 م'],
-   ['water',[8.26,-10.33,25.27,-4.33],-6.1,-1.25,'Cell B: W.L -1.25 = +1163.46, depth 4.85 m by the relative levels (4.90 by the absolute ones)','خلية B: منسوب المياه -1.25 = +1163.46، العمق 4.85 م بالمناسيب النسبية (4.90 بالمطلقة)'],
-   ['roof',[7.76,-17.33,25.76,-3.83],-.05,.3,'Cover slab: top +0.30 = +1165.01, 350 mm (calculation REV 01)','بلاطة الغطاء: السطح +0.30 = +1165.01، 350 مم (حسابات REV 01)']]}];
+   ['raft',[7.16,-17.93,26.36,-3.23],-6.75,-6.15,'Raft 600 mm, 19.2 x 14.7 m (0.60 m toe past the walls). Floor (B.L) +1158.56 = -6.15; the mechanical sheet writes -6.10 beside it','اللبشة 600 مم، 19.2 × 14.7 م (بروز 0.60 م عن الحوائط). القاع +1158.56 = -6.15؛ لوحة الميكانيكا كاتبة -6.10 جنبه'],
+   ['wall',[7.76,-17.33,25.76,-3.83],-6.15,-.4,'Walls 500 mm, dividing wall 500 mm, 2 cells 17.0 x 6.0 m clear; clear height 5.75 m','حوائط 500 مم وحائط فاصل 500 مم، خليتين 17.0 × 6.0 م صافي؛ الارتفاع الصافي 5.75 م',[8.26,-16.83,25.26,-4.33],-10.83,-10.33],
+   ['water',[8.26,-16.83,25.26,-10.83],-6.15,-1.25,'Cell A: W.L +1163.46 = -1.25, depth 4.90 m; inlet I.L -1.35 = +1163.36. Two cells hold 999.6 m3','خلية A: منسوب المياه +1163.46 = -1.25، العمق 4.90 م؛ مدخل -1.35 = +1163.36. الخليتين 999.6 م³'],
+   ['water',[8.26,-10.33,25.26,-4.33],-6.15,-1.25,'Cell B: W.L +1163.46 = -1.25, depth 4.90 m','خلية B: منسوب المياه +1163.46 = -1.25، العمق 4.90 م'],
+   ['roof',[7.76,-17.33,25.76,-3.83],-.4,-.05,'Cover slab 350 mm: soffit -0.40, top -0.05 (5.75 m clear above the floor). The edge kerb rises to +1165.01 = +0.30','بلاطة الغطاء 350 مم: البطنية -0.40 والسطح -0.05 (5.75 م صافي فوق القاع). كمرة الحافة طالعة لـ +1165.01 = +0.30']]}];
 /* Mechanical inside the potable & fire tank, from the tank sheet plan (1 unit = 1 mm). Sheet plan to site frame: half turn, fixed by the tank cells and by the pump room being short at its stair end.
-   Levels: inlet I.L -1.25, overflow I.L -1.40, test line I.L -0.95 and the 450 outlet I.L -1.45 are labelled on the section; the pump axis -4.85 is scaled from the section (not labelled).
+   Levels: inlet I.L -1.25, overflow I.L -1.40, test line I.L -0.95 and the 450 outlet I.L -1.45 are labelled on the section; the pump axis -4.80 is the drawn centreline in the section (not labelled); section zero y 234067, checked on -4.50, W.L -1.50, -5.80 and both roof levels.
    The 400 and 100 outlets carry no level label: drawn at the 450 outlet level. Pump sizes are the plan symbol sizes; pump height is not on the sheet. Valves, fittings and sumps are not drawn. */
 const tkS=(X,Y)=>[10.9-(X-233942)/1000,60.22+(Y-261836)/1000];
-const TKMECH=(()=>{ const A=-4.85, O=-1.225, F='fire', W='pot', G='aux', P=[], E=[];
+const TKMECH=(()=>{ const A=-4.8, O=-1.225, F='fire', W='pot', G='aux', P=[], E=[];
  const pipe=(c,dn,X0,Y0,l0,X1,Y1,l1,en,ar)=>P.push([c,dn,tkS(X0,Y0),l0,tkS(X1,Y1),l1,en,ar]);
  [[251536,'hangars','الهناجر'],[254486,'hangars','الهناجر'],[257336,'hangars','الهناجر'],[260086,'hangars','الهناجر'],[266538,'buildings','المباني'],[269238,'buildings','المباني']].forEach((q,i)=>{
   E.push([F,tkS(255100,q[0]),1,1.8,A-.55,A+.55,'Fire fighting pump '+(i+1)+', electric, for '+q[1],'طلمبة حريق '+(i+1)+' كهربا، '+q[2]]);
@@ -3183,7 +3189,7 @@ const TKMECH=(()=>{ const A=-4.85, O=-1.225, F='fire', W='pot', G='aux', P=[], E
  pipe(F,200,249700,271037,-.85,257440,271037,-.85,'Ø200 test line back to the tank, I.L -0.95 (buildings set)','خط اختبار Ø200 راجع للخزان، I.L -0.95 (مجموعة المباني)'); pipe(F,200,249700,252458,-.85,257440,252458,-.85,'Ø200 test line back to the tank, I.L -0.95 (hangars set)','خط اختبار Ø200 راجع للخزان، I.L -0.95 (مجموعة الهناجر)');
  pipe(W,200,216000,263000,-1.15,218200,263000,-1.15,'Ø200 inlet from the network with float valve, I.L -1.25 (cell 2)','مدخل Ø200 من الشبكة بمحبس عوامة، I.L -1.25 (خلية 2)'); pipe(W,200,216000,261400,-1.15,218200,261400,-1.15,'Ø200 inlet from the network with float valve, I.L -1.25 (cell 1)','مدخل Ø200 من الشبكة بمحبس عوامة، I.L -1.25 (خلية 1)');
  pipe(G,200,249700,266900,-1.3,251300,266900,-1.3,'Ø200 overflow pipe to the nearest manhole, I.L -1.40 (cell 2; route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.40 (خلية 2؛ المسار بعد الحائط مش مرسوم)'); pipe(G,200,249700,257300,-1.3,251300,257300,-1.3,'Ø200 overflow pipe to the nearest manhole, I.L -1.40 (cell 1; route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.40 (خلية 1؛ المسار بعد الحائط مش مرسوم)');
- return {P,E,src:['Tank sheet plan and section. Pump axis level scaled from the section; pump sizes are plan symbol sizes. Valves, fittings and sumps not drawn.','مسقط وقطاع لوحة الخزان. منسوب محور الطلمبات مقاس من القطاع؛ مقاسات الطلمبات من رمز المسقط. المحابس والقطع والبيارات مش مرسومة.']}; })();
+ return {P,E,src:['Tank sheet plan and section. Pump axis level -4.80 is the centreline drawn on the section; pump sizes are plan symbol sizes. Valves and fittings not drawn.','مسقط وقطاع لوحة الخزان. منسوب محور الطلمبات -4.80 من خط المحور المرسوم في القطاع؛ مقاسات الطلمبات من رمز المسقط. المحابس والقطع مش مرسومة.']}; })();
 /* Mechanical of the irrigation tank and the sewage tank, from their sheets (1 unit = 1 m). Same record shapes as TKMECH; t = index in TANKS3D.
    Irrigation: plan maps straight (no turn), north up: fixed by the tank clear size and by the pump chamber being on the west, flush with the north wall. Section zero at y 22.66 (floor -5.80, -4.50 and W.L -1.55 all agree).
    Labelled: filling I.L -1.25, overflow I.L -1.45. Scaled from the section: pump suction axis -4.875, outlet axis -1.10, pump set height.
@@ -3197,7 +3203,7 @@ const TKMECH2=(()=>{ const R=[];
   pipe(200,377.928,63.108,O,374.84,63.108,O,'Ø200 outlet to the irrigation network with electromagnetic flowmeter (level scaled from the section, not labelled)','مخرج Ø200 لشبكة الري بعداد كهرومغناطيسي (المنسوب مقاس من القطاع، مش مكتوب)');
   pipe(150,403.92,60.101,-1.17,398.39,60.101,-1.17,'Ø150 filling line from the network with float valve, I.L -1.25','خط ملء Ø150 من الشبكة بمحبس عوامة، I.L -1.25');
   pipe(200,383.02,65.802,-1.35,381.3,65.802,-1.35,'Ø200 overflow pipe to the nearest manhole, I.L -1.45 (route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.45 (المسار بعد الحائط مش مرسوم)');
-  R.push({t:1,P,E,src:['Irrigation tank sheet, plan and section. Pump axis, outlet level and pump set height are scaled from the section. Valves, filters, fittings, sump and drain not drawn.','لوحة خزان الري، مسقط وقطاع. محور الطلمبات ومنسوب المخرج وارتفاع مجموعة الطلمبات مقاسين من القطاع. المحابس والفلاتر والقطع والبيارة والصرف مش مرسومين.']}); }
+  R.push({t:1,P,E,src:['Irrigation tank sheet, plan and section. Pump axis, outlet level and pump set height are scaled from the section. Valves, filters, fittings and drain not drawn.','لوحة خزان الري، مسقط وقطاع. محور الطلمبات ومنسوب المخرج وارتفاع مجموعة الطلمبات مقاسين من القطاع. المحابس والفلاتر والقطع والصرف مش مرسومين.']}); }
  { const S=(X,Y)=>[16.765+(X+942.89),-10.58-(Y-500.71)], B=-.65, D=-5.46, I=-1.2875, P=[], pipe=(dn,X0,Y0,l0,X1,Y1,l1,en,ar)=>P.push(['sew',dn,S(X0,Y0),l0,S(X1,Y1),l1,en,ar]);
   pipe(125,-954.3,497.55,I,-954.3,503.94,I,'Ø125 (outer, HDPE) inlet pipe from the treatment plant, tee to each cell, I.L -1.35 = +1163.36 (route before the tank not on the sheet)','ماسورة دخول Ø125 (خارجي، HDPE) من محطة المعالجة بتيه لكل خلية، I.L -1.35 = +1163.36 (المسار قبل الخزان مش على اللوحة)');
   [[503.94,'A'],[497.55,'B']].forEach(c=>{ const Y=c[0], n=' (cell '+c[1]+')', na=' (خلية '+c[1]+')';
@@ -3214,7 +3220,7 @@ function tkBuild(GY){ tkM.length=0; if(!tkGate())return; const g=new T.Group(); 
  const MT={raft:new T.MeshStandardMaterial({color:0x78909c,roughness:.9}),wall:new T.MeshStandardMaterial({color:0xb0bec5,roughness:.85}),roof:new T.MeshStandardMaterial({color:0xcfd8dc,roughness:.85,transparent:true,opacity:.35,depthWrite:false}),water:new T.MeshStandardMaterial({color:0x29b6f6,roughness:.2,transparent:true,opacity:.55,depthWrite:false})}, em=spMat(new T.LineBasicMaterial({color:0x263238}));
  Object.keys(MT).forEach(k=>spMat(MT[k])); MT.sewage=spMat(MT.water.clone()); MT.sewage.color.setHex(0x8d6e63);
  TANKS3D.forEach(t=>{ t.parts.forEach(p=>{ const k=p[0], tip='<b>'+b2(t.en,t.ar)+'</b><div>'+b2(p[4],p[5])+'</div><div style="opacity:.8">'+b2(t.src[0],t.src[1])+'</div>';
-  (k==='wall'?tkWalls(p[1],p[6],p[7],p[8]):[p[1]]).forEach(b=>{ const geo=new T.BoxGeometry(b[2]-b[0],p[3]-p[2],b[3]-b[1]), m=new T.Mesh(geo,k==='water'&&/sewage/.test(t.en)?MT.sewage:MT[k]); m.position.set((b[0]+b[2])/2,GY+(p[2]+p[3])/2,(b[1]+b[3])/2); m.userData={tk:k,tip:tip}; if(k!=='water')m.add(new T.LineSegments(new T.EdgesGeometry(geo),em)); g.add(m); tkM.push(m); spNetM.push(m); }); }); });
+  (p[6]?tkWalls(p[1],p[6],p[7],p[8]):[p[1]]).forEach(b=>{ const geo=new T.BoxGeometry(b[2]-b[0],p[3]-p[2],b[3]-b[1]), m=new T.Mesh(geo,k==='water'&&/sewage/.test(t.en)?MT.sewage:MT[k]); m.position.set((b[0]+b[2])/2,GY+(p[2]+p[3])/2,(b[1]+b[3])/2); m.userData={tk:k,tip:tip}; if(k!=='water')m.add(new T.LineSegments(new T.EdgesGeometry(geo),em)); g.add(m); tkM.push(m); spNetM.push(m); }); }); });
  const MC={fire:0xe53935,pot:0x1e88e5,aux:0x90a4ae,irr:0x43a047,sew:0xa1887f}, MM={}, up=new T.Vector3(0,1,0), mt=c=>MM[c]||(MM[c]=spMat(new T.MeshStandardMaterial({color:MC[c],roughness:.5}))), add=m=>{ g.add(m); tkM.push(m); spNetM.push(m); }, pm=spMat(new T.MeshStandardMaterial({color:0xffb300,roughness:.6}));
  [Object.assign({t:0},TKMECH)].concat(TKMECH2).forEach(TKMECH=>{ const hd='<b>'+b2(TANKS3D[TKMECH.t].en,TANKS3D[TKMECH.t].ar)+'</b><div>', ft='</div><div style="opacity:.8">'+b2(TKMECH.src[0],TKMECH.src[1])+'</div>';
  TKMECH.P.forEach(q=>{ const A=new T.Vector3(q[2][0],GY+q[3],q[2][1]), B=new T.Vector3(q[4][0],GY+q[5],q[4][1]), d=B.clone().sub(A), r=q[1]/2000, m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),12),mt(q[0])); m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(up,d.normalize()); m.userData={tk:'mech',tip:hd+b2(q[6],q[7])+ft}; add(m); });
@@ -3557,7 +3563,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261201-154341';
+XTO.build='20261201-160711';
 (function(){ try{ const m=XTO_MARK.split('<path d="M2 36.5')[0]; const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -26 96 92"><rect x="-8" y="-26" width="96" height="92" rx="18" fill="#1b1209"/><g style="color:#f6d58a" fill="#f6d58a" stroke="#f6d58a" stroke-width="0">'+m+'</g></svg>'; const u='data:image/svg+xml,'+encodeURIComponent(svg); document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(l=>l.remove()); [['icon',''],['apple-touch-icon','']].forEach(r=>{ const l=document.createElement('link'); l.rel=r[0]; l.type='image/svg+xml'; l.href=u; document.head.appendChild(l); }); let th=document.querySelector('meta[name=theme-color]'); if(!th){ th=document.createElement('meta'); th.name='theme-color'; document.head.appendChild(th); } th.content='#1b1209'; }catch(e){} })();
 (function(){ if(!/^https?:/.test(location.protocol))return; const chk=()=>{ if(document.hidden)return; fetch('build.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ t=t&&t.trim(); if(!t||t===XTO.build||document.getElementById('xNewVer'))return; const d=document.createElement('div'); d.id='xNewVer'; d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#e0a33a;color:#1b1209;padding:6px 14px;border-radius:8px;font:600 12px Segoe UI,Arial;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)'; d.textContent='نسخة جديدة متاحة — اضغط للتحميل / New version — click to reload'; d.onclick=()=>location.reload(); document.body.appendChild(d); }).catch(()=>{}); }; setTimeout(chk,4000); setInterval(chk,60000); })();
 (function(){const st=document.createElement('style'); st.textContent=`
@@ -3769,23 +3775,23 @@ async function agAsk(text){ const D=XAGDEF[XAG.prov], model=XAG.model||D.model, 
  else if(['openai','openrouter','mistral'].indexOf(XAG.prov)>=0){ const x=await fetch(((XAG.prov==='openai'?XAG.base:(XAG.base&&XAG.prov===XAG._bp?XAG.base:D.base))||'').replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{authorization:'Bearer '+XAG.key,'content-type':'application/json'},body:JSON.stringify({model,messages:[{role:'system',content:sys}].concat(XAG.log.slice(-8).map(m=>({role:m.r,content:m.t})),[{role:'user',content:text}])})}); const j=await x.json(); if(!x.ok)throw new Error((j.error&&j.error.message)||x.status); r=j.choices[0].message.content; }
  else throw new Error('manual');
  return r; }
-function agRun(reply){ let obj=null; try{const m=reply.match(/\{[\s\S]*\}/); obj=JSON.parse(m?m[0]:reply);}catch(e){} if(!obj)return {say:reply,done:[]}; const done=[]; (obj.actions||[]).slice(0,5).forEach(a=>{try{ if(a.cmd&&XAGSAFE().indexOf(a.cmd)>=0){XC[a.cmd].run(); done.push(a.cmd);} else if(a.call){BVT.call(a.call,a.args||{}); done.push(a.call);} }catch(e){done.push('! '+(a.cmd||a.call)+': '+e.message);}}); xSync(); return {say:obj.say||'',done}; }
+function agRun(reply){ let obj=null; try{const m=reply.match(/\{[\s\S]*\}/); obj=JSON.parse(m?m[0]:reply);}catch(e){} if(!obj)return {say:reply,done:[]}; const done=[]; (obj.actions||[]).slice(0,5).forEach(a=>{try{ if(a.cmd&&XAGSAFE().indexOf(a.cmd)>=0){ if(agxGo(a.cmd,'model')==='asks')done.push(a.cmd+' (asks first)'); else done.push(a.cmd);} else if(a.call){BVT.call(a.call,a.args||{}); done.push(a.call);} }catch(e){done.push('! '+(a.cmd||a.call)+': '+e.message);}}); xSync(); return {say:obj.say||'',done}; }
 
 /* ---------- built-in agent: understands Arabic and English commands and answers from the project data, no key needed ---------- */
 const BI_RULES=[[/مسقط|plan view|\bplan\b/i,'v_plan'],[/قطاع|section/i,'v_secA'],[/جانب|side view|\bside\b/i,'v_side'],[/مضخ|pump/i,'v_pump'],[/محابس|valve/i,'v_valve'],[/نظرة عامة|overview/i,'v_iso'],[/عرض الكل|زووم الكل|zoom all|fit/i,'zfit'],[/كبر|تكبير|zoom in/i,'zin'],[/صغر|تصغير|zoom out/i,'zout'],[/فك|disassembl|explode/i,'dis'],[/تركيب|assembl/i,'asm'],[/وقف|إيقاف|ايقاف|pause|stop/i,'pause'],[/شفاف|ghost/i,'t_ghost'],[/موقع عام|site plan|\bsite\b/i,'site'],[/قياس|measure/i,'m_dist'],[/خط زمني|جدول|timeline|schedule/i,'p_tl'],[/بريمافيرا|primavera|\bp6\b/i,'p6'],[/تسليح|rebar|reinforc/i,'rb'],[/كميات|boq|مقايسة/i,'p_bom'],[/مخاطر|سيناريو|risk|scenario/i,'p_scen'],[/كود|أكواد|اكواد|\bcode/i,'p_codes'],[/لقطة|screenshot/i,'shot'],[/تسجيل|سجل|record|فيديو|video/i,'rec'],[/مساعدة|شرح|help|learn/i,'p_help'],[/حزمة|package|zip/i,'pack']];
-function agBuiltin(t){ const L=lang==='ar'; const done=[], hits=[]; BI_RULES.forEach(r=>{const m=t.match(r[0]); if(m)hits.push([m.index,r[1]]);}); hits.sort((x,y)=>x[0]-y[0]).slice(0,3).forEach(h=>{try{XC[h[1]].run(); done.push(h[1]);}catch(e){}}); xSync(); let say='';
+function agBuiltin(t){ const L=lang==='ar'; const done=[], hits=[]; BI_RULES.forEach(r=>{const m=t.match(r[0]); if(m)hits.push([m.index,r[1]]);}); hits.sort((x,y)=>x[0]-y[0]).slice(0,3).forEach(h=>{try{agxGo(h[1],'rule'); done.push(h[1]);}catch(e){}}); xSync(); let say='';
  if(/تكلفة|سعر|cost|price|budget/i.test(t)){const e=evCalc(); say+=e.bac?(L?'ميزانية المشروع (BAC): ':'Budget (BAC): ')+f2(e.bac)+' '+DATA.cur+'. ':(L?'لسه مفيش أسعار في الـ BOQ. اكتب الأسعار أو طبّق عروض من تاب السيناريوهات. ':'No prices in the BOQ yet. Enter them or apply quotes from the Scenarios tab. ');}
  if(/نهاية|ينتهي|امتى|متى|finish|end date|when/i.test(t)){const k=keyData(); say+=(L?'النهاية: ':'Finish: ')+k.finish+' ('+k.durWd+(L?' يوم عمل). ':' working days). ');}
  if(/حرج|critical/i.test(t)){const k=keyData(); say+=(L?'أنشطة حرجة: ':'Critical activities: ')+k.nCrit+' ('+k.critIds.slice(0,8).join(' › ')+'). ';}
  if(/تقدم|إنجاز|progress|complete/i.test(t)){say+=(L?'الإنجاز: ':'Progress: ')+f1(keyData().pct)+'%. ';}
- if(!done.length&&!say)say=L?'ما فهمتش الطلب. جرّب: "اعرض المسقط" أو "فك" أو "كام التكلفة" أو "امتى النهاية". ولو عاوز ذكاء أقوى اربط Gemini أو Mistral أو OpenRouter من فوق.':'I did not understand. Try: "plan view", "disassemble", "what is the cost", "when does it finish". For deeper reasoning connect Gemini, Mistral or OpenRouter above.';
- return {say:say.trim(),done}; }
+ const miss=!done.length&&!say; if(miss)say=L?'ما فهمتش الطلب. جرّب: "اعرض المسقط" أو "فك" أو "كام التكلفة" أو "امتى النهاية". ولو عاوز ذكاء أقوى اربط Gemini أو Mistral أو OpenRouter من فوق.':'I did not understand. Try: "plan view", "disassemble", "what is the cost", "when does it finish". For deeper reasoning connect Gemini, Mistral or OpenRouter above.';
+ return {say:say.trim(),done,miss}; }
 function agSpeak(t){ try{const S=window.speechSynthesis; if(!S||!XAG.voiceOut||!t)return; S.cancel(); const u=new SpeechSynthesisUtterance(String(t).slice(0,600)); u.lang=lang==='ar'?'ar-EG':'en-US'; S.speak(u);}catch(e){} }
 let XAGREC=null; function agMic(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){say('st_err','Voice input is not supported in this browser'); return;} if(XAGREC){XAGREC.stop(); return;} const r=new SR(); r.lang=lang==='ar'?'ar-EG':'en-US'; r.interimResults=false; r.onresult=e=>{const t=e.results[0][0].transcript; const i=$('agIn'); if(i)i.value=t; agSend(t);}; r.onend=()=>{XAGREC=null; agPanel();}; r.onerror=()=>{XAGREC=null;}; XAGREC=r; r.start(); agPanel(); }
 async function agSend(t){ t=(t||($('agIn')||{}).value||'').trim(); if(!t||XAG.busy)return; XAG.log.push({r:'user',t}); XAG.busy=true; agPanel(); try{ if(XAG.prov==='builtin'){ const res=agBuiltin(t); XAG.log.push({r:'assistant',t:(res.say||'')+(res.done.length?'\n['+res.done.join(', ')+']':'')}); agSpeak(res.say); } else if(XAG.prov==='manual'){ try{await navigator.clipboard.writeText(agSystem());}catch(e){} XAG.log.push({r:'assistant',t:b2('The brief is copied. Paste it into your agent, then paste its JSON reply here.','الملخص اتنسخ. الصقه عند الوكيل وبعدين الصق رده (JSON) هنا.')}); } else { if(!XAG.key)throw new Error(b2('Enter an API key first','اكتب مفتاح الـ API الأول')); const rep=await agAsk(t), res=agRun(rep); XAG.log.push({r:'assistant',t:(res.say||'')+(res.done.length?'\n['+res.done.join(', ')+']':'')}); agSpeak(res.say); } }catch(e){XAG.log.push({r:'assistant',t:'⚠ '+e.message});} XAG.busy=false; agPanel(); }
 function agSave(){ try{const s=Object.assign({},XAG,{log:[],busy:false}); if(!XAG.remember){delete s.key; sessionStorage.setItem('xto-agent-key',XAG.key);} localStorage.setItem('xto-agent',JSON.stringify(s));}catch(e){} }
 /* BVT additions so an external agent can drive the shell too */
-(function(){ const _c=BVT.call; BVT.call=function(cmd,a){ a=a||{}; if(cmd==='commands')return Object.keys(XC).map(k=>({id:k,label:XC[k].t[0]})); if(cmd==='xcmd'){ if(!XC[a.id])throw new Error('unknown command '+a.id); XC[a.id].run(); xSync(); return true;} if(cmd==='skin'){XSK.id=a.id||XSK.id; xSkinApply(true); return XSK;} if(cmd==='preset'){wxPreset(a.name); return true;} return _c.call(BVT,cmd,a); }; })();
+(function(){ const _c=BVT.call; BVT.call=function(cmd,a){ a=a||{}; if(cmd==='commands')return Object.keys(XC).map(k=>({id:k,label:XC[k].t[0]})); if(cmd==='xcmd'){ if(!XC[a.id])throw new Error('unknown command '+a.id); const g=agxGo(a.id,'model'); xSync(); return g==='ran'?true:g;} if(cmd==='skin'){XSK.id=a.id||XSK.id; xSkinApply(true); return XSK;} if(cmd==='preset'){wxPreset(a.name); return true;} return _c.call(BVT,cmd,a); }; })();
 /* ---------- panels ---------- */
 const pLook=$('p-look'), pAg=$('p-agent'), lookBox=el('div'), agBox=el('div'); if(pLook){pLook.appendChild(li(el('h2'),'lk_h')); pLook.appendChild(lookBox);} if(pAg){pAg.appendChild(li(el('h2'),'ag_h')); pAg.appendChild(agBox);}
 function lookPanel(){ if(!pLook)return; const L=lang==='ar'?1:0; lookBox.innerHTML=''; const grid=el('div',{style:'display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px'}); Object.keys(SKIN).forEach(k=>{const s=SKIN[k]; grid.appendChild(el('button',{style:'padding:0;overflow:hidden;text-align:start;border-width:'+(XSK.id===k?2:1)+'px;border-color:'+(XSK.id===k?s.acc:'var(--line)'),onclick:()=>{XSK.id=k; XSK.custom={}; xSkinApply(true); lookPanel();}},el('div',{style:'height:38px;background:'+s.bg+';display:flex;gap:3px;align-items:flex-end;padding:5px'},el('i',{style:'flex:1;height:60%;background:'+s.panel2}),el('i',{style:'flex:1;height:85%;background:'+s.panel}),el('i',{style:'flex:1;height:45%;background:'+s.acc}),el('i',{style:'flex:1;height:70%;background:'+s.up})),el('div',{style:'padding:4px 8px;font-size:12px',text:s.n[L]})));}); lookBox.appendChild(grid);
@@ -16344,64 +16350,172 @@ function fdPanel(b){ const D=fdD(), E=s=>String(s==null?'':s);
   el('div',{class:'small',text:[FD.photo?b2('photo ✓','صورة ✓'):'',FD.pos?'GPS ±'+Math.round(FD.pos.acc)+' m':'',FD.qr?'QR: '+FD.qr:'',FD.audio?b2('voice ✓','صوت ✓'):''].filter(Boolean).join(' · ')}),
   el('button',{text:b2('Save record','احفظ التسجيل'),style:big+';background:#2a7;color:#fff',onclick:()=>{ if(!FD.photo&&!FD.note&&!FD.audio){ xSt(b2('Add a photo, a note or a voice note','ضيف صورة أو ملاحظة أو صوت')); return; } fdAdd({kind:FD.kind,note:FD.note,photo:FD.photo,pos:FD.pos,qr:FD.qr,audio:FD.audio}); Object.assign(FD,{photo:'',pos:null,qr:'',audio:'',note:''}); BP.render(); }}));
  b.appendChild(el('h4',{text:b2('Records','التسجيلات')+' ('+D.obs.length+')'}));
- D.obs.slice(0,30).forEach(ob=>b.appendChild(el('div',{style:'border-bottom:1px solid #555;padding:4px 0;font-size:12px'},ob.photo?el('img',{src:ob.photo,style:'height:48px;vertical-align:middle;margin-inline-end:6px'}):'',document.createTextNode(ob.at.slice(0,16).replace('T',' ')+' · '+ob.kind+' · '+(ob.note||'').slice(0,60)+(ob.pos?' · ±'+Math.round(ob.pos.acc)+' m':'')+(ob.qr?' · QR':'')+(ob.audio?' · 🎙':'')+' '),
+ D.obs.slice(0,30).forEach(ob=>b.appendChild(el('div',{style:'border-bottom:1px solid #555;padding:4px 0;font-size:12px'},ob.photo?el('img',{src:ob.photo,style:'height:48px;vertical-align:middle;margin-inline-end:6px'}):(ob.photoSha&&typeof syImg==='function'?syImg(ob.photoSha):''),document.createTextNode(ob.at.slice(0,16).replace('T',' ')+' · '+ob.kind+' · '+(ob.note||'').slice(0,60)+(ob.pos?' · ±'+Math.round(ob.pos.acc)+' m':'')+(ob.qr?' · QR':'')+(ob.audio||ob.audioSha?' · 🎙':'')+(ob.fromDev?' · ⇣':'')+' '),
   ob.doc?el('b',{text:ob.doc}):(ob.kind==='NOTE'?'':el('button',{text:b2('Make ','اعمل ')+ob.kind,onclick:()=>{ xSt(fdToDoc(ob)); BP.render(); }})))));
  const G=FD.gn; b.append(el('h3',{text:b2('Live GNSS receiver (Web Serial)','جهاز GNSS مباشر (Web Serial)')}),el('p',{class:'small',text:b2('Chrome / Edge on a computer, receiver on USB or paired Bluetooth serial, NMEA output (GGA, GST). Corrections (NTRIP) come later through the company server.','Chrome / Edge على كمبيوتر، والجهاز على USB أو Bluetooth serial، وخرج NMEA (GGA، GST). التصحيحات (NTRIP) بعدين عن طريق سيرفر الشركة.')}),
   el('div',{},b2('Baud ','السرعة '),el('input',{type:'number',value:G.baud||9600,style:'width:80px',oninput:e=>{ G.baud=e.target.value; }}),el('button',{text:G.on?b2('Disconnect','افصل'):b2('Connect receiver','وصّل الجهاز'),onclick:()=>{ if(G.on){ G.on=false; BP.render(); } else fdGnssConnect(); }}),el('button',{text:b2('Store point','سجّل نقطة'),disabled:G.last?null:'',onclick:()=>{ const p=fdGnssStore(); xSt(p?p.id+' · '+p.d:b2('No position yet','لسه مفيش موقع')); }})),
   el('div',{id:'fdGn',class:'small',text:G.err||(G.on?'…':b2('not connected','مش متوصل'))})); setTimeout(fdGnssShow,0); }
 BP_TABS.push(['fld','Field','الموقع',fdPanel]);
 XCMD('field_capture','point','Field capture: photo, GPS, QR, voice','تسجيل الموقع: صورة وGPS وQR وصوت',()=>bpOpen('fld'));
-/* ===== Sync client P1 (event schema v1, PocketBase server in 00_Source/server) (2026-12-01) =====
-   Login with the company server account (password never stored), one ES256 key per device (private key non-extractable in IndexedDB),
-   push: field records (note.add / photo.add, observations) and CDE status changes (cde.status, state transition with base = subject head),
-   pull by gseq cursor: apply other devices' field records and accepted CDE states; stale transitions come back as proposals (listed, never auto-merged).
-   Not yet: photo / voice blobs (att), all other programs, background sync, key rotation. */
-const SY={st:null,err:'',busy:false,log:[]};
-function syS(){ if(!SY.st){ try{ SY.st=JSON.parse(localStorage.getItem('xto-sync')||'null'); }catch(e){} if(!SY.st)SY.st={url:'',email:'',proj:'',token:'',uid:'',dev:'',seq:0,h:'',cursor:0,auditIdx:0,heads:{},props:[]}; } return SY.st; }
+/* ===== Sync client (event schema v1, PocketBase server in 00_Source/server) (P1 2026-12-01, P2 2026-12-01) =====
+   Transport core, shared by the main app and the light field page (field.html): login (password never stored), one ES256 key per
+   device (private key non-extractable, IndexedDB), push through a durable signed outbox (the exact signed bytes are kept until the
+   server answers, so a lost response is resent byte-identical and comes back duplicate), pull by gseq cursor, blobs (photo / voice)
+   by sha256 in IndexedDB, background sync. What is synced comes from mappers in SY.maps: field records and CDE status here,
+   BOQ / IPC / schedule / issues in c_sync_map.js (main app only). State transitions made on old information come back as proposals:
+   listed, never auto-merged. A pulled device.revoke for this device, or a 'revoked' answer, stops sync on this device.
+   Not yet: key rotation, member.role, issue status / comments, snapshots. */
+const SY={st:null,err:'',busy:null,log:[],who:'main',maps:[],timer:0,ms:0};
+const SY_STOP=['revoked','not_owner','not_member','actor_mismatch','bad_kid']; // this device / account cannot push: stop, do not skip
+const SY_SKIP=['bad_request','bad_alg','bad_body','bad_envelope','bad_hash','bad_sig','id_conflict','not_admin','unknown_device','bad_mime','too_large']; // this one event is bad: skip it, keep going
+function syS(){ if(!SY.st){ let j=null; try{ j=JSON.parse(localStorage.getItem('xto-sync')||'null'); }catch(e){}
+  SY.st=Object.assign({url:'',email:'',proj:'',token:'',uid:'',dev:'',seq:0,h:'',cur:{},ver:{},hd:{},auditIdx:0,props:[],snap:{},q:[],pend:null,bad:[],stop:'',up:{},bq:[]},j||{});
+  const S=SY.st; if(S.cursor!=null){ S.cur.main=S.cursor; delete S.cursor; } if(S.heads){ S.hd.main=S.heads; delete S.heads; } } return SY.st; }
 const sySave=()=>{ try{ localStorage.setItem('xto-sync',JSON.stringify(syS())); }catch(e){} };
+const syHd=()=>{ const S=syS(); return S.hd[SY.who]||(S.hd[SY.who]={}); }   // subject heads as this page has applied them
+const syVer=()=>{ const S=syS(); return S.ver[SY.who]||(S.ver[SY.who]={}); } // gseq of the last applied value per subject
 const syHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const syEnc=s=>new TextEncoder().encode(s);
-function syIdb(mode,fn){ return new Promise((res,rej)=>{ const r=indexedDB.open('xto-sync-key',1); r.onupgradeneeded=()=>r.result.createObjectStore('k'); r.onerror=()=>rej(r.error); r.onsuccess=()=>{ const tx=r.result.transaction('k',mode), q=fn(tx.objectStore('k')); tx.oncomplete=()=>res(q&&q.result); tx.onerror=()=>rej(tx.error); }; }); }
-const syKeyGet=()=>syIdb('readonly',s=>s.get('dev'));
-const syKeyPut=k=>syIdb('readwrite',s=>s.put(k,'dev'));
-async function syApi(method,path,body,auth){ const S=syS(), r=await fetch(S.url.replace(/\/+$/,'')+path,{method,headers:Object.assign({'Content-Type':'application/json'},auth!==false&&S.token?{Authorization:S.token}:{}),body:body===undefined?undefined:JSON.stringify(body)}); let j=null; try{ j=await r.json(); }catch(e){} if(!r.ok)throw new Error((j&&(j.message||j.reason||j.error))||('HTTP '+r.status)); return j; }
-async function syLogin(url,email,password,proj){ const S=syS(); if(!/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(url))throw new Error(b2('Server must be https (or localhost for tests)','السيرفر لازم يكون https (أو localhost للتجربة)')); S.url=url; S.email=email; if(proj)S.proj=proj;
- const j=await syApi('POST','/api/collections/users/auth-with-password',{identity:email,password},false); S.token=j.token; S.uid=j.record.id; sySave(); return S.uid; }
+const syT=(e,a)=>typeof b2==='function'?b2(e,a):e;
+function syIdbOpen(db,mode,fn){ return new Promise((res,rej)=>{ const r=indexedDB.open(db,1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('k'))d.createObjectStore('k'); }; r.onerror=()=>rej(r.error); r.onsuccess=()=>{ const tx=r.result.transaction('k',mode), q=fn(tx.objectStore('k')); tx.oncomplete=()=>{ r.result.close(); res(q&&q.result); }; tx.onerror=()=>rej(tx.error); }; }); }
+const syKeyGet=()=>syIdbOpen('xto-sync-key','readonly',s=>s.get('dev'));
+const syKeyPut=k=>syIdbOpen('xto-sync-key','readwrite',s=>s.put(k,'dev'));
+const syBlobGet=sha=>syIdbOpen('xto-sync-blobs','readonly',s=>s.get(sha)); // {mime, buf}
+const syBlobPut=(sha,v)=>syIdbOpen('xto-sync-blobs','readwrite',s=>s.put(v,sha));
+const syBase=()=>syS().url.replace(/\/+$/,'');
+/* fetch with the user token; one silent token refresh on 401, then stop and ask to sign in again */
+async function syReq(method,path,body,raw){ const S=syS(), go=()=>fetch(syBase()+path,{method,headers:Object.assign({'Content-Type':raw?'application/octet-stream':'application/json'},S.token?{Authorization:S.token}:{}),body:raw||(body===undefined?undefined:JSON.stringify(body))});
+ let r=await go(); if(r.status===401&&S.token){ const f=await fetch(syBase()+'/api/collections/users/auth-refresh',{method:'POST',headers:{Authorization:S.token}}); if(f.ok){ S.token=(await f.json()).token; sySave(); r=await go(); } else { S.stop='signin'; sySave(); } } return r; }
+async function syApi(method,path,body){ const r=await syReq(method,path,body); let j=null; try{ j=await r.json(); }catch(e){} if(!r.ok){ const e=new Error((j&&(j.reason||j.message))||('HTTP '+r.status)); e.code=j&&j.code; e.status=r.status; throw e; } return j; }
+async function syLogin(url,email,password,proj){ const S=syS(); if(!/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(url))throw new Error(syT('Server must be https (or localhost for tests)','السيرفر لازم يكون https (أو localhost للتجربة)'));
+ S.url=url; S.email=email; S.token=''; if(proj)S.proj=proj; const j=await syApi('POST','/api/collections/users/auth-with-password',{identity:email,password}); S.token=j.token; S.uid=j.record.id; if(S.stop==='signin')S.stop=''; sySave(); return S.uid; }
 async function syRegister(){ const S=syS(); const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']); const jwk=await crypto.subtle.exportKey('jwk',kp.publicKey);
- const r=await syApi('POST','/api/collections/devices/records',{owner:S.uid,pubkey:{kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y},alg:'ES256',label:(navigator.platform||'device')+' T.O X'}); await syKeyPut(kp.privateKey); S.dev=r.id; S.seq=0; S.h=''; sySave(); return r.id; }
+ const r=await syApi('POST','/api/collections/devices/records',{owner:S.uid,pubkey:{kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y},alg:'ES256',label:(navigator.platform||'device')+' T.O X'}); await syKeyPut(kp.privateKey); Object.assign(S,{dev:r.id,seq:0,h:'',pend:null,stop:''}); sySave(); return r.id; }
 function syUuid(){ return crypto.randomUUID?crypto.randomUUID():'u'+Date.now().toString(36)+Math.random().toString(36).slice(2); }
-async function syPush1(fields){ const S=syS(), key=await syKeyGet(); if(!key||!S.dev)throw new Error(b2('Register this device first','سجّل الجهاز ده الأول'));
- const env=Object.assign({v:1,id:syUuid(),proj:S.proj,dev:S.dev,seq:S.seq+1,prev:S.h,t:new Date().toISOString(),actor:{uid:S.uid,role:(typeof cdeRole==='function'?cdeRole():'appointed_party')},prov:{src:'human',pack:'tox-app'}},fields), b=JSON.stringify(env);
- const sig=syHex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,syEnc(b))); const r=await syApi('POST','/api/tox/push',{b,sig,alg:'ES256',kid:S.dev}); if(r&&r.ok){ S.seq=env.seq; S.h=r.h; sySave(); } return r; }
-/* outbox: what this device has that the server has not seen */
-function syOutbox(){ const S=syS(), out2=[]; ((DATA.field&&DATA.field.obs)||[]).slice().reverse().forEach(ob=>{ if(ob.synced||ob.fromDev)return; out2.push({ob,f:{type:ob.type||(ob.photo?'photo.add':'note.add'),subj:{kind:'field',id:ob.id},data:{kind:ob.kind,note:ob.note||'',pos:ob.pos||null,qr:ob.qr||'',hasPhoto:!!ob.photo,hasVoice:!!ob.audio,at:ob.at,by:ob.by}}}); });
- (CDEA.log||[]).slice(S.auditIdx).forEach((e,k)=>{ if(e.fromDev)return; const isProp=/^PROP-/.test(e.doc||''); out2.push({ai:S.auditIdx+k+1,f:{type:isProp?'approval.decide':'cde.status',subj:isProp?{kind:'proposal',id:e.doc}:{kind:'cde_doc',id:e.doc,rev:e.rev},base:S.heads[(isProp?'proposal:':'cde_doc:')+e.doc]||'',data:{act:e.act,from:e.from,to:e.to,role:e.role,t:e.t,h:e.h}}}); });
- return out2; }
-async function syPush(){ const S=syS(), O=syOutbox(); let ok=0, prop=0; for(const o of O){ if(o.f.base!==undefined)o.f.base=S.heads[o.f.subj.kind+':'+o.f.subj.id]||''; /* base = head right before this push, so a device's own consecutive changes chain */ const r=await syPush1(o.f); if(o.ob){ o.ob.synced=true; } if(o.ai)S.auditIdx=Math.max(S.auditIdx,o.ai); if(r.status==='proposal')prop++; else ok++; if(o.f.subj&&o.f.base!==undefined&&r.status==='accepted')S.heads[o.f.subj.kind+':'+o.f.subj.id]=r.h; }
- try{ persist(); }catch(e){} sySave(); return {sent:O.length,accepted:ok,proposals:prop}; }
-async function syPull(){ const S=syS(); let n=0, applied=0; for(;;){ const q=new URLSearchParams({filter:"(proj='"+S.proj.replace(/'/g,'')+"' && gseq>"+(+S.cursor||0)+")",sort:'gseq',perPage:'500',skipTotal:'1'}); const j=await syApi('GET','/api/collections/events/records?'+q); const items=(j&&j.items)||[]; if(!items.length)break;
-  items.forEach(it=>{ n++; S.cursor=Math.max(+S.cursor||0,+it.gseq); let env=null; try{ env=JSON.parse(it.b); }catch(e){ return; } const key=env.subj?env.subj.kind+':'+env.subj.id:'';
-   if(it.status==='accepted'&&env.base!==undefined&&key)S.heads[key]=it.h;
-   if(it.status==='proposal'){ if(!S.props.some(p=>p.eid===it.eid))S.props.push({eid:it.eid,type:env.type,subj:key,from:env.dev,reason:it.reason,data:env.data,at:env.t}); return; }
-   if(env.dev===S.dev||it.status!=='accepted')return;
-   if(/^(note|photo)\.add$/.test(env.type)&&env.subj&&env.subj.kind==='field'){ const F=(DATA.field=DATA.field||{obs:[]}); if(!F.obs.some(o=>o.id===env.subj.id)){ F.obs.push(Object.assign({id:env.subj.id,type:env.type,fromDev:env.dev,synced:true},env.data||{})); applied++; } }
-   if(env.type==='cde.status'&&env.subj&&env.subj.kind==='cde_doc'){ const d=(DC.docs||[]).find(x=>x.ref===env.subj.id); if(d&&env.data&&env.data.to&&d.status!==env.data.to){ d.status=env.data.to; (d.log=d.log||[]).push([env.t,'status '+env.data.to+' (sync from '+env.dev+')']); applied++; } }
-  }); if(items.length<500)break; }
- try{ dcSave(); }catch(e){} try{ persist(); }catch(e){} sySave(); return {pulled:n,applied}; }
-async function sySync(){ if(SY.busy)return; SY.busy=true; SY.err=''; try{ const p=await syPush(), q=await syPull(); SY.log.unshift(new Date().toISOString().slice(11,19)+' '+b2('sent ','اتبعت ')+p.sent+' ('+p.proposals+b2(' proposals',' اقتراح')+') · '+b2('received ','وصل ')+q.pulled+' · '+b2('applied ','اتطبّق ')+q.applied); return {p,q}; }catch(e){ SY.err=String(e.message||e); throw e; }finally{ SY.busy=false; try{ if(BP.tab==='sync')BP.render(); }catch(e){} } }
-function syPanel(b){ const S=syS(), F={url:S.url||'',email:S.email||'',pw:'',proj:S.proj||''};
- b.append(el('h3',{text:b2('Company server sync','المزامنة مع سيرفر الشركة')}),el('p',{class:'small',text:b2('Signed, append-only sync (event schema v1). Field records and CDE status changes go up; other devices\' changes come down. A status change made on old information comes back as a proposal, never overwritten. Photos and voice stay on the device for now.','مزامنة موقّعة ومتراكمة (event schema v1). تسجيلات الموقع وتغييرات حالة الـ CDE بتطلع؛ وتغييرات الأجهزة التانية بتنزل. تغيير حالة اتعمل على معلومة قديمة بيرجع كاقتراح، ومفيش حاجة بتتكتب فوق حاجة. الصور والصوت بيفضلوا على الجهاز دلوقتي.')}));
- const I=(k,ph,t,w)=>el('input',{type:t||'text',value:F[k],placeholder:ph,style:'width:'+(w||200)+'px;margin:2px',oninput:e=>{ F[k]=e.target.value.trim(); }});
+async function sySign(env){ const key=await syKeyGet(); if(!key)throw new Error(syT('Register this device first','سجّل الجهاز ده الأول')); const b=JSON.stringify(env); return {env,b,sig:syHex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,syEnc(b)))}; }
+function syEnv(f){ const S=syS(); return Object.assign({v:1,id:syUuid(),proj:S.proj,dev:S.dev,seq:S.seq+1,prev:S.h,t:new Date().toISOString(),actor:{uid:S.uid,role:(typeof cdeRole==='function'?cdeRole():'appointed_party')},prov:{src:'human',pack:SY.who==='lite'?'tox-field':'tox-app'}},f); }
+/* ---- blobs: bytes in IndexedDB by sha256; upload before the event that names them; downloads are hash-checked ---- */
+function syDataUrl(u){ const m=/^data:([^;,]+)[^,]*?(;base64)?,(.*)$/.exec(u||''); if(!m)return null; const s=m[2]?atob(m[3]):decodeURIComponent(m[3]), a=new Uint8Array(s.length); for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i); return {mime:m[1].toLowerCase(),buf:a.buffer}; }
+async function syBlobAdd(buf,mime){ const sha=syHex(await crypto.subtle.digest('SHA-256',buf)); mime=String(mime||'').split(';')[0].trim().toLowerCase(); /* MediaRecorder says audio/webm;codecs=opus, the server whitelist has no parameters */ await syBlobPut(sha,{mime,buf}); return {sha256:sha,size:buf.byteLength,mime}; }
+async function syBlobUp(a){ const S=syS(); if(S.up[a.sha256])return a; const v=await syBlobGet(a.sha256); if(!v)throw Object.assign(new Error('blob missing on this device'),{code:'blob_missing'});
+ const r=await syReq('PUT','/api/tox/blob/'+encodeURIComponent(S.proj)+'/'+a.sha256+'?mime='+encodeURIComponent(a.mime),undefined,v.buf); let j=null; try{ j=await r.json(); }catch(e){}
+ if(!r.ok){ const e=new Error((j&&j.reason)||('HTTP '+r.status)); e.code=(j&&j.code)||(r.status===413?'too_large':''); e.status=r.status; throw e; } S.up[a.sha256]=1; sySave(); return a; }
+async function syBlobFetch(sha){ if(await syBlobGet(sha))return true; const r=await syReq('GET','/api/tox/blob/'+encodeURIComponent(syS().proj)+'/'+sha); if(!r.ok)return false; const buf=await r.arrayBuffer();
+ if(syHex(await crypto.subtle.digest('SHA-256',buf))!==sha)return false; await syBlobPut(sha,{mime:(r.headers.get('content-type')||'').split(';')[0],buf}); return true; }
+async function syBlobUrl(sha){ const v=await syBlobGet(sha); return v?URL.createObjectURL(new Blob([v.buf],{type:v.mime})):''; }
+function syImg(sha,style){ const i=document.createElement('img'); i.style.cssText=style||'height:48px;vertical-align:middle;margin-inline-end:6px'; syBlobUrl(sha).then(u=>{ if(u)i.src=u; else i.alt='…'; }); return i; }
+/* ---- push: one pending signed event at a time (S.pend), persisted before it is sent ---- */
+function syNext(){ const S=syS(); for(const m of SY.maps){ if(!m.collect)continue; const L=m.collect(S)||[]; if(L.length){ L[0].m=Object.assign({k:m.k},L[0].m||{}); return L[0]; } } return null; }
+function syDone(P,res){ const S=syS(), e=P.env, key=e.subj?e.subj.kind+':'+e.subj.id:''; if(res&&res.status==='accepted'&&key&&e.base!==undefined)syHd()[key]=res.h; /* own accepted value is applied again by the pull (applied-gseq is set only there) */
+ const m=SY.maps.find(x=>x.k===P.m.k); if(m&&m.done)m.done(P.m,res,e); if(e.type==='device.revoke'&&res&&e.subj.id===S.dev)S.stop='revoked'; }
+async function syResync(P){ const S=syS(), d=await syApi('GET','/api/collections/devices/records/'+S.dev), q=new URLSearchParams({filter:"(eid='"+P.env.id.replace(/'/g,'')+"')",skipTotal:'1'}), f=await syApi('GET','/api/collections/events/records?'+q);
+ const it=f&&f.items&&f.items[0]; S.seq=+d.last_seq||0; S.h=d.last_h||'';
+ if(it){ syDone(P,{status:it.status,h:it.h,gseq:it.gseq}); S.pend=null; sySave(); return true; } // it got there; the answer was lost
+ if(P.env.seq===S.seq+1&&P.env.prev===S.h)return false; // chain already right: something else is wrong
+ S.pend=Object.assign(await sySign(Object.assign({},P.env,{seq:S.seq+1,prev:S.h})),{m:P.m}); sySave(); return true; }
+async function syPush(){ const S=syS(); let sent=0,ok=0,prop=0,skip=0;
+ for(let n=0;n<5000&&!S.stop;n++){
+  if(!S.pend){ const it=syNext(); if(!it)break; if(it.prep)await it.prep(it.f); const f=it.f; if(f.base!==undefined)f.base=syHd()[f.subj.kind+':'+f.subj.id]||''; /* base = head right before this push */ S.pend=Object.assign(await sySign(syEnv(f)),{m:it.m}); sySave(); }
+  const P=S.pend, r=await syReq('POST','/api/tox/push',{b:P.b,sig:P.sig,alg:'ES256',kid:P.env.dev}); let j={}; try{ j=await r.json(); }catch(e){}
+  if(r.ok&&j.ok){ S.seq=P.env.seq; S.h=j.h; S.pend=null; sent++; if(j.status==='proposal')prop++; else ok++; syDone(P,j); sySave(); continue; }
+  const c=j.code||'';
+  if(c==='bad_seq'||c==='bad_prev'){ if(await syResync(P))continue; throw new Error(syT('Chain out of step: ','السلسلة مش متزامنة: ')+c); }
+  if(SY_STOP.includes(c)){ S.stop=c; sySave(); break; }
+  if(SY_SKIP.includes(c)){ S.bad.unshift({t:new Date().toISOString(),code:c,reason:j.reason||'',type:P.env.type,subj:P.env.subj}); S.bad=S.bad.slice(0,50); S.pend=null; skip++; syDone(P,null); sySave(); continue; }
+  throw new Error(j.reason||j.message||('HTTP '+r.status)); } // network / 5xx / 401: keep S.pend, try again later
+ try{ persist(); }catch(e){} sySave(); return {sent:sent+skip,accepted:ok,proposals:prop,skipped:skip}; }
+/* ---- pull: apply accepted events in gseq order (own ones too: the per-subject gseq makes a replay from cursor 0 land on the same state) ---- */
+async function syPull(){ const S=syS(), who=SY.who; let n=0, applied=0; const dirty=new Set();
+ for(;;){ const q=new URLSearchParams({filter:"(proj='"+S.proj.replace(/'/g,'')+"' && gseq>"+(+S.cur[who]||0)+")",sort:'gseq',perPage:'500',skipTotal:'1'}); const j=await syApi('GET','/api/collections/events/records?'+q); const items=(j&&j.items)||[]; if(!items.length)break;
+  for(const it of items){ n++; S.cur[who]=Math.max(+S.cur[who]||0,+it.gseq); let env=null; try{ env=JSON.parse(it.b); }catch(e){ continue; } const key=env.subj?env.subj.kind+':'+env.subj.id:'';
+   if(it.status==='accepted'&&env.base!==undefined&&key)syHd()[key]=it.h;
+   if(it.status==='proposal'){ if(!S.props.some(p=>p.eid===it.eid))S.props.push({eid:it.eid,type:env.type,subj:key,from:env.dev,reason:it.reason,data:env.data,at:env.t}); continue; }
+   if(it.status!=='accepted')continue;
+   if(env.type==='device.revoke'&&env.subj&&env.subj.id===S.dev)S.stop='revoked';
+   for(const m of SY.maps){ if(m.apply&&await m.apply(env,it,S)){ applied++; dirty.add(m); break; } } }
+  S.props=S.props.slice(-200); sySave(); if(items.length<500)break; }
+ for(const m of dirty)if(m.save)try{ m.save(); }catch(e){}
+ const miss=[]; for(const sha of S.bq)if(!(await syBlobFetch(sha).catch(()=>false)))miss.push(sha); S.bq=miss; /* blobs that failed earlier */
+ sySave(); return {pulled:n,applied}; }
+const syStopMsg=c=>c==='revoked'?syT('This device was revoked. Register it again (admin) or use another device.','الجهاز ده اتلغى. سجّله تاني (المدير) أو استخدم جهاز تاني.'):c==='signin'?syT('Session expired: sign in again.','الجلسة خلصت: ادخل تاني.'):syT('Sync stopped: ','المزامنة وقفت: ')+c;
+/* one sync at a time per page (in-flight promise) and across tabs of this origin (Web Locks; state re-read inside the lock) */
+function sySync(){ if(SY.busy)return SY.busy; SY.busy=(async()=>{ SY.err='';
+  const run=async()=>{ SY.st=null; const S=syS(); if(S.stop)throw new Error(syStopMsg(S.stop)); const p=await syPush(), q=await syPull();
+   SY.log.unshift(new Date().toISOString().slice(11,19)+' '+syT('sent ','اتبعت ')+p.sent+' ('+p.proposals+syT(' proposals',' اقتراح')+(p.skipped?', '+p.skipped+syT(' rejected',' مرفوض'):'')+') · '+syT('received ','وصل ')+q.pulled+' · '+syT('applied ','اتطبّق ')+q.applied+(S.stop?' · '+syStopMsg(S.stop):'')); SY.log=SY.log.slice(0,30); return {p,q}; };
+  try{ return navigator.locks?await navigator.locks.request('xto-sync',run):await run(); }catch(e){ SY.err=String(e.message||e); throw e; }
+  finally{ SY.busy=null; try{ if(typeof BP!=='undefined'&&BP.tab==='sync')BP.render(); }catch(e){} try{ if(SY.onDone)SY.onDone(); }catch(e){} } })(); return SY.busy; }
+/* background: every SY.ms while online, and when the browser comes back online; never while a sync (push) runs */
+function syTick(){ const S=syS(); if(!S.dev||!S.token||S.stop||SY.busy||(navigator.onLine===false))return; sySync().catch(()=>{}); }
+function syAuto(ms){ clearInterval(SY.timer); SY.ms=+ms||0; try{ localStorage.setItem('xto-sync-ms',String(SY.ms)); }catch(e){} if(SY.ms>0)SY.timer=setInterval(syTick,SY.ms); }
+addEventListener('online',()=>setTimeout(syTick,300));
+setTimeout(()=>{ let ms=300000; try{ const v=localStorage.getItem('xto-sync-ms'); if(v!=null)ms=+v; }catch(e){} if(!SY.timer)syAuto(ms); },0);
+function syRevoke(devId){ const S=syS(); S.q.push({id:syUuid(),f:{type:'device.revoke',subj:{kind:'device',id:String(devId)},data:{}}}); sySave(); return sySync(); }
+/* ---- core mappers: explicit queue, field records (+ blobs), CDE status ---- */
+SY.maps.push({k:'q',collect:S=>S.q.slice(0,1).map(x=>({f:JSON.parse(JSON.stringify(x.f)),m:{id:x.id}})),done:(m)=>{ const S=syS(); S.q=S.q.filter(x=>x.id!==m.id); }});
+SY.maps.push({k:'fld',
+ collect(){ const L=[]; ((typeof DATA!=='undefined'&&DATA&&DATA.field&&DATA.field.obs)||[]).slice().reverse().forEach(ob=>{ if(ob.synced||ob.fromDev)return;
+  L.push({m:{id:ob.id},f:{type:ob.type||(ob.photo||ob.photoSha?'photo.add':'note.add'),subj:{kind:'field',id:ob.id},data:{kind:ob.kind,note:ob.note||'',pos:ob.pos||null,qr:ob.qr||'',hasPhoto:!!(ob.photo||ob.photoSha),hasVoice:!!(ob.audio||ob.audioSha),at:ob.at,by:ob.by}},
+   prep:async f=>{ const att=[]; for(const [src,sk,k] of [[ob.photo,ob.photoSha,'photoSha'],[ob.audio,ob.audioSha,'audioSha']]){ let a=null;
+     if(sk){ const v=await syBlobGet(sk); if(v)a={sha256:sk,size:v.buf.byteLength,mime:v.mime}; } else if(src){ const d=syDataUrl(src); if(d)a=await syBlobAdd(d.buf,d.mime); }
+     if(!a)continue; try{ await syBlobUp(a); att.push(a); f.data[k]=a.sha256; }catch(e){ if(!SY_SKIP.includes(e.code))throw e; f.data[k+'Err']=e.code; } } if(att.length)f.att=att; }}); }); return L; },
+ done(m){ const ob=((DATA.field&&DATA.field.obs)||[]).find(o=>o.id===m.id); if(ob)ob.synced=true; try{ persist(); }catch(e){} },
+ async apply(env,it,S){ if(!/^(note|photo)\.add$/.test(env.type)||!env.subj||env.subj.kind!=='field')return false; const F=(DATA.field=DATA.field||{obs:[]}); if(F.obs.some(o=>o.id===env.subj.id))return false;
+  const ob=Object.assign({id:env.subj.id,type:env.type,fromDev:env.dev,synced:true},env.data||{}); F.obs.push(ob); F.obs.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  for(const a of env.att||[])if(!(await syBlobFetch(a.sha256).catch(()=>false))&&!S.bq.includes(a.sha256))S.bq.push(a.sha256); return true; },
+ save(){ try{ persist(); }catch(e){} }});
+SY.maps.push({k:'cde',
+ collect(S){ if(typeof CDEA==='undefined')return []; const L=[]; (CDEA.log||[]).slice(S.auditIdx).forEach((e,k)=>{ if(e.fromDev)return; const isProp=/^PROP-/.test(e.doc||''); L.push({m:{ai:S.auditIdx+k+1},f:{type:isProp?'approval.decide':'cde.status',subj:isProp?{kind:'proposal',id:e.doc}:{kind:'cde_doc',id:e.doc,rev:e.rev},base:'',data:{act:e.act,from:e.from,to:e.to,role:e.role,t:e.t,h:e.h}}}); }); return L; },
+ done(m){ const S=syS(); S.auditIdx=Math.max(S.auditIdx,m.ai); },
+ apply(env,it){ if(env.type!=='cde.status'||!env.subj||env.subj.kind!=='cde_doc'||typeof DC==='undefined')return false; const key='cde_doc:'+env.subj.id, V=syVer(); if((V[key]||0)>=it.gseq)return false; V[key]=it.gseq;
+  const d=(DC.docs||[]).find(x=>x.ref===env.subj.id); if(d&&env.data&&env.data.to&&d.status!==env.data.to){ d.status=env.data.to; (d.log=d.log||[]).push([env.t,'status '+env.data.to+' (sync from '+env.dev+')']); } return true; },
+ save(){ try{ dcSave(); }catch(e){} }});
+function syPanel(b){ const S=syS(), F={url:S.url||'',email:S.email||'',pw:'',proj:S.proj||'',rv:''};
+ b.append(el('h3',{text:b2('Company server sync','المزامنة مع سيرفر الشركة')}),el('p',{class:'small',text:b2('Signed, append-only sync (event schema v1): field records with photos and voice, CDE status, BOQ rates, IPC submit / certify, schedule progress and new issues. A change made on old information comes back as a proposal, never overwritten. Runs in the background while online.','مزامنة موقّعة ومتراكمة (event schema v1): تسجيلات الموقع بالصور والصوت، حالة الـ CDE، أسعار المقايسة، تقديم واعتماد المستخلص، نسب الإنجاز، والمشاكل الجديدة. التغيير اللي اتعمل على معلومة قديمة بيرجع كاقتراح ومفيش حاجة بتتكتب فوق حاجة. بتشتغل في الخلفية طول ما فيه نت.')}));
+ const I=(k,ph,t,w)=>el('input',{type:t||'text',value:F[k],placeholder:ph,style:'width:'+(w||200)+'px;margin:2px',oninput:e=>{ F[k]=e.target.value.trim(); }}), R=fn=>async()=>{ try{ await fn(); SY.err=''; }catch(e){ SY.err=String(e.message||e); } BP.render(); };
  b.append(el('div',{},I('url','https://server.company.com'),I('proj',b2('project id','كود المشروع'),'text',120)),el('div',{},I('email','e-mail','email'),I('pw',b2('password','كلمة السر'),'password',140),
-  el('button',{text:b2('Sign in','دخول'),onclick:async()=>{ try{ await syLogin(F.url,F.email,F.pw,F.proj); F.pw=''; SY.err=''; }catch(e){ SY.err=String(e.message||e); } BP.render(); }}),
-  el('button',{text:b2('Register this device','سجّل الجهاز ده'),disabled:S.token?null:'',onclick:async()=>{ try{ await syRegister(); SY.err=''; }catch(e){ SY.err=String(e.message||e); } BP.render(); }}),
+  el('button',{text:b2('Sign in','دخول'),onclick:R(async()=>{ await syLogin(F.url,F.email,F.pw,F.proj); F.pw=''; })}),
+  el('button',{text:b2('Register this device','سجّل الجهاز ده'),disabled:S.token?null:'',onclick:R(syRegister)}),
   el('button',{text:b2('Sync now','زامن دلوقتي'),disabled:S.dev?null:'',onclick:()=>sySync().catch(()=>{})})),
-  el('p',{class:'small',text:(S.uid?b2('Signed in ','داخل ')+S.email:b2('Not signed in','مش داخل'))+(S.dev?' · '+b2('device ','الجهاز ')+S.dev+' · seq '+S.seq:'')+' · '+b2('outbox ','المنتظر ')+syOutbox().length+' · '+b2('cursor ','المؤشر ')+S.cursor}),
-  el('p',{style:'color:#c33',text:SY.err}),el('pre',{class:'small',style:'white-space:pre-wrap',text:SY.log.slice(0,8).join('\n')}));
- if(S.props.length){ b.append(el('h4',{text:b2('Conflicts returned as proposals','تعارضات رجعت كاقتراحات')})); S.props.slice(-20).reverse().forEach(p=>b.appendChild(el('div',{class:'small',style:'border-bottom:1px solid #555;padding:3px'},p.at.slice(0,16)+' · '+p.type+' · '+p.subj+' · '+(p.reason||'')+' · '+JSON.stringify(p.data||{}).slice(0,80)))); }
+  el('div',{class:'small'},b2('Background every ','في الخلفية كل '),el('select',{onchange:e=>{ syAuto(+e.target.value); BP.render(); }},...[[0,b2('off','مقفول')],[60000,'1 min'],[300000,'5 min'],[900000,'15 min']].map(([v,t])=>el('option',{value:v,text:t,selected:SY.ms===v?'':null})))),
+  el('p',{class:'small',text:(S.uid?b2('Signed in ','داخل ')+S.email:b2('Not signed in','مش داخل'))+(S.dev?' · '+b2('device ','الجهاز ')+S.dev+' · seq '+S.seq:'')+' · '+b2('cursor ','المؤشر ')+(S.cur[SY.who]||0)+(S.pend?' · '+b2('1 waiting for the server','1 مستني السيرفر'):'')}),
+  el('p',{style:'color:#c33',text:(S.stop?syStopMsg(S.stop)+' ':'')+SY.err}),el('pre',{class:'small',style:'white-space:pre-wrap',text:SY.log.slice(0,8).join('\n')}));
+ if(typeof syIpcAct==='function')b.append(el('div',{},el('b',{text:b2('IPC no. ','المستخلص رقم ')+((DC.ipc&&DC.ipc.no)||'')+' '+((DC.ipc&&DC.ipc.state)||'')+' '}),el('button',{text:b2('Submit IPC','قدّم المستخلص'),disabled:S.dev?null:'',onclick:R(()=>syIpcAct('submit'))}),el('button',{text:b2('Certify IPC','اعتمد المستخلص'),disabled:S.dev?null:'',onclick:R(()=>syIpcAct('certify'))})));
+ b.append(el('div',{class:'small'},b2('Revoke device (lost phone): ','إلغاء جهاز (موبايل ضاع): '),I('rv',b2('device id','كود الجهاز'),'text',150),el('button',{text:b2('Revoke','ألغِ'),disabled:S.dev?null:'',onclick:R(()=>{ if(F.rv&&confirm(b2('Revoke device ','إلغاء الجهاز ')+F.rv+'?'))return syRevoke(F.rv); })})));
+ if(S.props.length){ b.append(el('h4',{text:b2('Conflicts returned as proposals','تعارضات رجعت كاقتراحات')})); S.props.slice(-20).reverse().forEach(p=>b.appendChild(el('div',{class:'small',style:'border-bottom:1px solid #555;padding:3px'},String(p.at).slice(0,16)+' · '+p.type+' · '+p.subj+' · '+(p.reason||'')+' · '+JSON.stringify(p.data||{}).slice(0,80)))); }
+ if(S.bad.length){ b.append(el('h4',{text:b2('Rejected by the server (not retried)','رفضها السيرفر (مش هتتبعت تاني)')})); S.bad.slice(0,10).forEach(x=>b.appendChild(el('div',{class:'small'},x.t.slice(0,16)+' · '+x.type+' · '+x.code+' · '+x.reason))); }
 }
-BP_TABS.push(['sync','Sync','المزامنة',syPanel]);
-XCMD('sync_now','share','Sync with the company server','زامن مع سيرفر الشركة',()=>bpOpen('sync'));
+if(typeof BP_TABS!=='undefined')BP_TABS.push(['sync','Sync','المزامنة',syPanel]);
+if(typeof XCMD==='function')XCMD('sync_now','share','Sync with the company server','زامن مع سيرفر الشركة',()=>bpOpen('sync'));
+/* ===== Sync mappers for the main app (2026-12-01): BOQ rates, IPC submit / certify, schedule progress, new issues =====
+   The stores have no change hooks, so changes are found by comparing with a last-synced snapshot (S.snap). The first time a store
+   is seen the snapshot is taken as it is (baseline): values that existed before sync was set up are not sent; sharing them is a
+   legacy.import job. Pulled values update the store and the snapshot together, so they are not sent back.
+   - boq.rate_set (state transition, subj boq_item:<code>) from DC.tender.rates
+   - schedule.progress (observation, subj activity:<id>) from ACT[].pct; last accepted gseq wins
+   - ipc.submit / ipc.certify (state transitions, subj ipc:<no>): explicit acts only (syIpcAct), never inferred from typing;
+     data carries the cumulative % per item (DC.ipc.cur); pulled ones set DC.ipc.cur and DC.ipc.state
+   - note.add subj issue:<guid>: new issues only. Status changes and comments are not synced yet. */
+function syValMap(k,type,kind,state,read,write,save){ SY.maps.push({k,save,
+ collect(S){ const cur=read(); if(!cur)return []; const sn=S.snap[k]; if(!sn){ S.snap[k]=cur; sySave(); return []; }
+  return Object.keys(cur).filter(id=>JSON.stringify(cur[id])!==JSON.stringify(sn[id])).map(id=>({m:{id,v:cur[id]},f:Object.assign({type,subj:{kind,id},data:{v:cur[id],from:sn[id]===undefined?null:sn[id]}},state?{base:''}:{})})); },
+ done(m){ const S=syS(); (S.snap[k]=S.snap[k]||{})[m.id]=m.v; }, // proposal too: the server has it, do not resend
+ apply(env,it,S){ if(env.type!==type||!env.subj||env.subj.kind!==kind)return false; const key=kind+':'+env.subj.id, V=syVer(); if((V[key]||0)>=it.gseq)return true; V[key]=it.gseq;
+  const v=env.data?env.data.v:undefined; if(v===undefined||!write(env.subj.id,v))return true; if(S.snap[k])S.snap[k][env.subj.id]=v; return true; }}); }
+syValMap('boq','boq.rate_set','boq_item',true,()=>typeof DC!=='undefined'&&DC.tender?Object.assign({},DC.tender.rates||{}):null,
+ (id,v)=>{ if(!/^[A-Za-z0-9._-]{1,40}$/.test(id)||!isFinite(+v))return false; (DC.tender.rates=DC.tender.rates||{})[id]=+v; return true; },()=>dcSave());
+syValMap('sch','schedule.progress','activity',false,()=>{ if(typeof ACT==='undefined')return null; const o={}; ACT.forEach(a=>{ o[a.id]=+a.pct||0; }); return o; },
+ (id,v)=>{ const a=ACT.find(x=>x.id===id); if(!a||!isFinite(+v))return false; a.pct=Math.max(0,Math.min(100,+v)); return true; },()=>{ try{ computeSched(); }catch(e){} persist(); /* persist snapshots ACT into DATA.sched */ });
+function syIpcAct(act){ if(!/^(submit|certify)$/.test(act)||typeof DC==='undefined')throw new Error('bad IPC act'); const I=DC.ipc, S=syS();
+ S.q.push({id:syUuid(),f:{type:'ipc.'+act,subj:{kind:'ipc',id:String(I.no)},base:'',data:{no:I.no,period:I.period||'',cur:Object.assign({},I.cur||{})}}}); sySave(); return sySync(); }
+SY.maps.push({k:'ipc',save:()=>dcSave(),apply(env,it){ if(!/^ipc\.(submit|certify)$/.test(env.type)||!env.subj||env.subj.kind!=='ipc'||typeof DC==='undefined')return false; const key='ipc:'+env.subj.id, V=syVer(); if((V[key]||0)>=it.gseq)return true; V[key]=it.gseq;
+ const I=DC.ipc; if(String(I.no)!==env.subj.id)return true; const cur={}; Object.entries((env.data&&env.data.cur)||{}).forEach(([c,p])=>{ if(/^[A-Za-z0-9._-]{1,40}$/.test(c)&&isFinite(+p))cur[c]=Math.max(0,Math.min(100,+p)); });
+ I.cur=cur; I.state=env.type==='ipc.submit'?'submitted':'certified'; I.stateBy=env.actor&&env.actor.uid; I.stateAt=env.t; return true; }});
+SY.maps.push({k:'iss',save:()=>isSave(),
+ collect(S){ if(typeof IS==='undefined')return []; const sn=S.snap.iss; if(!sn){ S.snap.iss={}; IS.list.forEach(i=>{ if(i.guid)S.snap.iss[i.guid]=1; }); sySave(); return []; }
+  return IS.list.filter(i=>i.guid&&!sn[i.guid]).map(i=>({m:{guid:i.guid},f:{type:'note.add',subj:{kind:'issue',id:i.guid},data:{title:i.title,desc:i.desc,status:i.status,prio:i.prio,role:i.role,due:i.due,by:i.by,created:i.created,vp:i.vp||null,els:i.els||[]}}})); },
+ done(m){ const S=syS(); (S.snap.iss=S.snap.iss||{})[m.guid]=1; },
+ apply(env,it,S){ if(env.type!=='note.add'||!env.subj||env.subj.kind!=='issue'||typeof IS==='undefined')return false; const g=env.subj.id; (S.snap.iss=S.snap.iss||{})[g]=1;
+  if(IS.list.some(i=>i.guid===g))return true; const d=env.data||{}; isMerge([{guid:g,title:String(d.title||'').slice(0,300),desc:String(d.desc||'').slice(0,5000),status:d.status,prio:d.prio,role:d.role||'',due:d.due||'',by:d.by||'',created:d.created||env.t,vp:d.vp||null,els:Array.isArray(d.els)?d.els:[],fromDev:env.dev}]); return true; }});
 /* ===== Connectors P5 (in-app part) (2026-12-01) =====
    Weather: Open-Meteo daily values for the site (GIS map centre), kept per date for the daily report and delay records,
    always labelled "regional model, not measured on site". ERP / accounting: import a CSV of amounts per BOQ item and reconcile
@@ -16550,6 +16664,37 @@ async function rtPickLLM(q,c){ if(!RT.llm||typeof FA==='undefined'||!FA.wl||!FA.
 /* run: agxRun() refuses unknown/stub ids and asks Yes/No (agxConfirm) for delete / export / share / wipe commands */
 async function rtRun(q){ const c=rtRoute(q,RT.top); if(!c.length)return {ok:false,error:b2('No matching command','مفيش أمر مناسب')}; const id=await rtPickLLM(q,c); return agxRun(id); }
 XCMD('rt_route','info','Route an Arabic request to a command','وجّه طلب بالعربي لأمر',()=>{ const q=prompt(b2('What do you want to do?','عايز تعمل إيه؟')); if(!q)return; const p=rtPlan(q); if(!p){ xSt(b2('No matching command','مفيش أمر مناسب')); return; } xSt(p.label+(p.risk?' ('+p.risk+')':'')); return rtRun(q); });
+/* ===== One matcher, one risk gate, agent proposals (2026-12-01; platform review section 3) =====
+   - agxGo(id,src): rule- and model-triggered runs. View / navigation commands (agxRisk = '') run at once; delete / export / share /
+     wipe / privacy go through agxRun -> agxConfirm (the user presses Yes). Used by agBuiltin, agRun and BVT.call('xcmd') in c_agent.js.
+   - Every confirm answer is written to the CDE audit chain (cdeAudit): {cmd, risk, answer, src, model}.
+   - Command line: xCmdFind falls back to the Arabic router (rtRoute -> agxFind) when the plain substring match gives 0 or >1;
+     xCmdRun shows the top 3 as buttons instead of "Unknown command". Typed exact ids / aliases still run directly (the user's own command).
+   - propose_change: the agent never writes project data; it files an AI-desk proposal (pgPropose) that the validators check and a
+     human approves (pgDecide -> cdeAudit). Provenance src = local_model | cloud_model. */
+const AGXG={src:'',log:[]};
+const agxModel=()=>{ const P=(typeof AI!=='undefined'&&AI.provider)||''; return {P,src:(typeof FAP!=='undefined'&&FAP[P]&&FAP[P].c==='local')||P==='webllm'?'local_model':'cloud_model'}; }; /* relay / bridge callers (provider 'rules') are outside models: cloud_model */
+function agxGo(id,src){ const c=XC[id]; if(!c)throw new Error('unknown command '+id); if(c.stub||typeof c.run!=='function')throw new Error('"'+c.t[0]+'" is not built yet');
+ if(!agxRisk(id)){ c.run(); return 'ran'; } AGXG.src=src||'model'; agxRun(id).catch(()=>{}); return 'asks'; }
+function agxAudit(id,risk,answer){ const m=agxModel(), e={cmd:id,risk,answer,src:AGXG.src||'model',model:m.P}; AGXG.src=''; AGXG.log.unshift(e); AGXG.log.length=Math.min(AGXG.log.length,200);
+ try{ cdeAudit({ref:'AGENT-'+id,rev:'P01'},'agent-run',risk,JSON.stringify(e)); }catch(x){} return e; }
+{ const _c=agxConfirm; agxConfirm=async function(id,risk){ let yes=false; try{ yes=await _c(id,risk); } finally{ agxAudit(id,risk,yes?'yes':'no'); } return yes; }; }
+/* ---- command line ---- */
+{ const _f=xCmdFind; xCmdFind=function(q){ const r=_f(q), k=String(q||'').trim().toLowerCase(); if(r.length===1||XALIAS[k]||XC[k]||typeof rtRoute!=='function')return r; let rt=[]; try{ rt=rtRoute(q,8).map(x=>x.id); }catch(e){} return rt.length?rt:r; }; }
+function xCmdPick(ids,pre){ const l=$('xCmdLog'); if(!l)return; clearTimeout(xCmdLog._t); l.textContent=(pre?pre+' · ':'')+b2('Did you mean: ','تقصد: ');
+ ids.slice(0,3).forEach(id=>l.appendChild(el('button',{text:XC[id].t[L2()],title:id,style:'margin:0 3px;font-size:11px',onclick:()=>{ l.textContent=''; try{ XC[id].run(); }catch(e){ say('st_err',e.message||String(e)); } xSync(); xCmdLog(XC[id].t[L2()]); }}))); }
+xCmdRun=function(txt){ txt=String(txt||'').trim(); if(!txt)return; XCM.hist.unshift(txt); XCM.hi=-1; const k=txt.toLowerCase(), ex=(XALIAS[k]&&XC[XALIAS[k]])?XALIAS[k]:XC[k]?k:'';
+ if(ex){ try{ XC[ex].run(); }catch(e){ say('st_err',e.message||String(e)); } xSync(); xCmdLog(XC[ex].t[L2()]); return ex; }
+ const f=xCmdFind(txt).filter(id=>XC[id]);
+ if(typeof agBuiltin==='function'){ const r=agBuiltin(txt); if(!(r.miss&&f.length)&&(r.done.length||r.say)){ const m=r.say||'['+r.done.join(', ')+']', alt=f.filter(id=>!r.done.includes(id)); if(alt.length&&!r.done.includes(f[0]))xCmdPick(alt,m); else xCmdLog(m); return r; } }
+ if(f.length){ xCmdPick(f); return f.slice(0,3); } xCmdLog(b2('Unknown command','أمر غير معروف')); };
+/* ---- agent tool: propose a data change; nothing is applied here ---- */
+XAM.tools.push({name:'propose_change',description:'Propose a change to a BOQ quantity (item code like C01, new value). Nothing is applied: it becomes a proposal in the AI desk; validators check it and a person approves or rejects.',input_schema:{type:'object',properties:{code:{type:'string'},to:{type:'number'},reason:{type:'string'}},required:['code','to']}});
+function agxPropose(i){ const code=String(i.code||'').trim().toUpperCase(), to=+i.to, B=pgD().base; if(!/^[A-Z]\d{2}$/.test(code))return 'error: code must look like C01';
+ if(!B)return 'error: no frozen baseline; ask the user to freeze one in the AI desk first'; if(!(code in B.qty))return 'error: unknown BOQ code '+code; if(i.to===''||i.to==null||!isFinite(to)||to<0)return 'error: value must be a number >= 0';
+ const m=agxModel(), p=pgPropose({kind:'agent',title:b2('Agent proposal: ','اقتراح من الوكيل: ')+code+' '+B.qty[code]+' → '+to+(i.reason?' ('+String(i.reason).slice(0,120)+')':''),codes:[code],diff:[{path:'pg.base.qty.'+code,from:B.qty[code],to}],prov:{src:m.src,pack:PG_PACK,model:m.P}});
+ const v=pgValidate(p); return {proposal:p.id,status:'open: waiting for a person to approve it in the AI desk',checks:v.length?v:'ok'}; }
+{ const _t=xaTool; xaTool=async function(n,i){ if(n==='propose_change'){ try{ return agxPropose(i||{}); }catch(e){ return 'error: '+e.message; } } return _t.apply(this,arguments); }; }
 /* ===== BIM Portal: a light, read-only HTML page for the client / consultant (2026-12-01) =====
    One file generated from the project (not the 6.7 MB app): KPIs of the month, MIDP, CDE register (published), LOD compliance,
    open issues, sustainability, field records, and optionally the exchange files embedded for download (IFC per discipline,
