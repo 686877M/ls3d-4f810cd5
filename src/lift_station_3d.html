@@ -1645,7 +1645,7 @@ const pSite=$('p-site'); if(pSite){ pSite.appendChild(li(el('h2'),'sp_h')); cons
    the irrigation tank and the sewage storage tank. Replaces the plain box of each tank while the detail is on.
    Plan sizes and positions: 08_Review/tanks_revB.json (site frame, metres; from the tank sheets and the base map).
    Levels are from each tank's own zero (ground at the tank), drawn from the flat site ground. Only the sewage sheet gives an absolute zero (G.L +1164.71).
-   Pumps and main pipes: potable & fire tank only (TKMECH). Not drawn: sumps, valves, ladders, openings; irrigation and sewage tank mechanical. Fuel tank: position assumed, stays a box.
+   Pumps and main pipes: potable & fire tank only (TKMECH). Not drawn: sumps, valves, ladders, openings; (irrigation and sewage tank: TKMECH2). Fuel tank: position assumed, stays a box.
    Called from spBuild() and spApply() in c_site3d.js. Load after c_site3d.js. ====== */
 const TK3={on:true,roof:true,water:true,mech:true};
 /* rect = [x0,z0,x1,z1]. part = [kind, rect, bottom, top, en, ar, inner rect (walls only), divider z0,z1 (walls only)] */
@@ -1669,7 +1669,7 @@ const TANKS3D=[
    ['water',[4.76,18.31,21.76,28.31],-4.5,-1.55,'Water level -1.55, depth 2.95 m. Pipe inverts -1.25 / -1.45 / -1.70','منسوب المياه -1.55، العمق 2.95 م. مناسيب المواسير -1.25 / -1.45 / -1.70'],
    ['roof',[4.36,17.91,22.16,28.71],-.45,-.15,'Tank roof: 300 mm, T12@125','سقف الخزان: 300 مم، T12@125'],
    ['raft',[-1.04,17.91,4.36,26.22],-6.3,-5.8,'Chamber raft: top -5.80, 500 mm, T16@150','لبشة الغرفة: السطح -5.80، 500 مم، T16@150'],
-   ['wall',[-1.04,17.91,4.36,26.22],-5.8,0,'Chamber walls 400 mm, 5.0 x 7.5 m clear. Irrigation pumps and valves are on the sheet; not placed in 3D','حوائط الغرفة 400 مم، 5.0 × 7.5 م صافي. طلمبات الري والمحابس على اللوحة؛ مش متسقطة 3D',[-.64,18.31,4.36,25.82]],
+   ['wall',[-1.04,17.91,4.36,26.22],-5.8,0,'Chamber walls 400 mm, 5.0 x 7.5 m clear. Pump set and main pipes are placed from the sheet plan','حوائط الغرفة 400 مم، 5.0 × 7.5 م صافي. مجموعة الطلمبات والمواسير الرئيسية متسقطة من مسقط اللوحة',[-.64,18.31,4.36,25.82]],
    ['roof',[-1.04,17.91,4.36,26.22],0,.3,'Chamber roof: 300 mm, T12@125','سقف الغرفة: 300 مم، T12@125']]},
  {hide:'UG sewage storage tank', en:'UG sewage storage tank 1000 m3', ar:'خزان الصرف الأرضي 1000 م³',
   src:['Sewage tank sheets; thicknesses (raft 600, cover slab 350, walls 500 mm) are from the tank calculation REV 01, which was made for 5.50 m of water, while the sheet gives 4.85 to 4.90 m. Wall lines are the base map (500 mm); the sheet outline shows about 300 mm outer walls: not settled. Zero = G.L +1164.71. End pits stay as boxes (top assumed).','لوح خزان الصرف؛ السماكات (لبشة 600، بلاطة غطاء 350، حوائط 500 مم) من حسابات الخزان REV 01 المعمولة على مياه 5.50 م، واللوحة 4.85 إلى 4.90 م. خطوط الحوائط من الخريطة (500 مم)؛ مسقط اللوحة فيه حوائط خارجية حوالي 300 مم: لسه مش محسوم. الصفر = G.L +1164.71. غرف الأطراف فاضلة صناديق (السطح مفترض).'],
@@ -1698,6 +1698,28 @@ const TKMECH=(()=>{ const A=-4.85, O=-1.225, F='fire', W='pot', G='aux', P=[], E
  pipe(W,200,216000,263000,-1.15,218200,263000,-1.15,'Ø200 inlet from the network with float valve, I.L -1.25 (cell 2)','مدخل Ø200 من الشبكة بمحبس عوامة، I.L -1.25 (خلية 2)'); pipe(W,200,216000,261400,-1.15,218200,261400,-1.15,'Ø200 inlet from the network with float valve, I.L -1.25 (cell 1)','مدخل Ø200 من الشبكة بمحبس عوامة، I.L -1.25 (خلية 1)');
  pipe(G,200,249700,266900,-1.3,251300,266900,-1.3,'Ø200 overflow pipe to the nearest manhole, I.L -1.40 (cell 2; route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.40 (خلية 2؛ المسار بعد الحائط مش مرسوم)'); pipe(G,200,249700,257300,-1.3,251300,257300,-1.3,'Ø200 overflow pipe to the nearest manhole, I.L -1.40 (cell 1; route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.40 (خلية 1؛ المسار بعد الحائط مش مرسوم)');
  return {P,E,src:['Tank sheet plan and section. Pump axis level scaled from the section; pump sizes are plan symbol sizes. Valves, fittings and sumps not drawn.','مسقط وقطاع لوحة الخزان. منسوب محور الطلمبات مقاس من القطاع؛ مقاسات الطلمبات من رمز المسقط. المحابس والقطع والبيارات مش مرسومة.']}; })();
+/* Mechanical of the irrigation tank and the sewage tank, from their sheets (1 unit = 1 m). Same record shapes as TKMECH; t = index in TANKS3D.
+   Irrigation: plan maps straight (no turn), north up: fixed by the tank clear size and by the pump chamber being on the west, flush with the north wall. Section zero at y 22.66 (floor -5.80, -4.50 and W.L -1.55 all agree).
+   Labelled: filling I.L -1.25, overflow I.L -1.45. Scaled from the section: pump suction axis -4.875, outlet axis -1.10, pump set height.
+   Sewage: plan maps straight; inlet pits toward the lift station, suction pits on the other side. The sheet is symmetric north-south, so that direction is not checked.
+   Labelled: inlet I.L -1.35 (+1163.36). Scaled from the section: pipe through the pits -0.65, bell mouths at -5.46. The sheet shows no pumps at this tank. */
+const TKMECH2=(()=>{ const R=[];
+ { const S=(X,Y)=>[4.76+(X-382.51),18.31+(69.1-Y)], A=-4.875, O=-1.1, P=[], E=[], pipe=(dn,X0,Y0,l0,X1,Y1,l1,en,ar)=>P.push(['irr',dn,S(X0,Y0),l0,S(X1,Y1),l1,en,ar]);
+  E.push(['irr',S(379.36,67.107),1.7,.7,-5.46,-3.66,'Irrigation pumps booster set (3 pumps on the plan)','مجموعة طلمبات الري (3 طلمبات في المسقط)']);
+  pipe(200,383.23,67.75,A,379.36,67.75,A,'Ø200 suction pipe from the tank, stainless steel Y strainer','ماسورة سحب Ø200 من الخزان بمصفاة Y ستانلس');
+  pipe(200,380.375,66.757,A,380.375,63.108,A,'Ø200 discharge through the screen filters','طرد Ø200 مارّ بالفلاتر'); pipe(200,380.375,63.108,A,377.928,63.108,A,'Ø200 discharge','طرد Ø200'); pipe(200,377.928,63.108,A,377.928,63.108,O,'Ø200 riser','صاعد Ø200');
+  pipe(200,377.928,63.108,O,374.84,63.108,O,'Ø200 outlet to the irrigation network with electromagnetic flowmeter (level scaled from the section, not labelled)','مخرج Ø200 لشبكة الري بعداد كهرومغناطيسي (المنسوب مقاس من القطاع، مش مكتوب)');
+  pipe(150,403.92,60.101,-1.17,398.39,60.101,-1.17,'Ø150 filling line from the network with float valve, I.L -1.25','خط ملء Ø150 من الشبكة بمحبس عوامة، I.L -1.25');
+  pipe(200,383.02,65.802,-1.35,381.3,65.802,-1.35,'Ø200 overflow pipe to the nearest manhole, I.L -1.45 (route past the wall not drawn)','ماسورة فائض Ø200 لأقرب مانهول، I.L -1.45 (المسار بعد الحائط مش مرسوم)');
+  R.push({t:1,P,E,src:['Irrigation tank sheet, plan and section. Pump axis, outlet level and pump set height are scaled from the section. Valves, filters, fittings, sump and drain not drawn.','لوحة خزان الري، مسقط وقطاع. محور الطلمبات ومنسوب المخرج وارتفاع مجموعة الطلمبات مقاسين من القطاع. المحابس والفلاتر والقطع والبيارة والصرف مش مرسومين.']}); }
+ { const S=(X,Y)=>[16.765+(X+942.89),-10.58-(Y-500.71)], B=-.65, D=-5.46, I=-1.2875, P=[], pipe=(dn,X0,Y0,l0,X1,Y1,l1,en,ar)=>P.push(['sew',dn,S(X0,Y0),l0,S(X1,Y1),l1,en,ar]);
+  pipe(125,-954.3,497.55,I,-954.3,503.94,I,'Ø125 (outer, HDPE) inlet pipe from the treatment plant, tee to each cell, I.L -1.35 = +1163.36 (route before the tank not on the sheet)','ماسورة دخول Ø125 (خارجي، HDPE) من محطة المعالجة بتيه لكل خلية، I.L -1.35 = +1163.36 (المسار قبل الخزان مش على اللوحة)');
+  [[503.94,'A'],[497.55,'B']].forEach(c=>{ const Y=c[0], n=' (cell '+c[1]+')', na=' (خلية '+c[1]+')';
+   pipe(100,-954.3,Y,I,-954.3,Y,B,'Ø100 riser at the tee'+n,'صاعد Ø100 عند التيه'+na); pipe(100,-954.3,Y,B,-950.98,Y,B,'Ø100 inlet through the pit: gate valve and dismantling piece (level scaled from the section)'+n,'دخول Ø100 مارّ بالغرفة: محبس سكينة وقطعة فك (المنسوب مقاس من القطاع)'+na);
+   pipe(100,-950.98,Y,B,-950.98,Y,D,'Ø100 inlet drop pipe with bell mouth'+n,'ماسورة دخول نازلة Ø100 بفوهة جرس'+na);
+   pipe(100,-934.81,Y,D,-934.81,Y,B,'Ø100 suction pipe with bell mouth'+n,'ماسورة سحب Ø100 بفوهة جرس'+na); pipe(100,-934.81,Y,B,-932.3,Y,B,'Ø100 suction through the pit: gate valve, dismantling piece, blind flange (level scaled from the section)'+n,'سحب Ø100 مارّ بالغرفة: محبس سكينة، قطعة فك، فلانشة عمياء (المنسوب مقاس من القطاع)'+na); });
+  R.push({t:2,P,E:[],src:['Sewage tank sheet, plan and section. The level of the pipes through the pits and of the bell mouths is scaled from the section. Valves, vents and ladders not drawn; the sheet shows no pumps.','لوحة خزان الصرف، مسقط وقطاع. منسوب المواسير في الغرف وفوهات الجرس مقاس من القطاع. المحابس والتهوية والسلالم مش مرسومة؛ اللوحة مفيهاش طلمبات.']}); }
+ return R; })();
 const tkM=[];
 const tkGate=()=>typeof MSITE!=='undefined'&&MSITE.rev&&MSITE.rev.rev==='B';
 /* wall strips between an outer and an inner rect, plus an optional dividing wall (z from dz0 to dz1) */
@@ -1707,10 +1729,10 @@ function tkBuild(GY){ tkM.length=0; if(!tkGate())return; const g=new T.Group(); 
  Object.keys(MT).forEach(k=>spMat(MT[k])); MT.sewage=spMat(MT.water.clone()); MT.sewage.color.setHex(0x8d6e63);
  TANKS3D.forEach(t=>{ t.parts.forEach(p=>{ const k=p[0], tip='<b>'+b2(t.en,t.ar)+'</b><div>'+b2(p[4],p[5])+'</div><div style="opacity:.8">'+b2(t.src[0],t.src[1])+'</div>';
   (k==='wall'?tkWalls(p[1],p[6],p[7],p[8]):[p[1]]).forEach(b=>{ const geo=new T.BoxGeometry(b[2]-b[0],p[3]-p[2],b[3]-b[1]), m=new T.Mesh(geo,k==='water'&&/sewage/.test(t.en)?MT.sewage:MT[k]); m.position.set((b[0]+b[2])/2,GY+(p[2]+p[3])/2,(b[1]+b[3])/2); m.userData={tk:k,tip:tip}; if(k!=='water')m.add(new T.LineSegments(new T.EdgesGeometry(geo),em)); g.add(m); tkM.push(m); spNetM.push(m); }); }); });
- const MC={fire:0xe53935,pot:0x1e88e5,aux:0x90a4ae}, MM={}, up=new T.Vector3(0,1,0), mt=c=>MM[c]||(MM[c]=spMat(new T.MeshStandardMaterial({color:MC[c],roughness:.5}))), hd='<b>'+b2(TANKS3D[0].en,TANKS3D[0].ar)+'</b><div>', ft='</div><div style="opacity:.8">'+b2(TKMECH.src[0],TKMECH.src[1])+'</div>', add=m=>{ g.add(m); tkM.push(m); spNetM.push(m); };
+ const MC={fire:0xe53935,pot:0x1e88e5,aux:0x90a4ae,irr:0x43a047,sew:0xa1887f}, MM={}, up=new T.Vector3(0,1,0), mt=c=>MM[c]||(MM[c]=spMat(new T.MeshStandardMaterial({color:MC[c],roughness:.5}))), add=m=>{ g.add(m); tkM.push(m); spNetM.push(m); }, pm=spMat(new T.MeshStandardMaterial({color:0xffb300,roughness:.6}));
+ [Object.assign({t:0},TKMECH)].concat(TKMECH2).forEach(TKMECH=>{ const hd='<b>'+b2(TANKS3D[TKMECH.t].en,TANKS3D[TKMECH.t].ar)+'</b><div>', ft='</div><div style="opacity:.8">'+b2(TKMECH.src[0],TKMECH.src[1])+'</div>';
  TKMECH.P.forEach(q=>{ const A=new T.Vector3(q[2][0],GY+q[3],q[2][1]), B=new T.Vector3(q[4][0],GY+q[5],q[4][1]), d=B.clone().sub(A), r=q[1]/2000, m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),12),mt(q[0])); m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(up,d.normalize()); m.userData={tk:'mech',tip:hd+b2(q[6],q[7])+ft}; add(m); });
- const pm=spMat(new T.MeshStandardMaterial({color:0xffb300,roughness:.6}));
- TKMECH.E.forEach(q=>{ const geo=new T.BoxGeometry(q[2],q[5]-q[4],q[3]), m=new T.Mesh(geo,q[0]==='pot'?mt('pot'):pm); m.position.set(q[1][0],GY+(q[4]+q[5])/2,q[1][1]); m.userData={tk:'mech',tip:hd+b2(q[6],q[7])+ft}; m.add(new T.LineSegments(new T.EdgesGeometry(geo),em)); add(m); });
+ TKMECH.E.forEach(q=>{ const geo=new T.BoxGeometry(q[2],q[5]-q[4],q[3]), m=new T.Mesh(geo,q[0]==='pot'?mt('pot'):pm); m.position.set(q[1][0],GY+(q[4]+q[5])/2,q[1][1]); m.userData={tk:'mech',tip:hd+b2(q[6],q[7])+ft}; m.add(new T.LineSegments(new T.EdgesGeometry(geo),em)); add(m); }); });
  spG.add(g); }
 function tkApply(){ const on=TK3.on&&tkGate(), show=on&&!!SP.grp.tank&&SP.zone!=='above';
  tkM.forEach(m=>{ const k=m.userData.tk; m.visible=show&&(k!=='roof'||TK3.roof)&&(k!=='water'||TK3.water)&&(k!=='mech'||TK3.mech); });
@@ -1718,7 +1740,7 @@ function tkApply(){ const on=TK3.on&&tkGate(), show=on&&!!SP.grp.tank&&SP.zone!=
 (function(){ try{ if(typeof pSite==='undefined'||!pSite)return;
  const ck=(en,ar,get,set)=>{ const c=el('input',{type:'checkbox'}); c._get=get; c.checked=!!get(); c.onchange=()=>{ set(c.checked); spApply(); }; return el('label',{class:'small',style:'display:block'},c,document.createTextNode(' '+b2(en,ar))); };
  pSite.appendChild(el('div',{style:'margin:8px 0'},el('b',{class:'small',text:b2('Tanks in detail (REV 01)','الخزانات بالتفصيل (REV 01)')}),
-  ck('Raft, walls, roof and water instead of the box','لبشة وحوائط وسقف ومياه بدل الصندوق',()=>TK3.on,v=>{TK3.on=v;}),ck('Roof slabs','بلاطات السقف',()=>TK3.roof,v=>{TK3.roof=v;}),ck('Water at the design level','المياه عند المنسوب التصميمي',()=>TK3.water,v=>{TK3.water=v;}),ck('Pumps and pipes (potable & fire tank)','الطلمبات والمواسير (خزان المياه والحريق)',()=>TK3.mech,v=>{TK3.mech=v;})));
+  ck('Raft, walls, roof and water instead of the box','لبشة وحوائط وسقف ومياه بدل الصندوق',()=>TK3.on,v=>{TK3.on=v;}),ck('Roof slabs','بلاطات السقف',()=>TK3.roof,v=>{TK3.roof=v;}),ck('Water at the design level','المياه عند المنسوب التصميمي',()=>TK3.water,v=>{TK3.water=v;}),ck('Pumps and pipes','الطلمبات والمواسير',()=>TK3.mech,v=>{TK3.mech=v;})));
 }catch(e){ console.warn('tanks3d',e); } })();
 /* ====== Reinforcement layout for the lift station only (from the structural calculation summary): bars at 150 mm, both faces, both directions ====== */
 const rbG=new T.Group(); rbG.visible=false; scene.add(rbG); const rbMats=[]; const RB={on:false,show:{base:1,wallV:1,wallH:1,top:1,cfloor:1,cwall:1,croof:1},rows:[]};
