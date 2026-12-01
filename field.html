@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1714"><meta name="x-build" content="20261201-161912"><title>T.O X Field</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#1b1714;color:#eee}
+header{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#2a231e;position:sticky;top:0}header .sm{margin-inline-start:auto}
+section{padding:10px 12px;border-bottom:1px solid #3a322b}.row{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+button,select,input,textarea{font:inherit;color:inherit;background:#332b25;border:1px solid #5a4d42;border-radius:8px;padding:8px 10px;margin:2px}
+input,textarea{width:100%}button.big{font-size:17px;padding:12px 14px;flex:1}button.save{background:#2a7;border-color:#2a7;width:100%;color:#fff}
+.small{font-size:12px;color:#bbb}.msg{color:#fc6;min-height:1em}.on{color:#5d5}.off{color:#f77}.rec{font-size:12px;padding:4px 0;border-bottom:1px solid #3a322b}
+img{height:48px;vertical-align:middle;margin-inline-end:6px;border-radius:4px}</style></head><body><div id="app"></div><script>
+"use strict";
+/* ===== T.O X light field page (field.html, built by field_build.py) (2026-12-01) =====
+   For site phones (3-4 GB RAM): only field capture (photo, phone GPS, QR, voice note, text) + company-server sync. No 3D, no maps,
+   no project store. Records live in localStorage 'xto-field-lite' (never the main app's project key); photo / voice bytes live in
+   IndexedDB by sha256 (shared with the main app, same origin). The main app gets these records through the server like any device.
+   Works offline after the first load (service worker field_sw.js, scope field.html only). */
+let lang=(()=>{ try{ return localStorage.getItem('xto-field-lang')||'ar'; }catch(e){ return 'ar'; } })();
+const b2=(e,a)=>lang==='ar'?a:e;
+const FL_KEY='xto-field-lite';
+const DATA={field:(()=>{ try{ return JSON.parse(localStorage.getItem(FL_KEY)||'null')||{obs:[]}; }catch(e){ return {obs:[]}; } })()};
+function persist(){ try{ localStorage.setItem(FL_KEY,JSON.stringify(DATA.field)); }catch(e){ flMsg(b2('Phone storage full: sync, then delete old records.','مساحة الموبايل خلصت: زامن الأول.')); } }
+/* ===== Sync client (event schema v1, PocketBase server in 00_Source/server) (P1 2026-12-01, P2 2026-12-01) =====
+   Transport core, shared by the main app and the light field page (field.html): login (password never stored), one ES256 key per
+   device (private key non-extractable, IndexedDB), push through a durable signed outbox (the exact signed bytes are kept until the
+   server answers, so a lost response is resent byte-identical and comes back duplicate), pull by gseq cursor, blobs (photo / voice)
+   by sha256 in IndexedDB, background sync. What is synced comes from mappers in SY.maps: field records and CDE status here,
+   BOQ / IPC / schedule / issues in c_sync_map.js (main app only). State transitions made on old information come back as proposals:
+   listed, never auto-merged. A pulled device.revoke for this device, or a 'revoked' answer, stops sync on this device.
+   Not yet: key rotation, member.role, issue status / comments, snapshots. */
+const SY={st:null,err:'',busy:null,log:[],who:'main',maps:[],timer:0,ms:0};
+const SY_STOP=['revoked','not_owner','not_member','actor_mismatch','bad_kid']; // this device / account cannot push: stop, do not skip
+const SY_SKIP=['bad_request','bad_alg','bad_body','bad_envelope','bad_hash','bad_sig','id_conflict','not_admin','unknown_device','bad_mime','too_large']; // this one event is bad: skip it, keep going
+function syS(){ if(!SY.st){ let j=null; try{ j=JSON.parse(localStorage.getItem('xto-sync')||'null'); }catch(e){}
+  SY.st=Object.assign({url:'',email:'',proj:'',token:'',uid:'',dev:'',seq:0,h:'',cur:{},ver:{},hd:{},auditIdx:0,props:[],snap:{},q:[],pend:null,bad:[],stop:'',up:{},bq:[]},j||{});
+  const S=SY.st; if(S.cursor!=null){ S.cur.main=S.cursor; delete S.cursor; } if(S.heads){ S.hd.main=S.heads; delete S.heads; } } return SY.st; }
+const sySave=()=>{ try{ localStorage.setItem('xto-sync',JSON.stringify(syS())); }catch(e){} };
+const syHd=()=>{ const S=syS(); return S.hd[SY.who]||(S.hd[SY.who]={}); }   // subject heads as this page has applied them
+const syVer=()=>{ const S=syS(); return S.ver[SY.who]||(S.ver[SY.who]={}); } // gseq of the last applied value per subject
+const syHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const syEnc=s=>new TextEncoder().encode(s);
+const syT=(e,a)=>typeof b2==='function'?b2(e,a):e;
+function syIdbOpen(db,mode,fn){ return new Promise((res,rej)=>{ const r=indexedDB.open(db,1); r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('k'))d.createObjectStore('k'); }; r.onerror=()=>rej(r.error); r.onsuccess=()=>{ const tx=r.result.transaction('k',mode), q=fn(tx.objectStore('k')); tx.oncomplete=()=>{ r.result.close(); res(q&&q.result); }; tx.onerror=()=>rej(tx.error); }; }); }
+const syKeyGet=()=>syIdbOpen('xto-sync-key','readonly',s=>s.get('dev'));
+const syKeyPut=k=>syIdbOpen('xto-sync-key','readwrite',s=>s.put(k,'dev'));
+const syBlobGet=sha=>syIdbOpen('xto-sync-blobs','readonly',s=>s.get(sha)); // {mime, buf}
+const syBlobPut=(sha,v)=>syIdbOpen('xto-sync-blobs','readwrite',s=>s.put(v,sha));
+const syBase=()=>syS().url.replace(/\/+$/,'');
+/* fetch with the user token; one silent token refresh on 401, then stop and ask to sign in again */
+async function syReq(method,path,body,raw){ const S=syS(), go=()=>fetch(syBase()+path,{method,headers:Object.assign({'Content-Type':raw?'application/octet-stream':'application/json'},S.token?{Authorization:S.token}:{}),body:raw||(body===undefined?undefined:JSON.stringify(body))});
+ let r=await go(); if(r.status===401&&S.token){ const f=await fetch(syBase()+'/api/collections/users/auth-refresh',{method:'POST',headers:{Authorization:S.token}}); if(f.ok){ S.token=(await f.json()).token; sySave(); r=await go(); } else { S.stop='signin'; sySave(); } } return r; }
+async function syApi(method,path,body){ const r=await syReq(method,path,body); let j=null; try{ j=await r.json(); }catch(e){} if(!r.ok){ const e=new Error((j&&(j.reason||j.message))||('HTTP '+r.status)); e.code=j&&j.code; e.status=r.status; throw e; } return j; }
+async function syLogin(url,email,password,proj){ const S=syS(); if(!/^https:\/\/|^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(url))throw new Error(syT('Server must be https (or localhost for tests)','السيرفر لازم يكون https (أو localhost للتجربة)'));
+ S.url=url; S.email=email; S.token=''; if(proj)S.proj=proj; const j=await syApi('POST','/api/collections/users/auth-with-password',{identity:email,password}); S.token=j.token; S.uid=j.record.id; if(S.stop==='signin')S.stop=''; sySave(); return S.uid; }
+async function syRegister(){ const S=syS(); const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']); const jwk=await crypto.subtle.exportKey('jwk',kp.publicKey);
+ const r=await syApi('POST','/api/collections/devices/records',{owner:S.uid,pubkey:{kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y},alg:'ES256',label:(navigator.platform||'device')+' T.O X'}); await syKeyPut(kp.privateKey); Object.assign(S,{dev:r.id,seq:0,h:'',pend:null,stop:''}); sySave(); return r.id; }
+function syUuid(){ return crypto.randomUUID?crypto.randomUUID():'u'+Date.now().toString(36)+Math.random().toString(36).slice(2); }
+async function sySign(env){ const key=await syKeyGet(); if(!key)throw new Error(syT('Register this device first','سجّل الجهاز ده الأول')); const b=JSON.stringify(env); return {env,b,sig:syHex(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,syEnc(b)))}; }
+function syEnv(f){ const S=syS(); return Object.assign({v:1,id:syUuid(),proj:S.proj,dev:S.dev,seq:S.seq+1,prev:S.h,t:new Date().toISOString(),actor:{uid:S.uid,role:(typeof cdeRole==='function'?cdeRole():'appointed_party')},prov:{src:'human',pack:SY.who==='lite'?'tox-field':'tox-app'}},f); }
+/* ---- blobs: bytes in IndexedDB by sha256; upload before the event that names them; downloads are hash-checked ---- */
+function syDataUrl(u){ const m=/^data:([^;,]+)[^,]*?(;base64)?,(.*)$/.exec(u||''); if(!m)return null; const s=m[2]?atob(m[3]):decodeURIComponent(m[3]), a=new Uint8Array(s.length); for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i); return {mime:m[1].toLowerCase(),buf:a.buffer}; }
+async function syBlobAdd(buf,mime){ const sha=syHex(await crypto.subtle.digest('SHA-256',buf)); mime=String(mime||'').split(';')[0].trim().toLowerCase(); /* MediaRecorder says audio/webm;codecs=opus, the server whitelist has no parameters */ await syBlobPut(sha,{mime,buf}); return {sha256:sha,size:buf.byteLength,mime}; }
+async function syBlobUp(a){ const S=syS(); if(S.up[a.sha256])return a; const v=await syBlobGet(a.sha256); if(!v)throw Object.assign(new Error('blob missing on this device'),{code:'blob_missing'});
+ const r=await syReq('PUT','/api/tox/blob/'+encodeURIComponent(S.proj)+'/'+a.sha256+'?mime='+encodeURIComponent(a.mime),undefined,v.buf); let j=null; try{ j=await r.json(); }catch(e){}
+ if(!r.ok){ const e=new Error((j&&j.reason)||('HTTP '+r.status)); e.code=(j&&j.code)||(r.status===413?'too_large':''); e.status=r.status; throw e; } S.up[a.sha256]=1; sySave(); return a; }
+async function syBlobFetch(sha){ if(await syBlobGet(sha))return true; const r=await syReq('GET','/api/tox/blob/'+encodeURIComponent(syS().proj)+'/'+sha); if(!r.ok)return false; const buf=await r.arrayBuffer();
+ if(syHex(await crypto.subtle.digest('SHA-256',buf))!==sha)return false; await syBlobPut(sha,{mime:(r.headers.get('content-type')||'').split(';')[0],buf}); return true; }
+async function syBlobUrl(sha){ const v=await syBlobGet(sha); return v?URL.createObjectURL(new Blob([v.buf],{type:v.mime})):''; }
+function syImg(sha,style){ const i=document.createElement('img'); i.style.cssText=style||'height:48px;vertical-align:middle;margin-inline-end:6px'; syBlobUrl(sha).then(u=>{ if(u)i.src=u; else i.alt='…'; }); return i; }
+/* ---- push: one pending signed event at a time (S.pend), persisted before it is sent ---- */
+function syNext(){ const S=syS(); for(const m of SY.maps){ if(!m.collect)continue; const L=m.collect(S)||[]; if(L.length){ L[0].m=Object.assign({k:m.k},L[0].m||{}); return L[0]; } } return null; }
+function syDone(P,res){ const S=syS(), e=P.env, key=e.subj?e.subj.kind+':'+e.subj.id:''; if(res&&res.status==='accepted'&&key&&e.base!==undefined)syHd()[key]=res.h; /* own accepted value is applied again by the pull (applied-gseq is set only there) */
+ const m=SY.maps.find(x=>x.k===P.m.k); if(m&&m.done)m.done(P.m,res,e); if(e.type==='device.revoke'&&res&&e.subj.id===S.dev)S.stop='revoked'; }
+async function syResync(P){ const S=syS(), d=await syApi('GET','/api/collections/devices/records/'+S.dev), q=new URLSearchParams({filter:"(eid='"+P.env.id.replace(/'/g,'')+"')",skipTotal:'1'}), f=await syApi('GET','/api/collections/events/records?'+q);
+ const it=f&&f.items&&f.items[0]; S.seq=+d.last_seq||0; S.h=d.last_h||'';
+ if(it){ syDone(P,{status:it.status,h:it.h,gseq:it.gseq}); S.pend=null; sySave(); return true; } // it got there; the answer was lost
+ if(P.env.seq===S.seq+1&&P.env.prev===S.h)return false; // chain already right: something else is wrong
+ S.pend=Object.assign(await sySign(Object.assign({},P.env,{seq:S.seq+1,prev:S.h})),{m:P.m}); sySave(); return true; }
+async function syPush(){ const S=syS(); let sent=0,ok=0,prop=0,skip=0;
+ for(let n=0;n<5000&&!S.stop;n++){
+  if(!S.pend){ const it=syNext(); if(!it)break; if(it.prep)await it.prep(it.f); const f=it.f; if(f.base!==undefined)f.base=syHd()[f.subj.kind+':'+f.subj.id]||''; /* base = head right before this push */ S.pend=Object.assign(await sySign(syEnv(f)),{m:it.m}); sySave(); }
+  const P=S.pend, r=await syReq('POST','/api/tox/push',{b:P.b,sig:P.sig,alg:'ES256',kid:P.env.dev}); let j={}; try{ j=await r.json(); }catch(e){}
+  if(r.ok&&j.ok){ S.seq=P.env.seq; S.h=j.h; S.pend=null; sent++; if(j.status==='proposal')prop++; else ok++; syDone(P,j); sySave(); continue; }
+  const c=j.code||'';
+  if(c==='bad_seq'||c==='bad_prev'){ if(await syResync(P))continue; throw new Error(syT('Chain out of step: ','السلسلة مش متزامنة: ')+c); }
+  if(SY_STOP.includes(c)){ S.stop=c; sySave(); break; }
+  if(SY_SKIP.includes(c)){ S.bad.unshift({t:new Date().toISOString(),code:c,reason:j.reason||'',type:P.env.type,subj:P.env.subj}); S.bad=S.bad.slice(0,50); S.pend=null; skip++; syDone(P,null); sySave(); continue; }
+  throw new Error(j.reason||j.message||('HTTP '+r.status)); } // network / 5xx / 401: keep S.pend, try again later
+ try{ persist(); }catch(e){} sySave(); return {sent:sent+skip,accepted:ok,proposals:prop,skipped:skip}; }
+/* ---- pull: apply accepted events in gseq order (own ones too: the per-subject gseq makes a replay from cursor 0 land on the same state) ---- */
+async function syPull(){ const S=syS(), who=SY.who; let n=0, applied=0; const dirty=new Set();
+ for(;;){ const q=new URLSearchParams({filter:"(proj='"+S.proj.replace(/'/g,'')+"' && gseq>"+(+S.cur[who]||0)+")",sort:'gseq',perPage:'500',skipTotal:'1'}); const j=await syApi('GET','/api/collections/events/records?'+q); const items=(j&&j.items)||[]; if(!items.length)break;
+  for(const it of items){ n++; S.cur[who]=Math.max(+S.cur[who]||0,+it.gseq); let env=null; try{ env=JSON.parse(it.b); }catch(e){ continue; } const key=env.subj?env.subj.kind+':'+env.subj.id:'';
+   if(it.status==='accepted'&&env.base!==undefined&&key)syHd()[key]=it.h;
+   if(it.status==='proposal'){ if(!S.props.some(p=>p.eid===it.eid))S.props.push({eid:it.eid,type:env.type,subj:key,from:env.dev,reason:it.reason,data:env.data,at:env.t}); continue; }
+   if(it.status!=='accepted')continue;
+   if(env.type==='device.revoke'&&env.subj&&env.subj.id===S.dev)S.stop='revoked';
+   for(const m of SY.maps){ if(m.apply&&await m.apply(env,it,S)){ applied++; dirty.add(m); break; } } }
+  S.props=S.props.slice(-200); sySave(); if(items.length<500)break; }
+ for(const m of dirty)if(m.save)try{ m.save(); }catch(e){}
+ const miss=[]; for(const sha of S.bq)if(!(await syBlobFetch(sha).catch(()=>false)))miss.push(sha); S.bq=miss; /* blobs that failed earlier */
+ sySave(); return {pulled:n,applied}; }
+const syStopMsg=c=>c==='revoked'?syT('This device was revoked. Register it again (admin) or use another device.','الجهاز ده اتلغى. سجّله تاني (المدير) أو استخدم جهاز تاني.'):c==='signin'?syT('Session expired: sign in again.','الجلسة خلصت: ادخل تاني.'):syT('Sync stopped: ','المزامنة وقفت: ')+c;
+/* one sync at a time per page (in-flight promise) and across tabs of this origin (Web Locks; state re-read inside the lock) */
+function sySync(){ if(SY.busy)return SY.busy; SY.busy=(async()=>{ SY.err='';
+  const run=async()=>{ SY.st=null; const S=syS(); if(S.stop)throw new Error(syStopMsg(S.stop)); const p=await syPush(), q=await syPull();
+   SY.log.unshift(new Date().toISOString().slice(11,19)+' '+syT('sent ','اتبعت ')+p.sent+' ('+p.proposals+syT(' proposals',' اقتراح')+(p.skipped?', '+p.skipped+syT(' rejected',' مرفوض'):'')+') · '+syT('received ','وصل ')+q.pulled+' · '+syT('applied ','اتطبّق ')+q.applied+(S.stop?' · '+syStopMsg(S.stop):'')); SY.log=SY.log.slice(0,30); return {p,q}; };
+  try{ return navigator.locks?await navigator.locks.request('xto-sync',run):await run(); }catch(e){ SY.err=String(e.message||e); throw e; }
+  finally{ SY.busy=null; try{ if(typeof BP!=='undefined'&&BP.tab==='sync')BP.render(); }catch(e){} try{ if(SY.onDone)SY.onDone(); }catch(e){} } })(); return SY.busy; }
+/* background: every SY.ms while online, and when the browser comes back online; never while a sync (push) runs */
+function syTick(){ const S=syS(); if(!S.dev||!S.token||S.stop||SY.busy||(navigator.onLine===false))return; sySync().catch(()=>{}); }
+function syAuto(ms){ clearInterval(SY.timer); SY.ms=+ms||0; try{ localStorage.setItem('xto-sync-ms',String(SY.ms)); }catch(e){} if(SY.ms>0)SY.timer=setInterval(syTick,SY.ms); }
+addEventListener('online',()=>setTimeout(syTick,300));
+setTimeout(()=>{ let ms=300000; try{ const v=localStorage.getItem('xto-sync-ms'); if(v!=null)ms=+v; }catch(e){} if(!SY.timer)syAuto(ms); },0);
+function syRevoke(devId){ const S=syS(); S.q.push({id:syUuid(),f:{type:'device.revoke',subj:{kind:'device',id:String(devId)},data:{}}}); sySave(); return sySync(); }
+/* ---- core mappers: explicit queue, field records (+ blobs), CDE status ---- */
+SY.maps.push({k:'q',collect:S=>S.q.slice(0,1).map(x=>({f:JSON.parse(JSON.stringify(x.f)),m:{id:x.id}})),done:(m)=>{ const S=syS(); S.q=S.q.filter(x=>x.id!==m.id); }});
+SY.maps.push({k:'fld',
+ collect(){ const L=[]; ((typeof DATA!=='undefined'&&DATA&&DATA.field&&DATA.field.obs)||[]).slice().reverse().forEach(ob=>{ if(ob.synced||ob.fromDev)return;
+  L.push({m:{id:ob.id},f:{type:ob.type||(ob.photo||ob.photoSha?'photo.add':'note.add'),subj:{kind:'field',id:ob.id},data:{kind:ob.kind,note:ob.note||'',pos:ob.pos||null,qr:ob.qr||'',hasPhoto:!!(ob.photo||ob.photoSha),hasVoice:!!(ob.audio||ob.audioSha),at:ob.at,by:ob.by}},
+   prep:async f=>{ const att=[]; for(const [src,sk,k] of [[ob.photo,ob.photoSha,'photoSha'],[ob.audio,ob.audioSha,'audioSha']]){ let a=null;
+     if(sk){ const v=await syBlobGet(sk); if(v)a={sha256:sk,size:v.buf.byteLength,mime:v.mime}; } else if(src){ const d=syDataUrl(src); if(d)a=await syBlobAdd(d.buf,d.mime); }
+     if(!a)continue; try{ await syBlobUp(a); att.push(a); f.data[k]=a.sha256; }catch(e){ if(!SY_SKIP.includes(e.code))throw e; f.data[k+'Err']=e.code; } } if(att.length)f.att=att; }}); }); return L; },
+ done(m){ const ob=((DATA.field&&DATA.field.obs)||[]).find(o=>o.id===m.id); if(ob)ob.synced=true; try{ persist(); }catch(e){} },
+ async apply(env,it,S){ if(!/^(note|photo)\.add$/.test(env.type)||!env.subj||env.subj.kind!=='field')return false; const F=(DATA.field=DATA.field||{obs:[]}); if(F.obs.some(o=>o.id===env.subj.id))return false;
+  const ob=Object.assign({id:env.subj.id,type:env.type,fromDev:env.dev,synced:true},env.data||{}); F.obs.push(ob); F.obs.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  for(const a of env.att||[])if(!(await syBlobFetch(a.sha256).catch(()=>false))&&!S.bq.includes(a.sha256))S.bq.push(a.sha256); return true; },
+ save(){ try{ persist(); }catch(e){} }});
+SY.maps.push({k:'cde',
+ collect(S){ if(typeof CDEA==='undefined')return []; const L=[]; (CDEA.log||[]).slice(S.auditIdx).forEach((e,k)=>{ if(e.fromDev)return; const isProp=/^PROP-/.test(e.doc||''); L.push({m:{ai:S.auditIdx+k+1},f:{type:isProp?'approval.decide':'cde.status',subj:isProp?{kind:'proposal',id:e.doc}:{kind:'cde_doc',id:e.doc,rev:e.rev},base:'',data:{act:e.act,from:e.from,to:e.to,role:e.role,t:e.t,h:e.h}}}); }); return L; },
+ done(m){ const S=syS(); S.auditIdx=Math.max(S.auditIdx,m.ai); },
+ apply(env,it){ if(env.type!=='cde.status'||!env.subj||env.subj.kind!=='cde_doc'||typeof DC==='undefined')return false; const key='cde_doc:'+env.subj.id, V=syVer(); if((V[key]||0)>=it.gseq)return false; V[key]=it.gseq;
+  const d=(DC.docs||[]).find(x=>x.ref===env.subj.id); if(d&&env.data&&env.data.to&&d.status!==env.data.to){ d.status=env.data.to; (d.log=d.log||[]).push([env.t,'status '+env.data.to+' (sync from '+env.dev+')']); } return true; },
+ save(){ try{ dcSave(); }catch(e){} }});
+function syPanel(b){ const S=syS(), F={url:S.url||'',email:S.email||'',pw:'',proj:S.proj||'',rv:''};
+ b.append(el('h3',{text:b2('Company server sync','المزامنة مع سيرفر الشركة')}),el('p',{class:'small',text:b2('Signed, append-only sync (event schema v1): field records with photos and voice, CDE status, BOQ rates, IPC submit / certify, schedule progress and new issues. A change made on old information comes back as a proposal, never overwritten. Runs in the background while online.','مزامنة موقّعة ومتراكمة (event schema v1): تسجيلات الموقع بالصور والصوت، حالة الـ CDE، أسعار المقايسة، تقديم واعتماد المستخلص، نسب الإنجاز، والمشاكل الجديدة. التغيير اللي اتعمل على معلومة قديمة بيرجع كاقتراح ومفيش حاجة بتتكتب فوق حاجة. بتشتغل في الخلفية طول ما فيه نت.')}));
+ const I=(k,ph,t,w)=>el('input',{type:t||'text',value:F[k],placeholder:ph,style:'width:'+(w||200)+'px;margin:2px',oninput:e=>{ F[k]=e.target.value.trim(); }}), R=fn=>async()=>{ try{ await fn(); SY.err=''; }catch(e){ SY.err=String(e.message||e); } BP.render(); };
+ b.append(el('div',{},I('url','https://server.company.com'),I('proj',b2('project id','كود المشروع'),'text',120)),el('div',{},I('email','e-mail','email'),I('pw',b2('password','كلمة السر'),'password',140),
+  el('button',{text:b2('Sign in','دخول'),onclick:R(async()=>{ await syLogin(F.url,F.email,F.pw,F.proj); F.pw=''; })}),
+  el('button',{text:b2('Register this device','سجّل الجهاز ده'),disabled:S.token?null:'',onclick:R(syRegister)}),
+  el('button',{text:b2('Sync now','زامن دلوقتي'),disabled:S.dev?null:'',onclick:()=>sySync().catch(()=>{})})),
+  el('div',{class:'small'},b2('Background every ','في الخلفية كل '),el('select',{onchange:e=>{ syAuto(+e.target.value); BP.render(); }},...[[0,b2('off','مقفول')],[60000,'1 min'],[300000,'5 min'],[900000,'15 min']].map(([v,t])=>el('option',{value:v,text:t,selected:SY.ms===v?'':null})))),
+  el('p',{class:'small',text:(S.uid?b2('Signed in ','داخل ')+S.email:b2('Not signed in','مش داخل'))+(S.dev?' · '+b2('device ','الجهاز ')+S.dev+' · seq '+S.seq:'')+' · '+b2('cursor ','المؤشر ')+(S.cur[SY.who]||0)+(S.pend?' · '+b2('1 waiting for the server','1 مستني السيرفر'):'')}),
+  el('p',{style:'color:#c33',text:(S.stop?syStopMsg(S.stop)+' ':'')+SY.err}),el('pre',{class:'small',style:'white-space:pre-wrap',text:SY.log.slice(0,8).join('\n')}));
+ if(typeof syIpcAct==='function')b.append(el('div',{},el('b',{text:b2('IPC no. ','المستخلص رقم ')+((DC.ipc&&DC.ipc.no)||'')+' '+((DC.ipc&&DC.ipc.state)||'')+' '}),el('button',{text:b2('Submit IPC','قدّم المستخلص'),disabled:S.dev?null:'',onclick:R(()=>syIpcAct('submit'))}),el('button',{text:b2('Certify IPC','اعتمد المستخلص'),disabled:S.dev?null:'',onclick:R(()=>syIpcAct('certify'))})));
+ b.append(el('div',{class:'small'},b2('Revoke device (lost phone): ','إلغاء جهاز (موبايل ضاع): '),I('rv',b2('device id','كود الجهاز'),'text',150),el('button',{text:b2('Revoke','ألغِ'),disabled:S.dev?null:'',onclick:R(()=>{ if(F.rv&&confirm(b2('Revoke device ','إلغاء الجهاز ')+F.rv+'?'))return syRevoke(F.rv); })})));
+ if(S.props.length){ b.append(el('h4',{text:b2('Conflicts returned as proposals','تعارضات رجعت كاقتراحات')})); S.props.slice(-20).reverse().forEach(p=>b.appendChild(el('div',{class:'small',style:'border-bottom:1px solid #555;padding:3px'},String(p.at).slice(0,16)+' · '+p.type+' · '+p.subj+' · '+(p.reason||'')+' · '+JSON.stringify(p.data||{}).slice(0,80)))); }
+ if(S.bad.length){ b.append(el('h4',{text:b2('Rejected by the server (not retried)','رفضها السيرفر (مش هتتبعت تاني)')})); S.bad.slice(0,10).forEach(x=>b.appendChild(el('div',{class:'small'},x.t.slice(0,16)+' · '+x.type+' · '+x.code+' · '+x.reason))); }
+}
+if(typeof BP_TABS!=='undefined')BP_TABS.push(['sync','Sync','المزامنة',syPanel]);
+if(typeof XCMD==='function')XCMD('sync_now','share','Sync with the company server','زامن مع سيرفر الشركة',()=>bpOpen('sync'));
+
+SY.who='lite';
+const FL={pos:null,qr:'',photo:null,audio:null,rec:null,note:'',kind:'IR',msg:'',pw:''};
+function h(t,p,...k){ const e=document.createElement(t); Object.entries(p||{}).forEach(([a,v])=>{ if(v==null)return; if(a.startsWith('on'))e[a]=v; else if(a==='text')e.textContent=v; else e.setAttribute(a,v); }); k.flat().forEach(c=>{ if(c!=null&&c!=='')e.append(c.nodeType?c:document.createTextNode(String(c))); }); return e; }
+function flMsg(s){ FL.msg=s; flRender(); }
+function flGps(){ return new Promise(res=>{ if(!navigator.geolocation)return res(null); navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,alt:p.coords.altitude,t:new Date(p.timestamp).toISOString()}),()=>res(null),{enableHighAccuracy:true,timeout:15000,maximumAge:0}); }); }
+function flJpeg(file){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(file), i=new Image(); i.onload=()=>{ const s=Math.min(1,1280/Math.max(i.width,i.height)), c=document.createElement('canvas'); c.width=Math.round(i.width*s); c.height=Math.round(i.height*s); c.getContext('2d').drawImage(i,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error('jpeg')),'image/jpeg',.7); }; i.onerror=rej; i.src=u; }); }
+async function flQr(file){ if(typeof BarcodeDetector==='undefined')return ''; try{ const r=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(file)); return r[0]?r[0].rawValue:''; }catch(e){ return ''; } }
+async function flPhoto(file){ try{ const b=await flJpeg(file); FL.photo=await syBlobAdd(await b.arrayBuffer(),'image/jpeg'); FL.qr=FL.qr||await flQr(file); }catch(e){ FL.msg=String(e.message||e); } flRender(); }
+async function flVoice(){ if(FL.rec){ FL.rec.stop(); return; } try{ const st=await navigator.mediaDevices.getUserMedia({audio:true}), ch=[], mr=new MediaRecorder(st); mr.ondataavailable=e=>ch.push(e.data);
+ mr.onstop=async()=>{ st.getTracks().forEach(t=>t.stop()); const bl=new Blob(ch,{type:mr.mimeType||'audio/webm'}); FL.audio=await syBlobAdd(await bl.arrayBuffer(),bl.type); FL.rec=null; flRender(); }; mr.start(); FL.rec=mr; flRender(); }catch(e){ flMsg(b2('Microphone not available: ','الميكروفون مش متاح: ')+e.message); } }
+function flSave(){ if(!FL.photo&&!FL.note&&!FL.audio)return flMsg(b2('Add a photo, a note or a voice note','ضيف صورة أو ملاحظة أو صوت'));
+ const ob={id:'f'+Date.now().toString(36)+Math.floor(Math.random()*90+10),at:new Date().toISOString(),by:'field',kind:FL.kind,note:FL.note,pos:FL.pos,qr:FL.qr,photoSha:FL.photo?FL.photo.sha256:'',audioSha:FL.audio?FL.audio.sha256:'',type:FL.photo?'photo.add':'note.add',synced:false};
+ DATA.field.obs.unshift(ob); persist(); Object.assign(FL,{photo:null,audio:null,pos:null,qr:'',note:'',msg:b2('Saved on the phone','اتحفظ على الموبايل')}); flRender(); syTick(); return ob; }
+function flRender(){ const R=document.getElementById('app'); if(!R)return; const S=syS(), big='big', pin=h('input',{type:'file',accept:'image/*',capture:'environment',style:'display:none',onchange:e=>{ const f=e.target.files[0]; if(f)flPhoto(f); }}), wait=DATA.field.obs.filter(o=>!o.synced&&!o.fromDev).length;
+ const I=(k,ph,t)=>h('input',{type:t||'text',value:k==='pw'?FL.pw:(S[k]||''),placeholder:ph,oninput:e=>{ if(k==='pw')FL.pw=e.target.value; else S[k]=e.target.value.trim(); }});
+ R.replaceChildren(
+  h('header',{},h('b',{text:'T.O X · '+b2('Field','الموقع')}),h('span',{class:navigator.onLine?'on':'off',text:navigator.onLine?b2(' online',' متصل'):b2(' offline',' من غير نت')}),h('button',{class:'sm',text:lang==='ar'?'EN':'ع',onclick:()=>{ lang=lang==='ar'?'en':'ar'; try{ localStorage.setItem('xto-field-lang',lang); }catch(e){} document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr'; flRender(); }})),
+  h('section',{},pin,h('div',{class:'row'},h('button',{class:big,text:'📷 '+b2('Photo','صورة'),onclick:()=>pin.click()}),h('button',{class:big,text:'📍 GPS',onclick:async()=>{ FL.pos=await flGps(); if(!FL.pos)FL.msg=b2('Location not available','الموقع مش متاح'); flRender(); }}),h('button',{class:big,text:'🎙 '+(FL.rec?b2('Stop','وقّف'):b2('Voice','صوت')),onclick:flVoice})),
+   h('div',{class:'row'},h('select',{onchange:e=>{ FL.kind=e.target.value; }},['IR','NCR','NOTE'].map(k=>h('option',{value:k,text:k,selected:FL.kind===k?'':null})))),
+   h('textarea',{rows:3,placeholder:b2('What did you see?','شفت إيه؟'),oninput:e=>{ FL.note=e.target.value; }},FL.note),
+   h('div',{class:'small'},FL.photo?syImg(FL.photo.sha256):'',[FL.photo?b2('photo ✓','صورة ✓'):'',FL.pos?'GPS ±'+Math.round(FL.pos.acc)+' m ('+b2('not for setting-out','مش للتوقيع')+')':'',FL.qr?'QR: '+FL.qr:'',FL.audio?b2('voice ✓','صوت ✓'):''].filter(Boolean).join(' · ')),
+   h('button',{class:'big save',text:b2('Save record','احفظ التسجيل'),onclick:flSave}),h('div',{class:'msg',text:FL.msg})),
+  h('section',{},h('b',{text:b2('Sync','المزامنة')+' · '+b2('waiting ','منتظر ')+wait}),
+   S.token?'':h('div',{},I('url','https://server.company.com'),I('proj',b2('project id','كود المشروع')),I('email','e-mail','email'),I('pw',b2('password','كلمة السر'),'password'),
+    h('button',{text:b2('Sign in','دخول'),onclick:async()=>{ try{ await syLogin(S.url,S.email,FL.pw,S.proj); FL.pw=''; FL.msg=''; }catch(e){ FL.msg=String(e.message||e); } flRender(); }})),
+   S.token&&!S.dev?h('button',{text:b2('Register this phone','سجّل الموبايل ده'),onclick:async()=>{ try{ await syRegister(); }catch(e){ FL.msg=String(e.message||e); } flRender(); }}):'',
+   S.dev?h('button',{text:b2('Sync now','زامن دلوقتي'),onclick:()=>sySync().catch(()=>{})}):'',
+   h('div',{class:'small',text:(S.email||'')+(S.dev?' · '+S.dev:'')+(S.stop?' · '+syStopMsg(S.stop):'')+(SY.err?' · '+SY.err:'')+(SY.log[0]?' · '+SY.log[0]:'')})),
+  h('section',{},h('b',{text:b2('Records','التسجيلات')+' ('+DATA.field.obs.length+')'}),DATA.field.obs.slice(0,30).map(ob=>h('div',{class:'rec'},ob.photoSha?syImg(ob.photoSha):'',String(ob.at||'').slice(0,16).replace('T',' ')+' · '+(ob.kind||'')+' · '+String(ob.note||'').slice(0,60)+(ob.audioSha?' · 🎙':'')+(ob.pos?' · ±'+Math.round(ob.pos.acc)+' m':'')+' · '+(ob.fromDev?'⇣':ob.synced?'✓':'…')))));
+}
+SY.onDone=flRender; addEventListener('online',flRender); addEventListener('offline',flRender);
+document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+addEventListener('DOMContentLoaded',flRender); if(document.readyState!=='loading')flRender();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('field_sw.js',{scope:'./field.html'}).catch(()=>{});
+
+</script></body></html>
