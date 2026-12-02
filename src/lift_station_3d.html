@@ -9240,9 +9240,11 @@ function rsParse(text){ const s=rsNorm(text); if(!/(render|ريندر|رندر|�
 { const _p=xaPre; xaPre=function(text){ let o=null; try{ o=rsParse(text); }catch(e){} if(!o)return _p(text); const say=(en,ar)=>{ try{ say2(b2(en,ar),'a'); }catch(e){} }; if(o.kind==='open'){ rsOpen(); say('Opened the Render Studio.','فتحت استوديو الريندر.'); return true; } if(o.kind==='cancel'){ TOXAPI.renderCancel(); say('Cancelling the render.','بلغي الريندر.'); return true; } if(RS.busy){ say('A render is already running. Say "cancel render" to stop it.','في ريندر شغال. قول "الغي الريندر" لإيقافه.'); return true; } o.download=true; say('Starting a '+(o.kind==='video'?(o.dur||10)+' s '+o.move+' video':'still')+' render. Progress is in the Render Studio pane.','بدأت ريندر '+(o.kind==='video'?'فيديو '+o.move+' '+(o.dur||10)+' ثانية':'صورة')+'. التقدم في استوديو الريندر.'); rsOpen(); TOXAPI.render(o).then(r=>say(r?'Done: '+r.name+' ('+r.w+'×'+r.h+', '+r.secs+' s). Downloaded.':'The render did not finish: '+RS.msg,r?'تم: '+r.name+' ('+r.w+'×'+r.h+'، '+r.secs+' ث). اتنزّل.':'الريندر ماخلصش: '+RS.msg)).catch(e=>say('Render failed: '+e.message,'الريندر فشل: '+e.message)); return true; }; }
 TOXAPI.renderParse=rsParse; window.TOX=Object.freeze(Object.assign({version:'1'},TOXAPI));
 /* ====== demo_stub.js - launcher for the "Project 6868" guided demo. This is ALL that runs at page start: it only registers two commands and adds two buttons.
-   The player and the chapters (demo_core.js + demo_ch*.js) sit in a plain-text script block with id xDemoSrc (never executed by the browser) and are evaluated inside this closure (direct eval) on the first click. ====== */
+   The player and the chapters (demo_core.js + demo_ch*.js) sit in a plain-text script block with id xDemoSrc (never executed by the browser) and are injected as a script on the first click and see this closure through demoScope() (no eval). ====== */
 const DMX={loaded:false,api:null};
-function demoLoad(){ if(DMX.api)return DMX.api; const n=document.getElementById('xDemoSrc'); if(!n)throw new Error('demo source is missing from this build'); const src=n.text; DMX.api=eval(src+'\n;DEMO;'); n.remove(); DMX.loaded=true; return DMX.api; }
+function demoLoad(){ if(DMX.api)return DMX.api; const n=document.getElementById('xDemoSrc'); if(!n)throw new Error('demo source is missing from this build'); const s=document.createElement('script'); s.text=n.text; document.head.appendChild(s); s.remove(); const f=window.__xDemoF; try{ delete window.__xDemoF; }catch(e){} if(typeof f!=='function')throw new Error('demo source did not load'); DMX.api=f(demoScope()); n.remove(); DMX.loaded=true; return DMX.api; }
+/* no eval: build.py wraps the xDemoSrc text as window.__xDemoF=function(S){with(S){...}} and fills demoScope with a getter / setter per app-closure name the demo uses */
+function demoScope(){ return {/*@@DEMO_SCOPE@@*/}; }
 function demoStart(o){ try{ return demoLoad().start(o||{}); }catch(e){ xSt(String(e.message||e)); throw e; } }
 function demoStop(){ if(DMX.api)DMX.api.stop(); }
 XCMD('demo_start','video','Project 6868 guided demo','ديمو موجّه: مشروع 6868',()=>demoStart());
@@ -15420,6 +15422,85 @@ const DBDEF={t:['Project dashboard','لوحة المشروع'],ic:'layout',el:()
 function dbOpen2(pg){ if(pg)DB.page=pg; try{ wxOpen('pane:dash',[.02,.03,.96,.94]); }catch(e){ console.warn('dash',e); } dbRender(); }
 XCMD('proj_dash','layout','Project dashboard (all data)','لوحة المشروع (كل البيانات)',()=>dbOpen2());
 try{ const R=RIB.find(t=>t[0]==='dc')||RIB.find(t=>t[0]==='office'); if(R){ const g=R[2].find(g=>g[1].includes('bim_office')); if(g&&!g[1].includes('proj_dash'))g[1].unshift('proj_dash'); } }catch(e){}
+/* ===== Integration lane (2026-12-01): the programs pass data to each other. Wraps existing functions; no store is moved.
+   1. Clash -> issue / BCF: "To issue" per row in the N.X Clash Detective and in the site clash report. The issue carries both
+      elements (station group pid#idx, R.X id, or the IFC 4.3 site key n43:<net>:p:<pipe>:<a>><b> / n43:<net>:n:<MH>) in els and
+      viewpoint sel, so the BCF Component IfcGuid equals the GlobalId the IFC / IFC 4.3 export writes. A site row whose code is a
+      building, culvert or data note has no IFC element: it is named in the description, never given an invented GUID. ===== */
+const IG_GUID=/^[0-3][0-9A-Za-z_$]{21}$/;
+{ const _g=isIfcG; isIfcG=function(x){ const s=String(x); if(IG_GUID.test(s))return s; if(s.indexOf('n43:')===0)return ifcGid(s); return _g(x); }; }
+/* site label ("Sewer P-14", "Fire (zone B) MH-3") -> IFC 4.3 key, '' when ifc43() writes no element for it (same filters as ifc43) */
+function igSiteKey(lbl){ if(typeof NETS==='undefined'||typeof clxNet==='undefined'||typeof IFC43SYS==='undefined')return ''; const s=String(lbl||'');
+ for(const k of Object.keys(clxNet).sort((a,b)=>clxNet[b][0].length-clxNet[a][0].length)){ const pre=clxNet[k][0]+' '; if(s.indexOf(pre)!==0)continue; const id=s.slice(pre.length), N=NETS[k]; if(!N||!IFC43SYS[k])return '';
+  const p=(N.pipes||[]).find(q=>q[0]===id); if(p)return ((+p[3]||+p[9]||0)>0&&p[7]&&p[7].length>=4&&isFinite(+p[4])&&isFinite(+p[5]))?'n43:'+k+':p:'+p[0]+':'+p[1]+'>'+p[2]:'';
+  const n=(N.nodes||[]).find(q=>q[0]===id); return n&&/^MH/i.test(id)&&isFinite(+n[3])&&isFinite(+n[4])&&+n[3]>+n[4]?'n43:'+k+':n:'+id:''; } return ''; }
+/* N.X item key -> issue element key: R.X id, or the station instance (pid#idx) of that part nearest the clash point */
+function igNvKey(k,pt){ if(k.indexOf('r:')===0)return k.slice(2); if(k.indexOf('p:')!==0)return ''; const pid=k.slice(2), P=new T.Vector3(...pt); let best='', bd=Infinity;
+ (parts[pid]||[]).forEach(g=>{ const b=new T.Box3().setFromObject(g); if(b.isEmpty())return; const d=b.distanceToPoint(P); if(d<bd){ bd=d; best=pid+'#'+g.userData.idx; } }); return best; }
+const igFind=src=>IS.list.find(i=>i.src===src);
+/* issue with elements and viewpoint; cam = [pos,tgt] overrides the captured camera (N.X flies, so the camera is not there yet) */
+function igIssue(o,keys,cam){ const ks=keys.filter(Boolean), i=isNew(Object.assign({els:ks},o)); i.els=ks;
+ if(!i.vp)i.vp={pos:cam?cam[0]:[10,10,10],tgt:cam?cam[1]:[0,0,0],up:[0,1,0],fov:60,sel:[],clip:[],snap:''}; else if(cam){ i.vp.pos=cam[0]; i.vp.tgt=cam[1]; i.vp.snap=''; /* the snapshot shows the view before the fly-to */ }
+ i.vp.sel=ks; isSave(); return i; }
+function igNvIssue(r){ const src='nv:'+r.sig, had=igFind(src); if(had){ IS.sel=had.id; isSave(); return had; }
+ const ka=igNvKey(r.a,r.pt), kb=igNvKey(r.b,r.pt); let d=4; try{ d=Math.max(2.5,nvBox([r.a,r.b]).getSize(new T.Vector3()).length()*1.2); }catch(e){} const p=r.pt;
+ try{ nvClashShow(r); }catch(e){}
+ return igIssue({src,title:b2('Clash: ','تعارض: ')+r.aN+' × '+r.bN,prio:r.dist<0?'High':'Normal',desc:(r.type||'')+' · '+(r.test||'')+' · '+b2('distance ','المسافة ')+r.dist+' m · '+b2('point ','النقطة ')+r.pt.join(', ')+'\n'+r.aN+' ['+(ka||'-')+'] / '+r.bN+' ['+(kb||'-')+']'},[ka,kb],[[p[0]+d*.7,p[1]+d*.5,p[2]+d*.7],p.slice()]); }
+function igSiteIssue(r){ const src='site:'+[r[2],r[3],r[7]].join('|'), had=igFind(src); if(had){ IS.sel=had.id; isSave(); return had; }
+ try{ clxFrame(r); }catch(e){} const ka=igSiteKey(r[2]), kb=igSiteKey(r[3]), no=[[r[2],ka],[r[3],kb]].filter(x=>x[0]&&!x[1]).map(x=>x[0]);
+ return igIssue({src,title:b2('Site clash: ','تعارض موقع: ')+r[7]+' · '+r[2]+(r[3]?' / '+r[3]:''),prio:r[1]==='Data issue'?'Normal':'High',desc:r[1]+' · '+r[6]+' · x '+r[4]+', y '+r[5]+'\n'+b2('Measured: ','المقاس: ')+r[8]+'\n'+b2('Required: ','المطلوب: ')+r[9]+'\n'+b2('Fix: ','الحل: ')+r[10]+(no.length?'\n'+b2('No IFC element for: ','مفيش عنصر IFC لـ: ')+no.join(', '):'')},[ka,kb]); }
+const igBtn=(i,fn)=>el('button',{class:'nvbt','data-a':'toissue',text:i?'#'+i.no:b2('To issue','لمشكلة'),title:b2('Create an issue (BCF) with both elements and the viewpoint','اعمل مشكلة (BCF) بالعنصرين والمنظور'),onclick:e=>{ e.stopPropagation(); const n=fn(); e.target.textContent='#'+n.no; try{ isRender(); }catch(err){} xSt(b2('Issue #','مشكلة #')+n.no); }});
+{ const _r=nvClRes; nvClRes=function(b){ _r(b); const all=nvClAll(); b.querySelectorAll('thead tr').forEach(h=>h.appendChild(el('th',{text:b2('Issue','مشكلة')})));
+ b.querySelectorAll('tr[data-id]').forEach(tr=>{ const r=all.find(x=>x.id===tr.dataset.id); if(r)tr.appendChild(el('td',{},igBtn(igFind('nv:'+r.sig),()=>igNvIssue(r)))); }); }; }
+{ const _t=rvTable; rvTable=function(H,rows,onRow){ const d=_t(H,rows,onRow); if(typeof CLXH==='undefined'||H!==CLXH)return d; const h=d.querySelector('thead tr'); if(h)h.appendChild(el('th',{text:b2('Issue','مشكلة')}));
+ d.querySelectorAll('tbody tr').forEach((tr,k)=>{ const r=rows[k]; if(r)tr.appendChild(el('td',{},igBtn(igFind('site:'+[r[2],r[3],r[7]].join('|')),()=>igSiteIssue(r)))); }); return d; }; }
+window.igx={siteKey:igSiteKey,nvKey:igNvKey,nvIssue:igNvIssue,siteIssue:igSiteIssue};
+/* 2. Field record -> issue and element. A QR value that is an IFC GlobalId (22 chars) or EL:<tag or item code> links the record to
+   that element; an NCR record also opens an issue (with the element, if any), and the NCR document is linked to that issue. */
+function igQrEl(v){ v=String(v||'').trim(); if(!v)return null; let E=[]; try{ E=bxEls(); }catch(e){} const key=e=>e.gk.indexOf('rx:')===0?e.gk.slice(3):e.gk;
+ const m=/^EL:(.+)$/i.exec(v); if(m){ const c=m[1].trim(), e=E.find(x=>x.tag===c)||E.find(x=>x.code===c); return e?{key:key(e),guid:e.attr.GlobalId,tag:e.tag}:null; }
+ if(!IG_GUID.test(v))return null; const e=E.find(x=>x.attr.GlobalId===v); return e?{key:key(e),guid:v,tag:e.tag}:{key:v,guid:v,tag:''}; }
+function igFieldIssue(ob){ const had=ob.issue&&isGet(ob.issue); if(had)return had; const ks=ob.elKey?[ob.elKey]:[];
+ const i=igIssue({src:'field:'+ob.id,title:'NCR: '+(ob.note||b2('Site record','تسجيل موقع')).slice(0,70),prio:'High',desc:(ob.note||'')+(ob.pos?'\nGPS '+ob.pos.lat.toFixed(6)+', '+ob.pos.lon.toFixed(6)+' (±'+Math.round(ob.pos.acc)+' m)':'')+(ob.qr?'\nQR: '+ob.qr:'')+(ob.el?'\n'+b2('Element ','العنصر ')+(ob.elTag||'')+' '+ob.el:'')+'\n'+b2('Field record ','تسجيل موقع ')+ob.id},ks);
+ if(ob.photo&&!i.vp.snap)i.vp.snap=ob.photo; ob.issue=i.id; isSave(); fdSave(); return i; }
+{ const _a=fdAdd; fdAdd=function(o){ const ob=_a(o), L=igQrEl(ob.qr); if(L){ ob.el=L.guid; ob.elTag=L.tag; ob.elKey=L.key; } if(ob.kind==='NCR')igFieldIssue(ob); fdSave(); return ob; }; }
+{ const _d=fdToDoc; fdToDoc=function(ob){ const fresh=!ob.doc, ref=_d(ob), d=(DC.docs||[]).find(x=>x.ref===ref); if(!d)return ref;
+ if(fresh&&ob.el){ d.body=(d.body||'')+'\n'+b2('Element ','العنصر ')+(ob.elTag||'')+' (IFC GlobalId '+ob.el+')'; d.el=ob.el; }
+ if(ob.kind==='NCR'){ const i=igFieldIssue(ob); if(i&&!i.doc){ i.doc=d.id; isComment(i,'NCR '+ref,true); } } try{ dcSave(); }catch(e){} return ref; }; }
+Object.assign(window.igx,{qrEl:igQrEl,fieldIssue:igFieldIssue});
+/* 3. Project graph: issues, MIDP rows, field records, clashes (N.X and site) and site network pipes / manholes. Ids reuse the
+   existing schemes (el:<GlobalId>, doc:<ref>, act:<id>), so links land on the nodes pgGraph already makes. */
+{ const _g=pgGraph; pgGraph=function(){ const G=_g(), N=G.nodes, Ed=G.edges, has=new Set(N.map(n=>n.id)), add=(id,t,lab)=>{ if(!has.has(id)){ has.add(id); N.push({id,t,lab}); } return id; }, link=(a,b,r)=>Ed.push([a,b,r]), elOf=k=>{ try{ return k?'el:'+isIfcG(k):''; }catch(e){ return ''; } };
+ try{ if(typeof NETS!=='undefined'&&typeof IFC43SYS!=='undefined')Object.keys(IFC43SYS).forEach(k=>{ const D=NETS[k]; if(!D||!D.pipes)return; const lab=(typeof clxNet!=='undefined'&&clxNet[k]?clxNet[k][0]:k)+' ';
+  (D.nodes||[]).forEach(n=>{ const sk=igSiteKey(lab+n[0]); if(sk)add('el:'+ifcGid(sk),'manhole',lab+n[0]); });
+  D.pipes.forEach(p=>{ const sk=igSiteKey(lab+p[0]); if(!sk)return; const id=add('el:'+ifcGid(sk),'pipe',lab+p[0]); [p[1],p[2]].forEach(m=>{ const mk=igSiteKey(lab+m); if(mk)link(id,'el:'+ifcGid(mk),'connects'); }); }); }); }catch(e){ console.warn('graph nets',e); }
+ (IS.list||[]).forEach(i=>{ const id=add('iss:'+i.guid,'issue','#'+i.no+' '+i.title); (i.els||[]).forEach(k=>{ const e=elOf(k); if(e){ add(e,'element',k); link(id,e,'about'); } }); const d=i.doc&&isDocOf(i); if(d)link(id,'doc:'+d.ref,'recorded_in'); });
+ try{ (bpD().midp||[]).forEach((r,ix)=>{ const id=add('midp:'+(ix+1),'deliverable',r.d||'MIDP '+(ix+1)), d=bpDocOf(r); if(d)link(id,'doc:'+d.ref,'delivered_as'); const a=r.act&&ACT.find(x=>x.id===r.act||x.key===r.act); if(a)link(id,'act:'+a.id,'needed_by'); }); }catch(e){}
+ ((DATA.field&&DATA.field.obs)||[]).forEach(ob=>{ const id=add('fld:'+ob.id,'field',ob.kind+' '+String(ob.note||'').slice(0,40)); if(ob.doc)link(id,'doc:'+ob.doc,'recorded_in'); const i=ob.issue&&isGet(ob.issue); if(i)link(id,'iss:'+i.guid,'raised'); if(ob.el){ add('el:'+ob.el,'element',ob.elTag||ob.el); link(id,'el:'+ob.el,'observed_on'); } });
+ try{ nvClAll().filter(r=>r.status!=='Resolved').forEach(r=>{ const id=add('clash:'+r.sig,'clash',r.name+' '+r.aN+' × '+r.bN); [igNvKey(r.a,r.pt),igNvKey(r.b,r.pt)].forEach(k=>{ const e=elOf(k); if(e){ add(e,'element',k); link(id,e,'clashes_with'); } }); }); }catch(e){}
+ try{ (CLX.rows||clxRun()).forEach(r=>{ const ks=[igSiteKey(r[2]),igSiteKey(r[3])].filter(Boolean); if(!ks.length)return; const id=add('sclash:'+[r[2],r[3],r[7]].join('|'),'clash',r[7]+' '+r[2]+(r[3]?' / '+r[3]:'')); ks.forEach(k=>link(id,'el:'+ifcGid(k),'clashes_with')); }); }catch(e){}
+ const cnt={}; N.forEach(n=>cnt[n.t]=(cnt[n.t]||0)+1); G.count=cnt; return G; }; }
+/* 4. R.X -> BOQ. Rows R01..R12 (one per category) already come from c_revit3.js rvItems() into getItems(). Added here: src 'rx'
+   and a "model-derived" line on each row, the R.X material take-off (P2R.vol) per category as lines (they never add to the
+   total), and a MODEL badge in the BOQ view. Codes stay R01..R12 (baseline / IPC validators accept only [A-Z]\d\d).
+   shortcut: grouping is by category, not by R.X type, because R.X elements carry no type name; split when they do. */
+const IG_RXK={R01:['wall'],R02:['col'],R03:['floor'],R04:['beam'],R05:['found','fslab'],R06:['roof'],R07:['ceil'],R08:['door'],R09:['window'],R10:['stair'],R11:['rail'],R12:['ramp']};
+{ const _i=rvItems; rvItems=function(){ const R=_i(), M=RV.els.filter(e=>e.k==='mat'), vol=e=>{ try{ return +P2R.vol(e)||0; }catch(err){ return 0; } };
+ R.forEach(x=>{ x.src='rx'; x.lines=(x.lines||[]).concat([[b2('Model-derived: follows the drawn R.X elements; check before pricing.','من الموديل: بيتبع عناصر R.X المرسومة؛ راجعه قبل التسعير.'),'']]);
+  const E=RV.els.filter(e=>(IG_RXK[x.code]||[]).includes(e.k)), by={}; E.forEach(e=>{ const k=e.mat||''; const o=by[k]=by[k]||{n:0,v:0}; o.n++; o.v+=vol(e); });
+  const named=Object.keys(by).filter(Boolean); if(!named.length)return; x.mat=[named.join(', '),named.join('، ')];
+  Object.keys(by).forEach(k=>{ const o=by[k], m=M.find(q=>q.n===k), t=b2('Material ','خامة ')+(k||b2('(none)','(بدون)'))+': '+o.n+b2(' el.',' عنصر')+(o.v>0?' · '+o.v.toFixed(3)+' m³'+(m?' · '+Math.round(o.v*m.rho)+' kg · '+(o.v*m.cost).toFixed(2)+' '+(DATA.cur||''):''):''); x.lines.push([t,t]); }); }); return R; }; }
+{ const _rb=renderBom; renderBom=function(){ _rb(); try{ const rx=new Set(getItems().filter(x=>x.src==='rx').map(x=>x.code)); bomBox.querySelectorAll('tr[data-code]').forEach(tr=>{ if(!rx.has(tr.dataset.code))return; const td=tr.children[1]; if(td&&!td.querySelector('.igm'))td.insertBefore(el('span',{class:'igm',title:b2('Quantity from the R.X model, not from the station sheets','الكمية من موديل R.X مش من لوحات المحطة'),style:'font-size:9px;font-weight:700;background:#2a6db0;color:#fff;border-radius:3px;padding:0 4px;margin-inline-end:4px',text:'MODEL'}),td.firstChild); }); }catch(e){} }; }
+/* 5. MIDP -> P.X Gantt: a deliverable linked to an activity is late when it is due after the activity starts (rule of bxMidpCheck)
+   or not delivered and past its due date. The activity gets a red "!" badge left of its bar, with the deliverables in the tooltip. */
+function igMidpLate(){ const M={}, today=new Date().toISOString().slice(0,10); ((typeof bpD==='function'&&bpD().midp)||[]).forEach(r=>{ if(!r.act)return; const a=ACT.find(x=>x.id===r.act||x.key===r.act); if(!a)return; const f=bxActFin(a.id), why=[];
+  if(f&&r.due&&r.due>f.start)why.push(b2('due ','موعده ')+r.due+b2(' after the activity starts ',' بعد بداية النشاط ')+f.start); if(r.due&&r.due<today&&!bpDelivered(r))why.push(b2('not delivered, due ','لسه ما اتسلمش، موعده ')+r.due);
+  if(why.length)(M[a.id]=M[a.id]||[]).push((r.d||'?')+': '+why.join('; ')); }); return M; }
+{ const _b=gtBody; gtBody=function(rows,o){ const s=_b(rows,o); let M; try{ M=igMidpLate(); }catch(e){ return s; } const ids=Object.keys(M); if(!ids.length)return s; let add='';
+ ids.forEach(id=>{ const i=GT.idx[id]; if(i===undefined||!rows[i]||rows[i].k!=='a')return; const yy=GTHH+i*GTRH; if(yy<o.hy+GTHH||yy>o.y1)return; /* under the sticky header or off screen */
+  const x=gtXY(rows[i].a)[0]-12; add+='<g data-midp="'+gtEsc(id)+'"><circle cx="'+gtN(x)+'" cy="'+(yy+9)+'" r="6" fill="#e0643a"/><text x="'+gtN(x)+'" y="'+(yy+12)+'" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">!</text><title>'+gtEsc(b2('Late information (MIDP): ','معلومات متأخرة (MIDP): ')+M[id].join(' | '))+'</title></g>'; });
+ const c=o.paper?GTCP:GTCD, h=gtHead(GT.g,o,c); return s.endsWith(h)?s.slice(0,-h.length)+add+h:s+add; }; }
+window.igx.midpLate=igMidpLate;
 /* GENERATED by gen_ribimpl.py: do not edit. Ribbon "=expression" actions compiled to functions (no eval). */
 const RIBIMPL={};
 RIBIMPL["()=>gmGo(25,30,3)"]=()=>(()=>gmGo(25,30,3)); /* c_gis2.js */
