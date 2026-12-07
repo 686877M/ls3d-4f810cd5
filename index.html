@@ -122,8 +122,8 @@ LOGIN.me={email:j.record.email,id:j.record.id}; ui.say(''); ui.open();
 const M=({off:['Google sign-in is not switched on in the server yet.','الدخول بجوجل لسه مش متفعّل في السيرفر.'],refused:['This Google account is not invited. Ask the administrator.','الحساب ده مش متضاف. كلّم الأدمن.'],cancel:['Sign-in cancelled.','اتلغى الدخول.']}[e.k]||['Server not reachable. Try again or use the password.','السيرفر مش بيرد. جرّب تاني أو استخدم كلمة السر.']); ui.say(M[0],M[1]); if(e.k!=='cancel')ui.fold(true,false);
 }finally{ clearInterval(poll); try{ es&&es.close(); }catch(x){} if(LOGIN.run===run){ LOGIN.abort=null; ui.busy(false); } }
 }
-window.TOX_BUILD={id:'20261207-162451',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261207-162451')}catch(e){}
-(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261207-162451';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
+window.TOX_BUILD={id:'20261207-213849',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261207-213849')}catch(e){}
+(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261207-213849';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
 <div id="errbar" hidden></div>
 <script>window.addEventListener('error',function(e){var X=function(t){return String(t).replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'')};var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent=X('Script error: '+(e.message||e.error)+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')'+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(function(x){return x.trim().replace(/^at /,'')}).join(' < '):''));}});</script>
 <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
@@ -2660,7 +2660,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261207-162451';
+XTO.build='20261207-213849';
 (function(){ try{ const m=XTO_MARK.split('<path d="M2 36.5')[0]; const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -26 96 92"><rect x="-8" y="-26" width="96" height="92" rx="18" fill="#1b1209"/><g style="color:#f6d58a" fill="#f6d58a" stroke="#f6d58a" stroke-width="0">'+m+'</g></svg>'; const u='data:image/svg+xml,'+encodeURIComponent(svg); document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(l=>l.remove()); [['icon',''],['apple-touch-icon','']].forEach(r=>{ const l=document.createElement('link'); l.rel=r[0]; l.type='image/svg+xml'; l.href=u; document.head.appendChild(l); }); let th=document.querySelector('meta[name=theme-color]'); if(!th){ th=document.createElement('meta'); th.name='theme-color'; document.head.appendChild(th); } th.content='#1b1209'; }catch(e){} })();
 (function(){ if(!/^https?:/.test(location.protocol))return; const chk=()=>{ if(document.hidden)return; fetch('build.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ t=t&&t.trim(); if(!t||t===XTO.build||document.getElementById('xNewVer'))return; const d=document.createElement('div'); d.id='xNewVer'; d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#e0a33a;color:#1b1209;padding:6px 14px;border-radius:8px;font:600 12px Segoe UI,Arial;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)'; d.textContent='نسخة جديدة متاحة — اضغط للتحميل / New version — click to reload'; d.onclick=()=>location.reload(); document.body.appendChild(d); }).catch(()=>{}); }; setTimeout(chk,4000); setInterval(chk,60000); })();
 (function(){const st=document.createElement('style'); st.textContent=`
@@ -12620,7 +12620,7 @@ XCMD('gg_dash','projects','Project dashboard (buildings, quantities, schedule)',
 try{ XDESC.gg_dash=['One row per building of the open project file: type, elements, concrete, rebar, ELE model, sheets, photos, totals and schedule % (DEMO badge for a demo schedule). Click a row to fly to the building.','صف لكل مبنى في ملف المشروع المفتوح: النوع، العناصر، الخرسانة، الحديد، موديل الكهرباء، اللوحات، الصور، الإجمالي ونسبة الجدول (علامة ديمو للجدول التجريبي). دوس على الصف عشان تروح للمبنى.']; }catch(e){}
 return {open,hide,render,data,fly,chip};
 })();
-const GGP={d:null,ph:[],by:{},ev:{},act:[],dates:[],on:true,upto:null,grp:null,pins:[],mat:null,tex:null,flt:null};
+const GGP={d:null,ph:[],by:{},ev:{},act:[],dates:[],mode:'dim',focus:null,hov:null,upto:null,grp:null,pins:[],mat:null,texS:null,texC:null,flt:null};
 const ggpOkId=s=>typeof s==='string'&&/^[\w-]{10,80}$/.test(s);
 const ggpFin=v=>v!=null&&v!==''&&Number.isFinite(+v);
 const ggpThumb=(id,w)=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+(w||400);
@@ -12635,7 +12635,7 @@ const ggpPlace=p=>{ const b=p.bldg||'?'; if(b==='offsite')return b2('Off site','
 return b2('Building ','مبنى ')+b+(p.pair&&p.pair!==b?' ('+p.pair+')':'')+(ggpFin(p.bldg_conf)?b2(' · GPS guess ',' · تخمين GPS ')+Math.round(p.bldg_conf*100)+'%':''); };
 const ggpSameB=(p,tag,loose)=>!!tag&&(p.bldg===tag||(!!loose&&String(p.pair||'').split('/').includes(tag)));
 const ggpAddDay=(s,k)=>{ const t=new Date(s+'T00:00:00Z'); if(isNaN(t))return s; t.setUTCDate(t.getUTCDate()+k); return t.toISOString().slice(0,10); };
-function ggpLoad(){ GGP.d=null; GGP.ph=[]; GGP.by={}; GGP.ev={}; GGP.act=[]; GGP.dates=[]; GGP.upto=null; GGP.flt=null;
+function ggpLoad(){ GGP.d=null; GGP.ph=[]; GGP.by={}; GGP.ev={}; GGP.act=[]; GGP.dates=[]; GGP.upto=null; GGP.flt=null; GGP.focus=null; GGP.mode='dim';
 const rd=n=>{ const f=PX.files&&PX.files[n]; if(!f)return null; try{ return JSON.parse(new TextDecoder().decode(f)); }catch(e){ console.warn('ggp '+n,e); return null; } };
 const d=rd('bim/GG_photos.json');
 if(d&&Array.isArray(d.photos)){ GGP.d=d;
@@ -12651,36 +12651,68 @@ if(A.length)return {src:'date',L:A};
 const ids=new Set(); (p.events||[]).forEach(e=>((GGP.ev[e]||{}).demo_ids||[]).forEach(i=>ids.add(String(i))));
 const B=GGP.act.filter(a=>a&&ids.has(String(a.id))); return {src:B.length?'event':'none',L:B}; }
 const ggpEvents=p=>(p.events||[]).map(e=>GGP.ev[e]).filter(Boolean);
-function ggpPinTex(){ if(GGP.tex)return GGP.tex; const c=document.createElement('canvas'); c.width=48; c.height=64; const g=c.getContext('2d');
-g.fillStyle='#ff7043'; g.strokeStyle='#fff'; g.lineWidth=3; g.beginPath(); g.moveTo(24,62); g.bezierCurveTo(10,44,4,34,4,23); g.arc(24,23,20,Math.PI,0); g.bezierCurveTo(44,34,38,44,24,62); g.closePath(); g.fill(); g.stroke();
-g.fillStyle='#fff'; g.fillRect(12,15,24,16); g.fillRect(19,12,10,4); g.fillStyle='#ff7043'; g.beginPath(); g.arc(24,23,5,0,7); g.fill();
-return GGP.tex=new T.CanvasTexture(c); }
-function ggpDraw(){ if(GGP.grp&&GGP.grp.parent)GGP.grp.parent.remove(GGP.grp); GGP.grp=null; GGP.pins=[];
+function ggpDotTex(soft){ const k=soft?'texS':'texC'; if(GGP[k])return GGP[k]; const c=document.createElement('canvas'); c.width=c.height=32; const g=c.getContext('2d');
+if(soft){ const r=g.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,'rgba(255,138,101,1)'); r.addColorStop(.45,'rgba(255,112,67,.75)'); r.addColorStop(1,'rgba(255,112,67,0)'); g.fillStyle=r; g.fillRect(0,0,32,32); }
+else{ g.fillStyle='#ff7043'; g.strokeStyle='#fff'; g.lineWidth=4; g.beginPath(); g.arc(16,16,12,0,7); g.fill(); g.stroke(); }
+return GGP[k]=new T.CanvasTexture(c); }
+const GGPS={dim:.007,on:.013,focus:.016,hover:.032};
+function ggpMats(){ if(GGP.mat)return GGP.mat; const m=(soft,o)=>new T.SpriteMaterial({map:ggpDotTex(soft),depthTest:false,depthWrite:false,sizeAttenuation:false,transparent:true,opacity:o});
+return GGP.mat={dim:m(true,.38),on:m(false,.92),hover:m(false,1)}; }
+function ggpDraw(){ if(GGP.grp&&GGP.grp.parent)GGP.grp.parent.remove(GGP.grp); GGP.grp=null; GGP.pins=[]; GGP.hov=null; ggpTip(null);
 if(typeof spG==='undefined'||!spG||typeof G==='undefined'||!G||typeof T==='undefined')return 0;
 const L=GGP.ph.filter(p=>ggpLive(p)&&ggpFin(p.x)&&ggpFin(p.z)&&p.bldg!=='offsite'); if(!L.length)return 0;
-const gp=new T.Group(), GY=G.GY||0; gp.userData.sp='ggphotos';
-GGP.mat=GGP.mat||new T.SpriteMaterial({map:ggpPinTex(),depthTest:false,depthWrite:false,sizeAttenuation:false,transparent:true});
-L.forEach(p=>{ const s=new T.Sprite(GGP.mat); s.center.set(.5,0); s.scale.set(.03,.04,1); s.position.set(+p.x,GY+(ggpFin(p.y)?+p.y:0)+2,+p.z); s.renderOrder=999;
+const gp=new T.Group(), GY=G.GY||0, M=ggpMats(); gp.userData.sp='ggphotos';
+L.forEach(p=>{ const s=new T.Sprite(M.dim); s.center.set(.5,.5); s.position.set(+p.x,GY+(ggpFin(p.y)?+p.y:0)+1,+p.z); s.renderOrder=999;
 s.userData={ggp:p.id}; gp.add(s); GGP.pins.push(s); });
 spG.add(gp); GGP.grp=gp; ggpFilter(); return GGP.pins.length; }
-function ggpFilter(){ const u=GGP.upto; GGP.pins.forEach(s=>{ s.visible=!u||ggpDay(GGP.by[s.userData.ggp])<=u; }); if(GGP.grp)GGP.grp.visible=GGP.on; }
+function ggpLook(s){ const M=ggpMats(), p=GGP.by[s.userData.ggp], f=!!GGP.focus&&ggpSameB(p,GGP.focus), k=s===GGP.hov?'hover':f?'focus':GGP.mode==='on'?'on':'dim';
+s.material=k==='dim'?M.dim:k==='hover'?M.hover:M.on; const z=GGPS[k]; s.scale.set(z,z,1); s.renderOrder=k==='dim'?998:999; }
+function ggpFilter(){ const u=GGP.upto; GGP.pins.forEach(s=>{ s.visible=!u||ggpDay(GGP.by[s.userData.ggp])<=u; ggpLook(s); }); if(GGP.grp)GGP.grp.visible=GGP.mode!=='off'; ggpRedraw(); }
+const ggpRedraw=()=>{ try{ if(typeof SPD!=='undefined'&&SPD)SPD.input=Date.now(); }catch(e){} };
 const ggpShown=()=>GGP.grp&&GGP.grp.visible&&GGP.grp.parent?GGP.pins.filter(s=>s.visible).length:0;
-function ggpPick(cx,cy){ if(!GGP.grp||!GGP.grp.visible||!GGP.grp.parent||(typeof SP!=='undefined'&&!SP.on))return null; const r=renderer.domElement.getBoundingClientRect(), v=new T.Vector3(); let best=null, bd=18;
+function ggpFocus(tag){ GGP.focus=tag||null; ggpFilter(); ggpBar(); return GGP.focus; }
+function ggpPick(cx,cy,rad){ if(!GGP.grp||!GGP.grp.visible||!GGP.grp.parent||(typeof SP!=='undefined'&&!SP.on))return null; const r=renderer.domElement.getBoundingClientRect(), v=new T.Vector3(); let best=null, bd=rad||16;
 GGP.grp.updateMatrixWorld(true); GGP.pins.forEach(s=>{ if(!s.visible)return; s.getWorldPosition(v); v.project(camera); if(v.z>1||v.z<-1)return;
-const x=r.left+(v.x+1)/2*r.width, y=r.top+(1-v.y)/2*r.height-s.scale.y*r.height/4, d=Math.hypot(x-cx,y-cy); if(d<bd){ bd=d; best=s; } }); return best; }
+const x=r.left+(v.x+1)/2*r.width, y=r.top+(1-v.y)/2*r.height, d=Math.hypot(x-cx,y-cy); if(d<bd){ bd=d; best=s; } }); return best; }
 const ggpScreen=id=>{ const s=GGP.pins.find(q=>q.userData.ggp===id); if(!s)return null; const r=renderer.domElement.getBoundingClientRect(), v=new T.Vector3(); GGP.grp.updateMatrixWorld(true); s.getWorldPosition(v); v.project(camera);
-return [r.left+(v.x+1)/2*r.width, r.top+(1-v.y)/2*r.height-s.scale.y*r.height/4]; };
-function ggpBar(){ let bar=document.getElementById('ggpBar'); if(!GGP.d){ if(bar)bar.remove(); return null; }
-const host=typeof renderer!=='undefined'&&renderer&&renderer.domElement.parentElement; if(!host)return null;
-if(!bar){ bar=el('div',{id:'ggpBar',class:'small',style:'position:absolute;left:10px;bottom:48px;z-index:6;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:min(560px,80%);padding:5px 8px;border-radius:10px;background:rgba(27,23,20,.82);color:#fff;border:1px solid rgba(255,255,255,.15)'}); host.appendChild(bar); }
-const any=ggpAny(), n=GGP.ph.filter(ggpLive).length, D=GGP.dates;
-const chip=el('button',{'data-ggp':'chip','aria-pressed':String(GGP.on&&any),disabled:any?null:'',title:b2('Show / hide the photo pins','اظهر / اخفي دبابيس الصور'),style:'border-radius:14px;padding:2px 10px;'+(GGP.on&&any?'background:#ff7043;color:#fff':''),
-onclick:()=>{ GGP.on=!GGP.on; ggpFilter(); ggpBar(); }},el('span',{text:'📷 '+b2('Photos','الصور')+' / '+(lang==='ar'?'Photos':'الصور')+' '+n}));
-const lab=el('span',{'data-ggp':'datelab',style:'min-width:88px',text:GGP.upto?b2('up to ','لحد ')+GGP.upto:b2('all dates','كل التواريخ')});
-const sl=D.length?el('input',{type:'range','data-ggp':'date',min:'0',max:String(D.length-1),step:'1',value:String(GGP.upto?Math.max(0,D.indexOf(GGP.upto)):D.length-1),disabled:any?null:'',title:b2('Photos taken up to this day','الصور اللي اتصورت لحد اليوم ده'),
-oninput:e=>{ const i=+e.target.value; GGP.upto=i>=D.length-1?null:D[i]; lab.textContent=GGP.upto?b2('up to ','لحد ')+GGP.upto:b2('all dates','كل التواريخ'); ggpFilter(); }}):null;
-const gal=el('button',{'data-ggp':'gallery',style:'border-radius:14px;padding:2px 10px',onclick:()=>ggpGallery()},el('span',{text:b2('Gallery','المعرض')}));
-bar.replaceChildren(...[chip,sl,lab,gal,any?null:el('div',{id:'ggpBanner',role:'status',style:'flex-basis:100%;color:#ffcc80;font-weight:600',text:'Photos pending sharing / الصور مستنية المشاركة'})].filter(Boolean));
+return [r.left+(v.x+1)/2*r.width, r.top+(1-v.y)/2*r.height]; };
+function ggpTip(s,cx,cy){ let t=document.getElementById('ggpTip'); if(!s){ if(t)t.remove(); return null; }
+const host=renderer.domElement.parentElement, p=GGP.by[s.userData.ggp]; if(!host||!p)return null; const hr=host.getBoundingClientRect();
+if(!t||t.dataset.id!==p.id){ if(t)t.remove(); t=el('div',{id:'ggpTip','data-id':p.id,role:'tooltip',style:'position:absolute;z-index:7;pointer-events:none;width:168px;padding:4px;border-radius:8px;background:rgba(18,16,14,.9);color:#eee;font:11px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)'},
+ggpLive(p)?el('img',{src:ggpThumb(p.id,320),alt:ggpWhen(p),referrerpolicy:'no-referrer',style:'display:block;width:160px;height:120px;object-fit:cover;border-radius:5px;background:#222'}):null,
+el('div',{style:'margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis',text:ggpWhen(p)+' · '+(p.bldg||'')}),
+el('div',{style:'opacity:.6',text:b2('Click to open','اضغط للفتح')})); host.appendChild(t); }
+const x=cx-hr.left, y=cy-hr.top, w=176, h=t.offsetHeight||160; t.style.left=Math.max(4,Math.min(hr.width-w-4,x+14))+'px'; t.style.top=Math.max(4,y-h-14<4?y+18:y-h-14)+'px'; return t; }
+function ggpHover(cx,cy){ const s=cx==null?null:ggpPick(cx,cy,14), o=GGP.hov; if(s!==o){ GGP.hov=s; if(o)ggpLook(o); if(s)ggpLook(s); ggpRedraw(); }
+ggpTip(s,cx,cy); if(renderer&&renderer.domElement)renderer.domElement.style.cursor=s?'pointer':''; return s; }
+const GGPV=[['asm','▶'],['dis','◀'],['pause','❚❚'],['zfit','⤢'],['t_ghost','◌']];
+const GGPMODE={dim:['Photos faint','الصور باهتة'],on:['Photos clear','الصور واضحة'],off:['Photos hidden','الصور مخفية']};
+function ggpCss(){ if(document.getElementById('ggpCss'))return; const st=document.createElement('style'); st.id='ggpCss';
+st.textContent='.transport.ggpT{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;padding:3px 8px!important;overflow:hidden}.transport.ggpT>#scrub{flex:1 1 60px;min-width:40px;width:auto}.transport.ggpT .grp{flex-wrap:nowrap;white-space:nowrap}.transport.ggpT button{padding:1px 8px}'
++'.ggpdock>#pxLay{bottom:6px!important;left:auto!important;right:8px!important;gap:3px!important;font-size:11px!important}.ggpdock>#pxLay button{padding:0 8px!important;line-height:18px}'
++'#ggpBar{display:flex;gap:5px;align-items:center;flex-wrap:nowrap;font-size:11px}#ggpBar button{font-size:11px;line-height:18px;padding:1px 8px;border-radius:11px;cursor:pointer;pointer-events:auto;white-space:nowrap}'
++'#ggpBar button[aria-pressed=true]{background:#ff7043;border-color:#ff7043;color:#fff}#ggpBar button[disabled]{opacity:.45;cursor:default}'
++'#ggpBar input[type=range]{width:90px;accent-color:#ff7043;pointer-events:auto}#ggpBar .gsep{width:1px;height:16px;background:var(--line,rgba(255,255,255,.2))}'
++'#ggpBar.ggpF{position:absolute;left:8px;right:8px;bottom:6px;z-index:5;height:30px;box-sizing:border-box;direction:ltr;justify-content:flex-end;padding:0 8px;border-radius:9px;background:rgba(18,16,14,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);color:#e8e8e8;pointer-events:none}'
++'#ggpBar.ggpF button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#eee}.ggpdock.ggpdockF>#pxLay{bottom:10px!important;left:14px!important;z-index:6!important}';
+document.head.appendChild(st); }
+const ggpStrip=host=>{ const t=host&&host.parentElement&&host.parentElement.querySelector(':scope>.transport'); return t&&getComputedStyle(t).display!=='none'?t:null; };
+function ggpBar(){ let bar=document.getElementById('ggpBar'); const host=typeof renderer!=='undefined'&&renderer&&renderer.domElement.parentElement;
+if(!GGP.d||!host){ if(bar){ if(bar.parentNode&&bar.parentNode.classList)bar.parentNode.classList.remove('ggpT'); bar.remove(); } if(host)host.classList.remove('ggpdock','ggpdockF'); return null; }
+ggpCss(); const tr=ggpStrip(host); host.classList.add('ggpdock'); host.classList.toggle('ggpdockF',!tr);
+if(!bar)bar=el('div',{id:'ggpBar',role:'toolbar','aria-label':b2('Site photos','صور الموقع')});
+bar.className=tr?'grp small':'small ggpF'; if(tr){ tr.classList.add('ggpT'); if(bar.parentNode!==tr)tr.appendChild(bar); } else if(bar.parentNode!==host)host.appendChild(bar);
+const any=ggpAny(), n=GGP.ph.filter(ggpLive).length, D=GGP.dates, md=any?GGP.mode:'off';
+const vw=tr?[]:GGPV.filter(v=>typeof XC!=='undefined'&&XC[v[0]]).map(([id,ic])=>{ const c=XC[id], tt=c.t?c.t[lang==='ar'?1:0]:id;
+const b=el('button',{'data-ggpv':id,title:tt,'aria-label':tt,'aria-pressed':c.on?String(!!c.on()):null,onclick:()=>{ try{ c.run(); }catch(e){} try{ xSync(); }catch(e){} setTimeout(()=>{ if(c.on)b.setAttribute('aria-pressed',String(!!c.on())); },60); }},el('span',{text:ic})); return b; });
+const chip=el('button',{'data-ggp':'chip','data-mode':md,'aria-pressed':String(md==='on'),disabled:any?null:'',title:b2('Photo pins: faint → clear → hidden','دبابيس الصور: باهتة ← واضحة ← مخفية')+' · '+b2(...GGPMODE[md]),
+onclick:()=>{ GGP.mode=GGP.mode==='dim'?'on':GGP.mode==='on'?'off':'dim'; ggpFilter(); ggpBar(); }},el('span',{text:'📷 '+n+(any?' · '+b2(...GGPMODE[md]).split(' ').pop():'')}));
+const lab=el('span',{'data-ggp':'datelab',style:'min-width:64px;opacity:.85;white-space:nowrap',text:GGP.upto?b2('to ','لحد ')+GGP.upto:b2('all dates','كل التواريخ')});
+const sl=D.length?el('input',{type:'range','data-ggp':'date','aria-label':b2('Photos taken up to this day','الصور اللي اتصورت لحد اليوم ده'),min:'0',max:String(D.length-1),step:'1',value:String(GGP.upto?Math.max(0,D.indexOf(GGP.upto)):D.length-1),disabled:any?null:'',title:b2('Photos taken up to this day','الصور اللي اتصورت لحد اليوم ده'),
+oninput:e=>{ const i=+e.target.value; GGP.upto=i>=D.length-1?null:D[i]; lab.textContent=GGP.upto?b2('to ','لحد ')+GGP.upto:b2('all dates','كل التواريخ'); ggpFilter(); }}):null;
+const gal=el('button',{'data-ggp':'gallery',title:b2('Site photos by building and date','صور الموقع بالمبنى والتاريخ'),onclick:()=>ggpGallery(GGP.focus)},el('span',{text:b2('Gallery','المعرض')}));
+const foc=GGP.focus?el('button',{'data-ggp':'focus',title:b2('Clear the building highlight','الغي تمييز المبنى'),onclick:()=>ggpFocus(null)},el('span',{text:GGP.focus+' ×'})):null;
+bar.replaceChildren(...[...vw,el('span',{class:'gsep'}),foc,chip,any?sl:null,any?lab:null,gal,any?null:el('span',{id:'ggpBanner',role:'status',style:'color:#e65100;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;pointer-events:auto',title:'Photos pending sharing / الصور مستنية المشاركة',text:'Photos pending sharing / الصور مستنية المشاركة'})].filter(Boolean));
 return bar; }
 function ggpGalClose(){ const g=document.getElementById('ggpGal'); if(g)g.remove(); }
 function ggpTile(p,w){ const live=ggpLive(p), t=ggpWhen(p).slice(11);
@@ -12689,7 +12721,7 @@ live?el('img',{src:ggpThumb(p.id,w*2),loading:'lazy',alt:ggpWhen(p),referrerpoli
 function ggpGallery(tag){ ggpGalClose(); if(!GGP.d){ xSt(b2('This project file has no photos.','ملف المشروع ده مفيهوش صور.')); return null; } GGP.flt=tag||null;
 const L=GGP.ph.filter(p=>!tag||ggpSameB(p,tag)), B={}; L.forEach(p=>{ const b=p.bldg||'?'; (B[b]=B[b]||{}); const d=ggpDay(p); (B[b][d]=B[b][d]||[]).push(p); });
 const keys=Object.keys(B).sort((a,b)=>{ const s=x=>/^\d/.test(x)?0:1; return s(a)-s(b)||a.localeCompare(b,undefined,{numeric:true}); });
-const sel=el('select',{'data-ggp':'filter',onchange:e=>ggpGallery(e.target.value||null)},el('option',{value:'',text:b2('All buildings','كل المباني')}),
+const sel=el('select',{'data-ggp':'filter',onchange:e=>{ ggpGallery(e.target.value||null); ggpFocus(e.target.value||null); }},el('option',{value:'',text:b2('All buildings','كل المباني')}),
 ...[...new Set(GGP.ph.map(p=>p.bldg).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(b=>el('option',{value:b,selected:b===tag?'':null,text:b})));
 const g=el('div',{id:'ggpGal',role:'dialog','aria-label':b2('Site photos','صور الموقع'),style:'position:fixed;top:56px;right:12px;bottom:12px;width:min(520px,92vw);z-index:9990;overflow:auto;padding:10px 12px;border-radius:10px;background:rgba(27,23,20,.96);color:#eee;border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 30px rgba(0,0,0,.5)'},
 el('div',{style:'display:flex;gap:8px;align-items:center;margin-bottom:6px'},el('b',{style:'flex:1',text:b2('Site photos','صور الموقع')+' · '+L.length}),sel,el('button',{'data-ggp':'galclose',title:b2('Close','اقفل'),onclick:ggpGalClose},el('span',{text:'×'}))),
@@ -12733,17 +12765,19 @@ L.length?el('div',{style:'display:flex;gap:4px;flex-wrap:wrap;margin:4px 0'},...
 tag?el('button',{'data-ggp':'elall',onclick:()=>ggpGallery(tag)},el('span',{text:b2('All photos of ','كل صور ')+tag})):null].filter(Boolean));
 return L.length; }
 { const seen=new WeakSet(), on=(n,f)=>[document,window].forEach(t=>t.addEventListener(n,e=>{ if(seen.has(e))return; seen.add(e); try{ f(e.detail||{}); }catch(x){ console.warn('ggp '+n,x); } }));
-on('px:el',d=>ggpEl(d)); on('gg:photos',d=>ggpGallery(d.tag||null)); }
+on('px:el',d=>{ ggpEl(d); if(GGP.d)ggpFocus(d.tag||null); }); on('gg:photos',d=>{ ggpGallery(d.tag||null); if(GGP.d&&d.tag)ggpFocus(d.tag); }); }
 { const _s=pxSched; pxSched=function(){ const r=_s.apply(this,arguments); try{ ggpLoad(); }catch(e){ console.warn('ggp load',e); } return r; }; }
 { const _b=spBuild; spBuild=function(){ const r=_b.apply(this,arguments); try{ ggpDraw(); }catch(e){ console.warn('ggp pins',e); } return r; }; }
 if(typeof renderer!=='undefined'&&renderer){ const D=renderer.domElement; let dn=null;
-D.addEventListener('pointerdown',e=>{ dn=[e.clientX,e.clientY]; },true);
-D.addEventListener('pointerup',e=>{ const a=dn; dn=null; if(!a||Math.hypot(e.clientX-a[0],e.clientY-a[1])>5)return; const s=ggpPick(e.clientX,e.clientY); if(!s)return;
-e.stopImmediatePropagation(); ggpOpen(s.userData.ggp); },true); }
+D.addEventListener('pointerdown',e=>{ dn=null; if(e.button)return; const s=ggpPick(e.clientX,e.clientY); if(!s)return; dn=[e.clientX,e.clientY,s]; e.stopImmediatePropagation(); },true);
+D.addEventListener('pointerup',e=>{ const a=dn; dn=null; if(!a)return; e.stopImmediatePropagation(); if(Math.hypot(e.clientX-a[0],e.clientY-a[1])>8)return; ggpHover(null); ggpOpen(a[2].userData.ggp); },true);
+D.addEventListener('pointerup',()=>{ if(GGP.focus)setTimeout(()=>{ if(typeof PX!=='undefined'&&PX&&PX.pick===null&&!document.getElementById('ggpGal'))ggpFocus(null); },0); });
+let raf=0, mv=null; D.addEventListener('pointermove',e=>{ if(e.buttons||!GGP.grp){ if(GGP.hov)ggpHover(null); return; } mv=[e.clientX,e.clientY]; if(raf)return; raf=requestAnimationFrame(()=>{ raf=0; if(mv)ggpHover(mv[0],mv[1]); }); });
+D.addEventListener('pointerleave',()=>{ mv=null; if(GGP.hov||document.getElementById('ggpTip'))ggpHover(null); }); }
 document.addEventListener('keydown',e=>{ if(e&&e.key==='Escape'&&document.getElementById('ggpLb'))ggpLbClose(); });
 TOXAPI.photos={load:ggpLoad,gallery:ggpGallery,open:ggpOpen,close:()=>{ ggpLbClose(); ggpGalClose(); },pins:ggpShown,
-setOn:v=>{ GGP.on=!!v; ggpFilter(); ggpBar(); return ggpShown(); },upTo:d=>{ GGP.upto=d||null; ggpFilter(); ggpBar(); return ggpShown(); },
-info:()=>GGP.d&&{photos:GGP.ph.length,active:GGP.ph.filter(ggpLive).length,pins:GGP.pins.length,shown:ggpShown(),dates:GGP.dates.slice(),on:GGP.on,upto:GGP.upto}};
+setOn:v=>{ GGP.mode=v===true?'on':v===false?'off':['dim','on','off'].includes(v)?v:'dim'; ggpFilter(); ggpBar(); return ggpShown(); },focus:ggpFocus,upTo:d=>{ GGP.upto=d||null; ggpFilter(); ggpBar(); return ggpShown(); },
+info:()=>GGP.d&&{photos:GGP.ph.length,active:GGP.ph.filter(ggpLive).length,pins:GGP.pins.length,shown:ggpShown(),dates:GGP.dates.slice(),mode:GGP.mode,focus:GGP.focus,clear:GGP.pins.filter(s=>s.visible&&s.material!==(GGP.mat||{}).dim).length,upto:GGP.upto}};
 try{ window.TOX=Object.freeze(Object.assign({},window.TOX||{},{photos:TOXAPI.photos})); }catch(e){}
 try{ XCMD('project_photos','camera','Site photos (gallery)','صور الموقع (المعرض)',t=>ggpGallery(typeof t==='string'?t:null));
 XDESC.project_photos=['Progress photos of the open project file: by building, then date; pins in 3D','صور تقدم ملف المشروع المفتوح: بالمبنى ثم التاريخ؛ دبابيس في 3D']; }catch(e){}
@@ -18165,6 +18199,340 @@ el('div',{class:'small',style:'font-weight:700;margin-top:6px',text:A('Handover 
 el('ul',{'data-rl':'pack',style:'margin:2px 0;padding-inline-start:18px;font-size:12px;opacity:.75'},...PACK.map(x=>el('li',{text:x[l]+A(' — not issued yet',' — لسه متصدرش')})))); }
 RLH.addCard(['client'],card);
 })();
+const S7D={on:false,full:true,fut:'hidden',spd:'7min',hudOpen:true,botOpen:true,data:null,sig:'',ovAt:0,labels:new Map(),grp:null,box:{},wall:0,muts:0,lastPlay:false,prof:[],prof0:[],nvk:null,onlyTags:null,inDay:false,sched0:false,fr:0,walks:0,part:0};
+try{ const s=JSON.parse(localStorage.getItem('xto-sim7d')||'{}'); ['full','fut','spd','hudOpen','botOpen'].forEach(k=>{ if(s[k]!==undefined)S7D[k]=s[k]; }); }catch(e){}
+const simSave=()=>{ try{ localStorage.setItem('xto-sim7d',JSON.stringify({full:S7D.full,fut:S7D.fut,spd:S7D.spd,hudOpen:S7D.hudOpen,botOpen:S7D.botOpen})); }catch(e){} };
+const S7D_DEMO={c:100,r:1000,f:20};
+const S7D_CO2={c:.30,r:1.99};
+const simHas=()=>!!(typeof PXL!=='undefined'&&PXL.ix&&PXL.ix.sched&&PXL.ix.sched.acts.length&&typeof PX!=='undefined'&&PX.cur);
+const simSpeeds=()=>{ const tot=Math.max(1,TOTAL-T0); return [['1d',1,'1 day/s','يوم/ث'],['1w',7,'1 week/s','أسبوع/ث'],['1m',30,'1 month/s','شهر/ث'],['7min',tot/420,'All in 7 min','الكل في 7 دقايق']]; };
+function simSetSpeed(k){ const s=simSpeeds().find(x=>x[0]===k)||simSpeeds()[3]; S7D.spd=s[0]; DSPEED=s[1]; simSave(); }
+const simClass=c=>({PC:'PC',RAFT:'Raft',RA:'Raft',CO:'Columns',COLUMN:'Columns',WA:'Walls',WALL:'Walls',SL:'Slabs',SLAB:'Slabs',BE:'Beams',BEAM:'Beams',ST:'Stairs',STAIR:'Stairs'})[String(c||'').toUpperCase()]||String(c||'Other');
+function simData(){ const ix=PXL.ix, sig=(ix.sched.file||'')+'|'+ix.sched.acts.length+'|'+ACT.length+'|'+TOTAL; if(S7D.data&&S7D.data.sig===sig)return S7D.data;
+const E=(typeof pxEls==='function'&&pxEls())||{}, acts=[], tot={c:0,r:0,f:0,n:0,cost:0,co2:0}, cls={};
+ACT.forEach(A=>{ const x=ix.act[A.id]; if(!x||A.t==='ms')return; const q={c:0,r:0,f:0,n:0,cls:{}}; let has=false;
+(x.guids||[]).forEach(g=>{ const e=E[g]; if(!e)return; has=true; q.c+=+e.concrete_m3||0; q.r+=(+e.rebar_kg||0)/1000; q.f+=+e.formwork_m2||0; q.n++; const k=simClass(e.class); q.cls[k]=(q.cls[k]||0)+1; });
+const tags=pxlTagsOf(x.bldg), cost=has?q.c*S7D_DEMO.c+q.r*S7D_DEMO.r+q.f*S7D_DEMO.f:null, co2=has?q.c*S7D_CO2.c+q.r*S7D_CO2.r:null;
+const a={id:A.id,A,name:x.name||A.id,bldg:x.bldg||'',tags,guids:x.guids||[],ps:x.start||'',pf:x.finish||'',has,q,cost,co2,ho:/handover/i.test(x.name||''),keys:null};
+acts.push(a); if(has){ tot.c+=q.c; tot.r+=q.r; tot.f+=q.f; tot.n+=q.n; tot.cost+=cost; tot.co2+=co2; Object.keys(q.cls).forEach(k=>{ cls[k]=(cls[k]||0)+q.cls[k]; }); } });
+const sys={}; Object.keys(ix.qty||{}).filter(f=>/ELE_quantities\.csv$/i.test(f)).forEach(f=>{ (ix.qty[f]||[]).forEach(r=>{ const nb=PX.bldgs.filter(b=>b.type===r.type).length||1, k=r.system||'?'; sys[k]=(sys[k]||0)+(+r.count||0)*nb; }); });
+const N=120, curve=[]; for(let i=0;i<=N;i++){ const d=T0+(TOTAL-T0)*i/N; let v=0; acts.forEach(a=>{ if(a.has)v+=a.q.c*simU(a,d); }); curve.push([d,tot.c?v/tot.c:0]); }
+return S7D.data={sig,acts,tot,cls,sys,curve,bl:PX.bldgs.map(b=>b.tag)}; }
+const simU=(a,d)=>{ const s=a.A.s,f=a.A.f; return d<s?0:d>=f?1:(d-s)/Math.max(1e-6,f-s); };
+const simSt=(a,d)=>typeof actState==='function'?actState(a.A,d):(d<a.A.s?0:d>=a.A.f?2:1);
+function simKeys(a){ if(a.keys)return a.keys; let k=[]; try{ k=a.guids.length?pxlEKeys(a.tags,a.guids):[]; }catch(e){} a.el=k.length>0; return a.keys=k.length?k:(a.guids.length?a.tags.map(t=>'b:'+t):[]); }
+function simState(d){ const D=simData(); const run=[], done=[], next=[]; const built={c:0,r:0,f:0,n:0,cost:0,co2:0}, bcls={}, bst={};
+D.bl.forEach(t=>{ bst[t]=0; });
+D.acts.forEach(a=>{ const st=simSt(a,d), u=simU(a,d); if(st===1)run.push(a); else if(st===2)done.push(a); else next.push(a);
+if(a.has&&u>0){ built.c+=a.q.c*u; built.r+=a.q.r*u; built.f+=a.q.f*u; built.cost+=a.cost*u; built.co2+=a.co2*u; if(st===2){ built.n+=a.q.n; Object.keys(a.q.cls).forEach(k=>{ bcls[k]=(bcls[k]||0)+a.q.cls[k]; }); } }
+a.tags.forEach(t=>{ if(bst[t]===undefined)return; if(a.ho&&st===2)bst[t]=3; else if(st>0&&bst[t]<1)bst[t]=1; }); });
+run.sort((x,y)=>x.A.s-y.A.s); next.sort((x,y)=>x.A.s-y.A.s); done.sort((x,y)=>y.A.f-x.A.f);
+const ho={done:0,run:0,none:0}; D.bl.forEach(t=>{ if(bst[t]===3)ho.done++; else if(bst[t]===1)ho.run++; else ho.none++; });
+return {d,run,done,next,built,bcls,bst,ho,pct:D.tot.c?built.c/D.tot.c:0}; }
+function simOverlay(S){ const sig=S.run.map(a=>a.id).join(',')+'|'+S.done.length+'|'+S7D.fut; if(sig===S7D.sig)return false; S7D.sig=sig; const D=simData(), m=new Map(), pr=new Map();
+const put=(k,v,p)=>{ if((pr.get(k)||-1)>=p)return; pr.set(k,p); m.set(k,v); };
+const ghost=S7D.fut==='hidden'?{vis:false}:{vis:true,col:'#9fb3c8'};
+D.acts.forEach(a=>{ const st=simSt(a,S.d), K=simKeys(a); if(!K.length)return; K.forEach(k=>{ if(st===1)put(k,{vis:true,col:'#ffb300',op:1},3); else if(st===2)put(k,null,2); else put(k,ghost,a.el?1:0); }); });
+m.forEach((v,k)=>{ if(!v)m.delete(k); });
+try{ simOvApply(m); }catch(e){ console.warn('sim7d overlay',e); } S7D.ovAt=performance.now(); simLabels(S); return true; }
+const simSame=(a,b)=>a===b||(!!a&&!!b&&a.vis===b.vis&&a.col===b.col&&a.op===b.op);
+function simOvApply(m){ const prev=S7D.prevMap, L=NV.lay; L.tl=m; S7D.prevMap=m;
+if(!prev||L.ap.size||L.cl.size||L.an.size){ S7D.nvk=null; nvFrame(); return; }
+const ch=new Set(); m.forEach((v,k)=>{ if(!simSame(v,prev.get(k)))ch.add(k); }); prev.forEach((v,k)=>{ if(!m.has(k))ch.add(k); }); if(!ch.size)return;
+const tg=new Set(); ch.forEach(k=>{ const q=k.match(/^[eb]:([^|]+)/); if(q)tg.add(q[1]); });
+const keep=NV.on; S7D.only=ch; S7D.onlyTags=tg; S7D.nvk=null; try{ nvFrame(); }finally{ S7D.only=null; S7D.onlyTags=null; } const now=NV.on, on=new Set(keep); ch.forEach(k=>{ if(now.has(k))on.add(k); else on.delete(k); }); NV.on=on;
+S7D.nvk=[L.ap,L.cl,L.tl,L.an,L.ap.size,L.cl.size,L.tl.size,L.an.size,NV.on.size,nvItems().length]; }
+if(typeof pxPaint==='function'){ const _pp=pxPaint; pxPaint=function(m){ if(S7D.onlyTags&&!(m&&m.userData&&S7D.onlyTags.has(m.userData.tag)))return; if(!S7D.on)return _pp.apply(this,arguments); if(S7D.inDay)return;
+const d=typeof PX!=='undefined'&&PX.d4, was=d&&d.on; if(was)d.on=false; try{ return _pp.apply(this,arguments); }finally{ if(was)d.on=true; } }; }
+{ const _ad=applyDay; applyDay=function(){ if(!S7D.on)return _ad.apply(this,arguments); S7D.inDay=true; try{ return _ad.apply(this,arguments); }finally{ S7D.inDay=false; } }; }
+{ const _ni=nvItems; nvItems=function(){ const L=_ni.apply(this,arguments); return S7D.only?L.filter(i=>S7D.only.has(i.key)):L; }; }
+function simLabelPos(tag){ if(S7D.box[tag])return S7D.box[tag]; try{ const b=new T.Box3(); pxlMeshesOf([tag],[]).forEach(o=>{ o.updateMatrixWorld(true); b.expandByObject(o); }); if(!b.isEmpty())return S7D.box[tag]=new T.Vector3((b.min.x+b.max.x)/2,b.max.y+4,(b.min.z+b.max.z)/2); }catch(e){} return null; }
+function simLabels(S){ if(!S7D.grp){ S7D.grp=new T.Group(); S7D.grp.renderOrder=20; scene.add(S7D.grp); } const want=new Map();
+S.run.filter(a=>a.tags.length<=2).forEach(a=>a.tags.forEach(t=>{ if(!want.has(t))want.set(t,t+' · '+String(a.name).replace(new RegExp('^'+t+'\\s*'),'').slice(0,34)); }));
+S7D.labels.forEach((o,t)=>{ if(want.get(t)!==o.userData.txt){ S7D.grp.remove(o); o.material.map.dispose(); o.material.dispose(); S7D.labels.delete(t); } });
+want.forEach((txt,t)=>{ if(S7D.labels.has(t))return; const p=simLabelPos(t); if(!p)return; const c=document.createElement('canvas'); c.width=640; c.height=88; const g=c.getContext&&c.getContext('2d'); if(!g)return;
+g.fillStyle='rgba(255,179,0,.94)'; g.fillRect(0,0,640,88); g.fillStyle='#111'; g.font='600 34px "Segoe UI",Arial,sans-serif'; g.textBaseline='middle'; g.fillText(txt,16,46);
+const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false})); s.scale.set(.22,.03,1); s.center.set(.5,0); s.position.copy(p); s.renderOrder=20; s.userData.txt=txt; S7D.grp.add(s); S7D.labels.set(t,s); }); }
+function simLabelsClear(){ if(!S7D.grp)return; S7D.labels.forEach(o=>{ o.material.map.dispose(); o.material.dispose(); }); S7D.labels.clear(); scene.remove(S7D.grp); S7D.grp=null; }
+function simEnter(play){ if(!simHas())return false; if(!S7D.on){ S7D.sched0=schedOn; S7D.on=true; S7D.sig=''; S7D.prevMap=null; S7D.box={}; S7D.wall=0; schedOn=true; simSetSpeed(S7D.spd); simUI(true); }
+if(play){ if(DAY>=TOTAL)DAY=T0; PLAYING=true; } simTick(true); return true; }
+function simExit(){ if(!S7D.on)return; S7D.on=false; S7D.prevMap=null; PLAYING=false; try{ nvOvClear('tl'); }catch(e){} simLabelsClear(); S7D.sig=''; simUI(false); schedOn=!!S7D.sched0; try{ applyDay(); if(typeof PX!=='undefined')Object.values(PX.bm||{}).forEach(pxPaint); }catch(e){} }
+let _simHud=0;
+function simTick(force){ if(!S7D.on)return; const S=simState(DAY), now=performance.now(); if(force||now-S7D.ovAt>600)simOverlay(S); if(force||now-_simHud>250){ _simHud=now; simHud(S); } }
+{ const _nf=nvFrame; nvFrame=function(){ const L=NV.lay; if(S7D.on){ const k=[L.ap,L.cl,L.tl,L.an,L.ap.size,L.cl.size,L.tl.size,L.an.size,NV.on.size,nvItems().length]; if(S7D.nvk&&k.every((v,i)=>v===S7D.nvk[i]))return; S7D.nvk=k; } else S7D.nvk=null; if(S7D.on)S7D.only?S7D.part++:S7D.walks++; return _nf.apply(this,arguments); }; }
+{ const _sf=siteFrame; siteFrame=function(dt){ const was=S7D.lastPlay, t0=performance.now(); S7D.fr++; const r=_sf.apply(this,arguments); try{ if(PLAYING&&!was&&!S7D.on&&simHas())simEnter(false); if(S7D.on){ if(PLAYING)S7D.wall+=dt; simTick(false); } }catch(e){ console.warn('sim7d',e); } const P=S7D.on?S7D.prof:S7D.prof0; P.push(performance.now()-t0); if(P.length>600)P.shift(); S7D.lastPlay=PLAYING; return r; }; }
+{ const _t=typeof tpNew==='function'?tpNew:null; if(_t)tpNew=function(){ simExit(); S7D.data=null; return _t.apply(this,arguments); }; }
+{ const _c=typeof pxClose==='function'?pxClose:null; if(_c)pxClose=function(){ simExit(); S7D.data=null; return _c.apply(this,arguments); }; }
+addEventListener('keydown',e=>{ if(S7D.on&&e.key==='Escape'&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))simExit(); });
+XCMD('sim7d','sim4d','7D simulation (play the project schedule)','محاكاة 7D (تشغيل جدول المشروع)',()=>{ if(!simEnter(true))xSt(b2('Open a project file with a schedule first.','افتح ملف مشروع فيه جدول الأول.')); });
+window.S7D=S7D;
+const simF=n=>n==null?'—':Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(1)+'k':n.toFixed(n<10?1:0);
+const simDate=d=>{ try{ return ISO(tlDate(Math.max(T0,Math.min(TOTAL,Math.floor(d))))); }catch(e){ return ''; } };
+function simW(e,v,attr){ if(!e)return; v=String(v); if(attr){ if(e.getAttribute(attr)!==v){ e.setAttribute(attr,v); S7D.muts++; } } else if(e.textContent!==v){ e.textContent=v; S7D.muts++; } }
+const simQ=k=>S7D.ui&&(S7D.ui.root.querySelector('[data-s="'+k+'"]')||S7D.ui.bot.querySelector('[data-s="'+k+'"]'));
+function simHost(){ return renderer&&renderer.domElement&&renderer.domElement.parentNode; }
+function simFull(on){ S7D.full=on; simSave(); const ws=document.getElementById('xWS'); if(ws)ws.classList.toggle('sim7d-full',!!(on&&S7D.on)); if(S7D.ui)simW(simQ('full'),on?'⤡ '+b2('Normal view','عرض عادي'):'⛶ '+b2('Full preview','معاينة كاملة')); }
+function simUI(on){ const host=simHost(), ws=document.getElementById('xWS');
+document.body.classList.toggle('sim7d-on',!!on); const stg=host&&host.closest('.stage'); if(stg)stg.classList.toggle('sim7d-stage',!!on);
+if(!on){ if(S7D.ui){ S7D.ui.root.remove(); S7D.ui.bot.remove(); S7D.ui=null; } if(host)host.classList.remove('sim7d'); if(ws)ws.classList.remove('sim7d-full'); return; }
+if(!host||S7D.ui)return; host.classList.add('sim7d');
+const root=el('div',{id:'simHud','data-open':S7D.hudOpen?'1':'0'}), bot=el('div',{id:'simBot','data-open':S7D.botOpen?'1':'0'}); S7D.ui={root,bot,rowSig:''};
+const tab=(cls,fn)=>el('button',{class:'simtab '+cls,onclick:fn});
+root.append(tab('r',()=>{ S7D.hudOpen=!S7D.hudOpen; root.dataset.open=S7D.hudOpen?'1':'0'; simTabs(); simSave(); }),
+el('div',{class:'simhd'},el('b',{text:b2('7D simulation','محاكاة 7D')}),el('span',{class:'simdemo','data-s':'demo',text:b2('DEMO schedule · DEMO cost','جدول ديمو · تكلفة ديمو')}),el('span',{class:'simsp'}),
+el('button',{'data-s':'full',onclick:()=>simFull(!S7D.full)}),el('button',{'data-s':'fut',onclick:()=>{ S7D.fut=S7D.fut==='ghost'?'hidden':'ghost'; simSave(); S7D.sig=''; simTick(true); }}),
+el('button',{'data-s':'exit',title:'Esc',text:'✕ '+b2('Exit','خروج'),onclick:simExit})),
+el('div',{class:'simind'},
+el('div',{class:'simc'},el('i',{text:b2('Sim date','تاريخ المحاكاة')}),el('b',{'data-s':'date'}),el('small',{'data-s':'day'})),
+el('div',{class:'simc'},el('i',{text:b2('Timer','المؤقت')}),el('b',{'data-s':'timer'}),el('small',{'data-s':'tleft'})),
+el('div',{class:'simc'},el('i',{text:b2('Elements built','العناصر المنفذة')}),el('b',{'data-s':'cnt'}),el('small',{'data-s':'cntt'})),
+el('div',{class:'simc g',html:'<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="18" fill="none" stroke="#38424d" stroke-width="5"/><circle data-s="ring" cx="22" cy="22" r="18" fill="none" stroke="#ffb300" stroke-width="5" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><text data-s="pct" x="22" y="26" text-anchor="middle" font-size="10" fill="#fff"></text></svg><i>'+b2('Concrete placed','الخرسانة المصبوبة')+'</i>'}),
+el('div',{class:'simc s','data-s':'curve'})),
+el('div',{class:'simdim'},
+el('div',{class:'simc'},el('i',{text:'4D · '+b2('time','الوقت')}),el('b',{'data-s':'run'}),el('small',{'data-s':'done'})),
+el('div',{class:'simc'},el('i',{html:'5D · '+b2('cost','التكلفة')+' <span class="simdemo">DEMO</span>'}),el('b',{'data-s':'cost'}),el('small',{text:b2('generic DEMO rates, not contract','أسعار ديمو عامة، مش أسعار عقد')})),
+el('div',{class:'simc'},el('i',{text:'6D · CO₂e ('+b2('ASSUMED factors','معاملات مفترضة')+')'}),el('b',{'data-s':'co2'}),el('small',{text:S7D_CO2.c+' t/m³ · '+S7D_CO2.r+' t/t '+b2('steel','حديد')})),
+el('div',{class:'simc w'},el('i',{text:'7D · '+b2('facility / handover','التشغيل / التسليم')}),el('b',{'data-s':'ho'}),el('div',{class:'simchips','data-s':'chips'}),el('small',{'data-s':'cls'}),el('small',{'data-s':'sys'}))),
+el('div',{class:'simtw'},el('table',{class:'simt'},el('thead',{html:'<tr><th>'+b2('Activity / process','النشاط / العملية')+'</th><th>'+b2('Unit','الوحدة')+'</th><th>'+b2('Planned · forecast','المخطط · المتوقع')+'</th><th>%</th><th>'+b2('Quantities','الكميات')+'</th><th>'+b2('Cost','التكلفة')+' <span class="simdemo">DEMO</span></th><th>'+b2('Elapsed / left','مضى / باقي')+'</th></tr>'}),el('tbody',{'data-s':'rows'}))));
+const sl=el('input',{type:'range',min:0,max:1000,value:0,'data-s':'sl',oninput:e=>{ schedOn=true; DAY=T0+(+e.target.value/1000)*(TOTAL-T0); applyDay(); simTick(true); }});
+bot.append(tab('b',()=>{ S7D.botOpen=!S7D.botOpen; bot.dataset.open=S7D.botOpen?'1':'0'; simTabs(); simSave(); }),
+el('div',{class:'simbar'},el('button',{'data-s':'play',onclick:()=>{ if(!PLAYING&&DAY>=TOTAL)DAY=T0; PLAYING=!PLAYING; simTick(true); }}),el('button',{text:'⏮',title:b2('Start','البداية'),onclick:()=>{ DAY=T0; applyDay(); simTick(true); }}),
+sl,el('b',{'data-s':'bdate'}),el('span',{class:'simsp'}),...simSpeeds().map(s=>el('button',{'data-spd':s[0],text:b2(s[2],s[3]),onclick:()=>{ simSetSpeed(s[0]); simTick(true); }}))));
+root.querySelector('[data-s="curve"]').innerHTML=simCurveSvg(); host.append(root,bot); [root,bot].forEach(x=>x.addEventListener('pointerdown',e=>e.stopPropagation()));
+simFull(S7D.full); simTabs(); }
+function simTabs(){ if(!S7D.ui)return; S7D.ui.root.querySelector('.simtab.r').textContent=S7D.hudOpen?'›':'‹'; S7D.ui.bot.querySelector('.simtab.b').textContent=S7D.botOpen?'⌄':'⌃'; const h=simHost(); if(h)h.classList.toggle('simbotc',!S7D.botOpen); }
+function simCurveSvg(){ const D=simData(), W=150,H=44, x=d=>(4+(d-T0)/Math.max(1,TOTAL-T0)*(W-8)).toFixed(1), y=v=>(H-6-v*(H-14)).toFixed(1);
+return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><text x="3" y="8" font-size="7.5" fill="#9aa5b1">'+b2('S-curve (planned m³)','منحنى S (م³ مخطط)')+'</text><polyline fill="none" stroke="#4a9fe0" stroke-width="1.5" points="'+D.curve.map(c=>x(c[0])+','+y(c[1])).join(' ')+'"/><line data-s="cur" x1="4" x2="4" y1="10" y2="'+(H-4)+'" stroke="#ffb300" stroke-dasharray="2 2"/><circle data-s="dot" r="2.5" cx="4" cy="'+y(0)+'" fill="#ffb300"/></svg>'; }
+function simRow(a,S,cls){ const A=a.A, q=a.q; return '<tr data-id="'+xEsc(a.id)+'" class="'+cls+'"><td><i class="simdot"></i>'+xEsc(a.name)+'</td><td class="u">'+xEsc(a.bldg)+'</td><td><small>'+xEsc(a.ps)+' → '+xEsc(a.pf)+'<br>'+xEsc(simDate(A.s))+' → '+xEsc(simDate(A.f))+'</small></td><td data-c="pct"></td><td><small>'+(a.has?simF(q.c)+' m³ · '+q.r.toFixed(2)+' t · '+q.n+' '+b2('el','عنصر'):'—')+'</small></td><td>'+(a.has?simF(a.cost):'—')+'</td><td data-c="el"></td></tr>'; }
+function simHud(S){ const u=S7D.ui; if(!u)return; const D=simData(), T=D.tot;
+simW(simQ('date'),simDate(S.d)); simW(simQ('day'),b2('Day ','يوم ')+Math.floor(S.d-T0)+' / '+Math.round(TOTAL-T0)); simW(simQ('bdate'),simDate(S.d));
+const m=Math.floor(S7D.wall/60), s=Math.floor(S7D.wall%60); simW(simQ('timer'),m+':'+String(s).padStart(2,'0')); simW(simQ('tleft'),b2('left at this speed ','باقي بالسرعة دي ')+Math.ceil(Math.max(0,TOTAL-S.d)/Math.max(.01,DSPEED)/60)+' min');
+simW(simQ('cnt'),S.built.n.toLocaleString('en-US')); simW(simQ('cntt'),'/ '+T.n.toLocaleString('en-US')+' '+b2('modelled elements','عنصر في الموديل'));
+simW(simQ('ring'),(S.pct*113.1).toFixed(1)+' 113.1','stroke-dasharray'); simW(simQ('pct'),Math.round(S.pct*100)+'%');
+const x=(4+(S.d-T0)/Math.max(1,TOTAL-T0)*142).toFixed(1); simW(simQ('cur'),x,'x1'); simW(simQ('cur'),x,'x2'); simW(simQ('dot'),x,'cx'); simW(simQ('dot'),(38-S.pct*30).toFixed(1),'cy');
+simW(simQ('run'),S.run.length+' '+b2('running','شغال')); simW(simQ('done'),S.done.length+' / '+D.acts.length+' '+b2('activities done','نشاط تم'));
+simW(simQ('cost'),simF(S.built.cost)+' / '+simF(T.cost)+' DEMO'); simW(simQ('co2'),simF(S.built.co2)+' / '+simF(T.co2)+' t');
+simW(simQ('ho'),b2('Handed over ','اتسلم ')+S.ho.done+' · '+b2('in work ','تحت التنفيذ ')+S.ho.run+' · '+b2('not started ','لم يبدأ ')+S.ho.none);
+simW(simQ('cls'),Object.keys(D.cls).sort().map(k=>k+' '+(S.bcls[k]||0)+'/'+D.cls[k]).join(' · '));
+simW(simQ('sys'),Object.keys(D.sys).length?b2('ELE systems: ','أنظمة الكهرباء: ')+Object.keys(D.sys).map(k=>k+' '+D.sys[k].toLocaleString('en-US')).join(' · '):'');
+const ch=simQ('chips'), csig=D.bl.map(t=>S.bst[t]).join(''); if(ch.dataset.sig!==csig){ ch.dataset.sig=csig; S7D.muts++; ch.innerHTML=D.bl.map(t=>'<span class="st'+S.bst[t]+'" title="'+xEsc(t)+'">'+xEsc(t.split('-')[0])+'</span>').join(''); }
+simW(simQ('play'),PLAYING?'❚❚ '+b2('Pause','إيقاف'):'▶ '+b2('Play','تشغيل')); { const sl=simQ('sl'), sv=String(Math.round((S.d-T0)/Math.max(1,TOTAL-T0)*1000)); if(sl&&sl.value!==sv&&document.activeElement!==sl){ sl.value=sv; S7D.muts++; } }
+simW(simQ('full'),S7D.full?'⤡ '+b2('Normal view','عرض عادي'):'⛶ '+b2('Full preview','معاينة كاملة')); simW(simQ('fut'),S7D.fut==='ghost'?b2('Future: pale','المستقبل: باهت'):b2('Future: hidden','المستقبل: مخفي'));
+u.bot.querySelectorAll('[data-spd]').forEach(b=>simW(b,b.dataset.spd===S7D.spd?'on':'','class'));
+const rows=S.run.slice(0,40), nx=rows.length<4?S.next.slice(0,4-rows.length):[], sig=rows.map(a=>a.id).join(',')+'|'+nx.map(a=>a.id).join(','), tb=simQ('rows');
+if(u.rowSig!==sig){ u.rowSig=sig; S7D.muts++; tb.innerHTML=rows.map(a=>simRow(a,S,'run')).join('')+nx.map(a=>simRow(a,S,'next')).join('')+(rows.length||nx.length?'':'<tr><td colspan="7">'+b2('Schedule finished.','الجدول خلص.')+'</td></tr>'); }
+tb.querySelectorAll('tr[data-id]').forEach(r=>{ const a=D.acts.find(x=>String(x.id)===r.dataset.id); if(!a)return; simW(r.querySelector('[data-c=pct]'),Math.round(simU(a,S.d)*100)+'%');
+simW(r.querySelector('[data-c=el]'),Math.max(0,Math.floor(S.d-a.A.s))+'d / '+Math.max(0,Math.ceil(a.A.f-S.d))+'d'); }); }
+(function(){ const st=document.createElement('style'); st.textContent=`
+#xWS.sim7d-full>.xw:not([data-id=view3d]){display:none!important}#xWS.sim7d-full>.xw[data-id=view3d]{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:99990!important}
+#simHud{position:absolute;top:86px;right:8px;width:min(620px,54%);max-height:calc(100% - 150px);z-index:8;background:rgba(14,18,23,.88);color:#e8edf2;border:1px solid #3a4652;border-radius:10px;font:12px "Segoe UI",Arial,sans-serif;direction:ltr;display:flex;flex-direction:column;transition:transform .2s}
+#simHud[data-open="0"]{transform:translateX(calc(100% + 10px))}#simHud>*:not(.simtab){min-width:0}
+.simtab{position:absolute;width:20px;height:44px;padding:0;border:1px solid #3a4652;background:rgba(14,18,23,.92);color:#ffb300;font:700 15px Arial;cursor:pointer;z-index:2}
+.simtab.r{left:-22px;top:6px;border-radius:8px 0 0 8px}.simtab.b{left:50%;top:-22px;width:44px;height:20px;margin-left:-22px;border-radius:8px 8px 0 0}
+.simhd{display:flex;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid #2c3640}.simhd button{font-size:11px;padding:2px 8px}.simsp{flex:1}
+.simdemo{background:#b71c1c;color:#fff;border-radius:4px;padding:0 5px;font-size:10px;font-weight:700}
+.simind,.simdim{display:flex;gap:6px;padding:6px 8px;flex-wrap:wrap}.simdim{border-top:1px solid #2c3640}
+.simc{background:#1b222a;border-radius:7px;padding:4px 8px;display:flex;flex-direction:column;min-width:86px;flex:1}.simc i{font-style:normal;font-size:10px;color:#9aa5b1}.simc b{font-size:14px}.simc small{font-size:10px;color:#9aa5b1}
+.simc.g{flex:none;align-items:center}.simc.s{flex:none;padding:2px 4px}.simc.w{flex-basis:100%}
+.simchips{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}.simchips span{font-size:10px;padding:0 5px;border-radius:3px;background:#38424d}.simchips .st1{background:#d9962b;color:#111}.simchips .st3{background:#43a047}
+.simtw{overflow:auto;min-height:60px;border-top:1px solid #2c3640}.simt{width:100%;border-collapse:collapse}.simt th{position:sticky;top:0;background:#1b222a;text-align:left;font-size:10.5px;color:#9aa5b1;padding:3px 5px;font-weight:600}
+.simt td{padding:3px 5px;border-bottom:1px solid #26303a;vertical-align:top}.simt small{color:#b7c1cc}.simt tr.run td.u{color:#ffb300;font-weight:700}.simt tr.next{opacity:.55}
+.simdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb300;margin-right:5px}.simt tr.next .simdot{background:#9fb3c8}
+#simBot{position:absolute;left:8px;right:8px;bottom:8px;z-index:8;background:rgba(14,18,23,.9);border:1px solid #3a4652;border-radius:10px;color:#e8edf2;font:12px "Segoe UI",Arial;direction:ltr;transition:transform .2s}
+#simBot[data-open="0"]{transform:translateY(calc(100% + 10px))}.simbar{display:flex;gap:6px;align-items:center;padding:6px 8px}.simbar input[type=range]{flex:1;min-width:120px}.simbar button{font-size:11.5px;padding:2px 9px}.simbar button.on{background:#ffb300;color:#111}
+.sim7d #ggpBar{left:250px!important;right:auto!important;bottom:60px!important;transform:none}body.sim7d-on #xInd,.sim7d #cap,.sim7d-stage>.transport{display:none!important}
+#simHud b,#simHud i,#simHud small,#simHud th,#simBot b,#simBot button{unicode-bidi:plaintext}.sim7d #pxLay{left:8px!important;bottom:60px!important}
+.sim7d.simbotc #ggpBar,.sim7d.simbotc #pxLay{bottom:10px!important}
+`; document.head.appendChild(st); })();
+const FWK={demo:true,sys:'props',
+systems:{
+baladi:{n:['Traditional timber (baladi)','شدة خشب بلدي'],face:'timber',reuse:6,cap:[[3.2,8],[4,6]],grid:null},
+props:{n:['Steel adjustable props + plywood','جاكات حديد + كونتر'],face:'ply',reuse:10,cap:[[3,20],[3.5,15],[4,10]],grid:null},
+frames:{n:['Frame shoring towers','شبابيك (أبراج تحميل)'],face:'ply',reuse:10,cap:[[12,40]],legs:4,grid:null},
+table:{n:['Table / flying form','طاولات طائرة'],face:'ply',reuse:40,cap:[[4,30]],grid:null},
+drophead:{n:['Drop-head panel system','نظام دروب هيد'],face:'panel',reuse:100,cap:[[3.5,25]],grid:null}},
+load:{conc:25,form:.5,live:2.5,sf:1.5},
+strip:{COLUMN:1,WALL:1,BEAM_SIDE:2,SLAB:14,BEAM:14,STAIR:14,RAFT:1,GB:1,LANDING:14,backprop:14},
+ply:{w:1.22,l:2.44,waste:.10}, joist:{sec:.6,prim:1.2},
+ratio:{SLAB:8.3,BEAM:7,COLUMN:11,WALL:8.7,STAIR:8.3,RAFT:.14,GB:6,LANDING:6},
+timber:{m3PerM2:.035},
+rate:{cur:'EGP',src:'DEMO',
+ply:[0,0,'sheet'],timber:[0,0,'m3'],prop:[0,0,'pc'],frame:[0,0,'pc'],table:[0,0,'m2'],panel:[0,0,'m2'],colform:[0,0,'m2'],
+labour:{slab:0,vert:0},mob:0,demob:0,transport:0},
+assumed:{cur:'EGP',src:'ASSUMED',ply:[15,1800,'sheet'],timber:[0,25000,'m3'],prop:[3,1200,'pc'],frame:[6,2500,'pc'],table:[4,3500,'m2'],panel:[5,4000,'m2'],colform:[4,3000,'m2'],
+labour:{slab:120,vert:100},mob:20000,demob:20000,transport:15000}};
+const FWK_SOFFIT={SLAB:1,BEAM:1,STAIR:1,LANDING:1}, FWK_VERT={COLUMN:1,WALL:1,RAFT:1,GB:1};
+function fwkContact(e){ if(e.formwork_m2>0)return {m2:e.formwork_m2,est:false}; if(e.class==='PC'||e.class==='SOG')return {m2:0,est:false};
+const r=FWK.ratio[e.class]; return r&&e.concrete_m3>0?{m2:+(e.concrete_m3*r).toFixed(2),est:true}:{m2:0,est:false}; }
+function fwkLevels(els,type){ const L={}; Object.values(els).forEach(e=>{ if(e.type!==type||!(e.class==='SLAB'||e.class==='SOG'||e.class==='RAFT'))return; const k=e.class==='SLAB'?e.storey:e.class; if(L[k]===undefined||e.z1>L[k])L[k]=e.z1; }); return L; }
+function fwkHeight(e,L){ let below=-Infinity; Object.values(L).forEach(z=>{ if(z<e.z0+1e-6&&z>below)below=z; }); return below===-Infinity?null:+(e.z0-below).toFixed(2); }
+function fwkPropsPerM2(t,h,sys){ const s=FWK.systems[sys||FWK.sys], row=s.cap.find(r=>h<=r[0]); if(!row)return null;
+const q=(FWK.load.conc*t+FWK.load.form+FWK.load.live)*FWK.load.sf; return +Math.max(q/row[1],.5).toFixed(3); }
+function fwkTakeoff(els,type,keys,sys){ const L=fwkLevels(els,type), o={by:{},soffit:0,vert:0,props:0,est:0,noReach:0,noLevel:0,sys:sys||FWK.sys};
+(keys||Object.keys(els)).forEach(g=>{ const e=els[g]; if(!e||e.type!==type)return; const c=fwkContact(e); if(!c.m2)return;
+o.by[e.class]=+((o.by[e.class]||0)+c.m2).toFixed(2); if(c.est)o.est+=c.m2;
+if(FWK_SOFFIT[e.class]){ o.soffit+=c.m2; if(e.class==='SLAB'||e.class==='LANDING'){ const h=fwkHeight(e,L), n=h==null?null:fwkPropsPerM2(e.z1-e.z0,h,o.sys); if(h==null)o.noLevel+=c.m2; else if(n==null)o.noReach+=c.m2; else o.props+=n*c.m2; } }
+else if(FWK_VERT[e.class])o.vert+=c.m2; });
+o.soffit=+o.soffit.toFixed(1); o.vert=+o.vert.toFixed(1); o.props=Math.ceil(o.props); o.noReach=+o.noReach.toFixed(1); o.noLevel=+o.noLevel.toFixed(1); o.est=+o.est.toFixed(1);
+o.sheets=Math.ceil(o.soffit*(1+FWK.ply.waste)/(FWK.ply.w*FWK.ply.l)); o.sec_m=Math.ceil(o.soffit/FWK.joist.sec); o.prim_m=Math.ceil(o.soffit/FWK.joist.prim); return o; }
+const fwkDay=s=>Math.round(Date.parse(String(s).slice(0,10)+'T00:00:00Z')/864e5), fwkIso=d=>new Date(d*864e5).toISOString().slice(0,10);
+function fwkCycle(acts,els,sys,only){ const out=[]; acts.forEach(a=>{ if(!a.guids||!a.guids.length||!a.bldg||a.bldg==='ALL')return; if(only&&!only.has(a.bldg))return; const type=a.bldg.split('-')[1]; const t=fwkTakeoff(els,type,a.guids,sys);
+if(!(t.soffit+t.vert))return; const kind=t.soffit>0?'soffit':'vert', sd=Math.max.apply(null,Object.keys(t.by).map(c=>FWK.strip[c]||1));
+out.push({act:a.id,bldg:a.bldg,name:a.name,kind,m2:+(t.soffit+t.vert).toFixed(1),props:t.props,erect:a.start,pour:a.finish,strip:fwkIso(fwkDay(a.finish)+sd),guids:a.guids}); }); return out; }
+function fwkStock(cyc,kind){ const ev={}; let total=0; cyc.forEach(r=>{ if(kind&&r.kind!==kind)return; total+=r.m2; const a=fwkDay(r.erect), b=fwkDay(r.strip);
+(ev[a]=ev[a]||[0,0])[0]+=r.m2; ev[a][1]+=r.props; (ev[b]=ev[b]||[0,0])[0]-=r.m2; ev[b][1]-=r.props; });
+const days=Object.keys(ev).map(Number).sort((x,y)=>x-y), ser=[]; let m=0,p=0,pk={m2:0,props:0,day:null}, m2days=0, last=null;
+days.forEach(d=>{ if(last!=null)m2days+=m*(d-last); m+=ev[d][0]; p+=ev[d][1]; last=d; ser.push([fwkIso(d),+m.toFixed(1),p]); if(m>pk.m2)pk={m2:+m.toFixed(1),props:p,day:fwkIso(d)}; if(p>pk.props)pk.props=p; });
+return {series:ser,peak:pk,total:+total.toFixed(1),reuse:pk.m2?+(total/pk.m2).toFixed(1):0,m2days:Math.round(m2days),days:days.length?days[days.length-1]-days[0]:0}; }
+function fwkSets(stk,sys){ const s=FWK.systems[sys||FWK.sys]; return Math.max(1,Math.ceil(stk.reuse/s.reuse)); }
+function fwkCost(stk,sys){ const s=FWK.systems[sys||FWK.sys], R=FWK.rate, face=R[s.face]||[0,0], sup=s.legs?R.frame:R.prop;
+const faceQty=s.face==='ply'?Math.ceil(stk.peak.m2*(1+FWK.ply.waste)/(FWK.ply.w*FWK.ply.l)):s.face==='timber'?+(stk.peak.m2*FWK.timber.m3PerM2).toFixed(1):stk.peak.m2, supQty=s.legs?Math.ceil(stk.peak.props/s.legs):stk.peak.props;
+const sets=fwkSets(stk,sys);
+const priced=!!((face[0]||face[1])&&(sup[0]||sup[1])); if(!priced)return {priced:false,faceQty,supQty,days:stk.days,sets,rent:null,buy:null,labour:null,fixed:null,breakEven:null};
+const perDay=faceQty*face[0]+supQty*sup[0], rent=perDay*stk.days, buy=faceQty*face[1]*sets+supQty*sup[1];
+const labour=stk.total*(R.labour.slab||0), fixed=(R.mob||0)+(R.demob||0)+(R.transport||0);
+return {priced:true,cur:R.cur,src:R.src||'DEMO',faceQty,supQty,days:stk.days,sets,rent:Math.round(rent),buy:Math.round(buy),labour:Math.round(labour),fixed,best:rent<=buy?'rent':'buy',breakEven:perDay>0?Math.ceil(buy/perDay):null,perM2:stk.total?+((Math.min(rent,buy)+labour+fixed)/stk.total).toFixed(1):null}; }
+function fwkAtRows(cyc,iso){ const d=fwkDay(iso); let m2=0,props=0; const rows=[];
+cyc.forEach(r=>{ const a=fwkDay(r.erect), p=fwkDay(r.pour), z=fwkDay(r.strip); if(d<a||d>=z)return; m2+=r.m2; props+=r.props; rows.push({act:r.act,bldg:r.bldg,kind:r.kind,phase:d<=p?'erect':'cure',left:z-d}); });
+return {m2:+m2.toFixed(1),props,rows}; }
+function fwkPhase(r,d){ const a=fwkDay(r.erect), p=fwkDay(r.pour), z=fwkDay(r.strip); return d<a?0:d<=p?1:d<z?2:3; }
+if(typeof module!=='undefined')module.exports={FWK,fwkContact,fwkLevels,fwkHeight,fwkPropsPerM2,fwkTakeoff,fwkCycle,fwkStock,fwkSets,fwkCost,fwkAtRows,fwkPhase,fwkDay,fwkIso};
+const FWKU=(function(){
+const ID='pane:formwork', A=(en,ar)=>b2(en,ar), f0=x=>(+x||0).toLocaleString('en-US',{maximumFractionDigits:0}), f1=x=>(+x||0).toLocaleString('en-US',{maximumFractionDigits:1});
+const U={box:null,ui:{tab:'sum'},hud:null,hudTxt:'',paintDay:null,paintMap:null,base:null};
+const KEYS=['sys','strip','load','rate','own','only','paint','hud'];
+FWK.own={m2:0,props:0}; FWK.only=null; FWK.paint=false; FWK.hud=true;
+const DEF=JSON.parse(JSON.stringify({strip:FWK.strip,load:FWK.load,rate:FWK.rate}));
+function save(){ const o={schema:'tox.formwork/1',demo:FWK.rate.src!=='USER'}; KEYS.forEach(k=>o[k]=FWK[k]); try{ if(typeof DATA!=='undefined'){ DATA.fwk=o; if(typeof persist==='function')persist(); } }catch(e){} try{ localStorage.setItem('xto-fwk',JSON.stringify(o)); }catch(e){} }
+function load(){ let o=null; try{ o=(typeof DATA!=='undefined'&&DATA.fwk)||JSON.parse(localStorage.getItem('xto-fwk')||'null'); }catch(e){}
+if(o&&o.schema==='tox.formwork/1')KEYS.forEach(k=>{ if(o[k]===undefined)return; if(k==='rate'||k==='strip'||k==='load')FWK[k]=Object.assign(JSON.parse(JSON.stringify(FWK[k])),o[k]); else FWK[k]=o[k]; });
+if(!FWK.systems[FWK.sys])FWK.sys='props'; }
+load();
+const dirty=()=>{ FWK._c=null; U.paintDay=null; U.paintMap=null; };
+const json=p=>{ try{ const d=PX.files&&PX.files[p]; return d?JSON.parse(new TextDecoder().decode(d)):null; }catch(e){ console.warn('fwk '+p,e); return null; } };
+const isoMs=ms=>new Date(ms).toISOString().slice(0,10);
+function station(){ if(typeof ACT==='undefined'||typeof drvQty!=='function'||typeof G==='undefined'||!G)return null; const by={}; ACT.forEach(a=>by[a.id]=a);
+if(!by.B4||!by.B5||!by.B8||!by.B9||by.B4.sDate==null)return null; let wall=0, top=0, form=0;
+try{ wall=+drvQty('wallForm')[0]||0; top=+drvQty('topForm')[0]||0; form=+(boq().form)||0; }catch(e){ console.warn('fwk station qty',e); return null; }
+const S=FWK.strip, sd=(iso,d)=>fwkIso(fwkDay(iso)+d), nm=a=>Array.isArray(a.n)?a.n[lang==='ar'?1:0]:String(a.n), rows=[];
+const h=Math.max(.5,(+P.H||3)-(+P.tB||0)), pp=fwkPropsPerM2(+P.tT||.2,h,FWK.sys);
+const row=(act,pour,kind,m2,cls)=>{ if(!(m2>0))return; const er=isoMs(act.sDate), po=isoMs(pour.fDate); rows.push({act:act.id,bldg:'LS',name:nm(act),kind,m2:+m2.toFixed(1),props:kind==='soffit'&&pp?Math.ceil(pp*m2):0,noReach:kind==='soffit'&&!pp,erect:er,pour:po,strip:sd(po,S[cls]||1),guids:[]}); };
+row(by.B4,by.B5,'vert',wall,'WALL'); if(by.B7)row(by.B7,by.B7,'vert',form-wall,'WALL'); row(by.B8,by.B9,'soffit',top,'SLAB');
+return {src:'station',label:A('Lift station (built-in model)','محطة الرفع (الموديل الأساسي)'),cyc:rows,demo:true,boqForm:+form.toFixed(3),h,bldgs:['LS']}; }
+function gg(){ if(typeof PX==='undefined'||!PX.cur)return null; const els=typeof pxEls==='function'?pxEls():null, s=json('bim/GG_schedule_demo.json'); if(!els||!s||!Array.isArray(s.activities))return null;
+const bl=[...new Set(s.activities.filter(a=>a.guids&&a.guids.length).map(a=>a.bldg).filter(b=>b&&b!=='ALL'))].sort(), only=FWK.only&&FWK.only.length?new Set(FWK.only):null;
+return {src:'gg',label:PX.cur.name||'',cyc:fwkCycle(s.activities,els,FWK.sys,only),demo:!!s.demo,bldgs:bl,acts:s.activities,els}; }
+function sig(){ return [PX&&PX.cur?PX.cur.name:'-',FWK.sys,JSON.stringify(FWK.strip),JSON.stringify(FWK.load),(FWK.only||[]).join(','),typeof ACT!=='undefined'?ACT.length:0].join('|'); }
+function state(){ const k=sig(); if(FWK._c&&FWK._c.sig===k)return FWK._c; const s=gg()||station(); if(!s){ FWK._c=null; return null; }
+s.sig=k; s.sof=fwkStock(s.cyc,'soffit'); s.ver=fwkStock(s.cyc,'vert'); s.cost=fwkCost(s.sof); s.costV=fwkCost(s.ver); s.bl=perBldg(s.cyc);
+if(s.src==='gg'&&(FWK.only&&FWK.only.length||JSON.stringify(FWK.strip)!==JSON.stringify(DEF.strip))){ const st=FWK.strip; FWK.strip=DEF.strip; try{ s.base=fwkStock(fwkCycle(s.acts,s.els,FWK.sys),'soffit').peak; }finally{ FWK.strip=st; } }
+else s.base=null; delete s.acts; delete s.els; return FWK._c=s; }
+function perBldg(cyc){ const B={}; cyc.forEach(r=>{ const b=B[r.bldg]||(B[r.bldg]={bldg:r.bldg,n:0,m2:0,pours:[],e:r.erect,z:r.strip}); b.n++; b.m2+=r.m2; if(r.kind==='soffit')b.pours.push(fwkDay(r.pour)); if(r.erect<b.e)b.e=r.erect; if(r.strip>b.z)b.z=r.strip; });
+return Object.values(B).map(b=>{ const p=[...new Set(b.pours)].sort((x,y)=>x-y), g=p.slice(1).map((d,i)=>d-p[i]); return {bldg:b.bldg,n:b.n,m2:+b.m2.toFixed(1),slabs:p.length,cycle:g.length?+(g.reduce((s,x)=>s+x,0)/g.length).toFixed(1):null,e:b.e,z:b.z}; }).sort((a,b)=>a.e<b.e?-1:1); }
+const dayIso=()=>{ try{ return isoMs(D0(PS.start)+Math.floor(DAY)*MS); }catch(e){ return null; } };
+function at(iso){ const s=state(); if(!s||!iso)return null; const r=fwkAtRows(s.cyc,iso); r.demo=FWK.demo||s.demo; r.src=s.src; return r; }
+function hudText(){ const r=at(dayIso()); if(!r)return ''; const e=r.rows.filter(x=>x.phase==='erect').length, c=r.rows.length-e;
+return A('Formwork on site: ','الشدات في الموقع: ')+f0(r.m2)+' m² · '+f0(r.props)+A(' props',' جاك')+' · '+e+A(' formed, ',' متشدة، ')+c+A(' curing',' معالجة')+(r.demo?' · DEMO':''); }
+function hud(){ const on=!!(FWK.hud&&typeof schedOn!=='undefined'&&schedOn&&state()); const sim=document.getElementById('simHud');
+if(!on){ if(U.hud&&U.hud.isConnected)U.hud.remove(); U.hudTxt=''; return; }
+if(!U.hud)U.hud=el('div',{id:'fwkHud','data-fwk':'hud'});
+const host=sim||(typeof renderer!=='undefined'&&renderer.domElement&&renderer.domElement.parentElement); if(!host)return;
+if(U.hud.parentNode!==host){ U.hud.style.cssText=sim?'padding:4px 8px;border-top:1px solid #3a4652;color:#ffcc80;font-size:12px':'position:absolute;left:8px;bottom:8px;z-index:8;background:rgba(14,18,23,.85);color:#ffcc80;border:1px solid #3a4652;border-radius:6px;padding:3px 8px;font:12px "Segoe UI",Arial,sans-serif;pointer-events:none'; host.appendChild(U.hud); }
+const t=hudText(); if(t!==U.hudTxt){ U.hudTxt=t; U.hud.textContent=t; } }
+const PC={1:[1,.6,.1],2:[.25,.55,.95],3:[.35,.75,.4]};
+function paintMap(){ if(U.paintMap)return U.paintMap; const s=state(), m={}; if(s&&s.src==='gg')s.cyc.forEach(r=>r.guids.forEach(g=>{ m[r.bldg+'|'+g]=r; })); return U.paintMap=m; }
+{ const _pp=pxPaint; pxPaint=function(m){ const r=_pp.apply(this,arguments); try{ if(FWK.paint&&PX.d4&&PX.d4.on&&m&&m.userData&&m.userData.R){ const M=paintMap(), d=fwkDay(isoMs(PX.d4.t)), tag=m.userData.tag, C=m.geometry.attributes.color.array; let n=0;
+m.userData.R.forEach(q=>{ if(PX.pick&&PX.pick.tag===tag&&PX.pick.id===q.id)return; const row=M[tag+'|'+q.id]; if(!row)return; const c=PC[fwkPhase(row,d)]; if(!c)return; n++; for(let k=q.v0;k<q.v1;k++){ C[k*3]=c[0]; C[k*3+1]=c[1]; C[k*3+2]=c[2]; } });
+if(n)m.geometry.attributes.color.needsUpdate=true; } }catch(e){ console.warn('fwk paint',e); } return r; }; }
+{ const _ad=applyDay; applyDay=function(){ const r=_ad.apply(this,arguments); try{ hud(); }catch(e){ console.warn('fwk hud',e); } return r; }; }
+const repaint=()=>{ try{ Object.values(PX.bm||{}).forEach(pxPaint); }catch(e){} };
+function chart(s){ const S=s.sof.series; if(S.length<2)return el('div',{class:'small',text:A('No soffit forms in this schedule.','مفيش شدات أسقف في الجدول ده.')});
+const W=520,H=150,L=44,B=18, d0=fwkDay(S[0][0]), d1=fwkDay(S[S.length-1][0]), mx=Math.max(s.sof.peak.m2,FWK.own.m2||0)*1.08||1, X=d=>L+(d-d0)/Math.max(1,d1-d0)*(W-L-6), Y=v=>H-B-v/mx*(H-B-8);
+let p='M'+X(d0)+','+Y(0); S.forEach((q,i)=>{ const d=fwkDay(q[0]); if(i)p+='L'+X(d)+','+Y(S[i-1][1]); p+='L'+X(d)+','+Y(q[1]); }); p+='L'+X(d1)+','+Y(0)+'Z';
+let red=''; const own=+FWK.own.m2||0; if(own>0)S.forEach((q,i)=>{ if(q[1]>own&&i<S.length-1){ const a=X(fwkDay(q[0])), b=X(fwkDay(S[i+1][0])); red+='<rect x="'+a+'" y="'+Y(q[1])+'" width="'+Math.max(1,b-a)+'" height="'+(Y(own)-Y(q[1]))+'" fill="#e53935" opacity=".75"/>'; } });
+let cur=''; const di=dayIso(); if(di&&typeof schedOn!=='undefined'&&schedOn){ const d=fwkDay(di); if(d>=d0&&d<=d1)cur='<line x1="'+X(d)+'" x2="'+X(d)+'" y1="4" y2="'+(H-B)+'" stroke="#fff" stroke-dasharray="3 2"/>'; }
+const svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" data-fwk="chart" style="background:rgba(0,0,0,.15);border-radius:6px"><path d="'+p+'" fill="#4a90d9" opacity=".7"/>'+red+
+(own>0?'<line x1="'+L+'" x2="'+(W-6)+'" y1="'+Y(own)+'" y2="'+Y(own)+'" stroke="#ffb300" stroke-width="2"/>':'')+cur+
+'<text x="2" y="12" fill="currentColor" font-size="10">'+f0(mx/1.08)+' m²</text><text x="'+L+'" y="'+(H-4)+'" fill="currentColor" font-size="10">'+S[0][0]+'</text><text x="'+(W-70)+'" y="'+(H-4)+'" fill="currentColor" font-size="10">'+S[S.length-1][0]+'</text></svg>';
+const d=el('div'); d.innerHTML=svg; return d; }
+const badge=(t,c)=>el('span',{style:'background:'+(c||'#e65100')+';color:#fff;font-weight:700;padding:1px 7px;border-radius:4px;font-size:11px;white-space:nowrap',text:t});
+const td='padding:3px 6px;white-space:nowrap', row=(a,b,k)=>el('tr',{},el('td',{style:td,text:a}),el('td',{style:td+';text-align:end',...(k?{'data-k':k}:{}),text:b}));
+const num=(v,on,st)=>el('input',{type:'number',step:'any',value:v,style:'width:'+(st||70)+'px',onchange:e=>on(+e.target.value||0)});
+function rateSrc(){ const R=FWK.rate; return R.src==='USER'?['USER',A('your rates','أسعارك'),'#2e7d32']:R.src==='ASSUMED'?['ASSUMED',A('ASSUMED rates, not a quote','أسعار افتراضية مش عرض سعر'),'#b45309']:['DEMO',A('no rates yet','لسه مفيش أسعار'),'#e65100']; }
+function money(c){ if(!c.priced)return A('Enter rates first (Rates tab)','اكتب الأسعار الأول (تبويب الأسعار)'); return f0(c.rent)+' / '+f0(c.buy)+' '+c.cur+' → '+(c.best==='rent'?A('rent','إيجار'):A('buy','شراء')); }
+function sum(s){ const c=s.cost, sy=FWK.systems[FWK.sys], rs=rateSrc(), t=el('table',{'data-fwk':'sum',style:'width:100%;border-collapse:collapse;font-size:12.5px'});
+t.append(row(A('Slab and beam forms, total','شدات الأسقف والكمرات، الإجمالي'),f1(s.sof.total)+' m²','sofTotal'),
+row(A('Peak on site (= stock to rent or buy)','أقصى كمية في الموقع (= المخزون المطلوب)'),f1(s.sof.peak.m2)+' m²'+(s.sof.peak.day?' · '+s.sof.peak.day:''),'sofPeak'),
+row(A('Supports at peak','الدعامات وقت الذروة'),f0(s.sof.peak.props)+(sy.legs?' ('+f0(c.supQty)+A(' towers)',' برج)'):A(' props',' جاك')),'props'),
+row(sy.face==='ply'?A('Plywood sheets at peak (1.22 x 2.44, +10 %)','ألواح كونتر وقت الذروة'):sy.face==='timber'?A('Timber at peak, m³','خشب وقت الذروة م³'):A('Panels at peak, m²','ألواح النظام م²'),f1(c.faceQty),'face'),
+row(A('Reuse of one set','مرات استخدام الطقم'),f1(s.sof.reuse)+' ×','reuse'),
+row(A('Sets of face to own (reuse / life '+sy.reuse+')','عدد الأطقم (الاستخدام / العمر '+sy.reuse+')'),String(c.sets),'sets'),
+row(A('Days forms on site','أيام الشدات في الموقع'),f0(s.sof.days),'days'),
+row(A('Column and wall forms: total / peak','شدات الأعمدة والحوائط: إجمالي / ذروة'),f1(s.ver.total)+' / '+f1(s.ver.peak.m2)+' m²','ver'),
+row(A('Rent / buy (soffit system)','إيجار / شراء (نظام الأسقف)'),money(c),'cost'));
+if(c.priced)t.append(row(A('Break-even days (rent = buy)','أيام التعادل (إيجار = شراء)'),c.breakEven==null?'—':f0(c.breakEven),'be'),row(A('Labour + mob/demob/transport','عمالة + تعبئة/نقل'),f0(c.labour)+' + '+f0(c.fixed)+' '+c.cur),row(A('All-in cost per m² of form','التكلفة الكلية لكل م² شدة'),c.perM2==null?'—':f1(c.perM2)+' '+c.cur));
+const nr=s.src==='station'&&s.cyc.some(r=>r.noReach);
+return el('div',{},t,s.src==='station'?el('div',{class:'small',style:'opacity:.75;margin-top:4px','data-fwk':'boq',text:A('Vertical total = BOQ C09 (','الحوائط = بند C09 (')+f1(s.boqForm)+' m²)'+A('; top slab soffit added from the model.','؛ شدة السقف العلوي من الموديل.')+(nr?A(' Clear height '+s.h.toFixed(2)+' m is beyond steel props: pick frames.',' الارتفاع '+s.h.toFixed(2)+' م أكبر من الجاكات: اختار شبابيك.'):'')}):'',
+el('div',{style:'margin-top:4px'},badge(rs[0]+' · '+rs[1],rs[2]))); }
+function cyc(s){ const th='text-align:start;padding:3px 6px;border-bottom:1px solid var(--line);white-space:nowrap';
+const t=el('table',{'data-fwk':'cycle',style:'width:100%;border-collapse:collapse;font-size:12px'},el('tr',{},...[A('Building','المبنى'),A('Rows','صفوف'),'m²',A('Slabs','أسقف'),A('Floor cycle, d','دورة الدور، يوم'),A('First erect','أول تركيب'),A('Last strip','آخر فك')].map(x=>el('th',{style:th,text:x}))));
+s.bl.forEach(b=>t.append(el('tr',{'data-fwk-b':b.bldg},el('td',{style:td,text:b.bldg}),el('td',{style:td,text:String(b.n)}),el('td',{style:td+';text-align:end',text:f1(b.m2)}),el('td',{style:td,text:String(b.slabs)}),el('td',{style:td,'data-k':'cyc',text:b.cycle==null?'—':String(b.cycle)}),el('td',{style:td,text:b.e}),el('td',{style:td,text:b.z}))));
+return el('div',{},el('div',{class:'small',style:'opacity:.75;margin-bottom:4px',text:A('Erect = activity start, pour = activity finish, strip = pour + strip days (calendar days). Floor cycle = mean days between slab pours.','التركيب = بداية النشاط، الصب = نهايته، الفك = الصب + أيام الفك (أيام تقويم). دورة الدور = متوسط الأيام بين صب الأسقف.')}),t); }
+function whatif(s){ const box=el('div',{'data-fwk':'whatif'}), set=(k,v)=>{ FWK.strip[k]=v; if(k==='SLAB')FWK.strip.BEAM=FWK.strip.STAIR=FWK.strip.LANDING=v; if(k==='COLUMN')FWK.strip.WALL=v; dirty(); save(); render(); repaint(); };
+box.append(el('div',{style:'display:flex;gap:10px;flex-wrap:wrap;align-items:center'},el('label',{class:'small'},A('Strip slabs after (d) ','فك الأسقف بعد (يوم) '),num(FWK.strip.SLAB,v=>set('SLAB',v),55)),
+el('label',{class:'small'},A('Strip columns/walls after (d) ','فك الأعمدة/الحوائط بعد (يوم) '),num(FWK.strip.COLUMN,v=>set('COLUMN',v),55)),
+el('label',{class:'small'},A('Stock owned/rented m² ','المخزون المملوك/المؤجر م² '),num(FWK.own.m2,v=>{ FWK.own.m2=v; save(); render(); },80))));
+if(s.src==='gg'){ const sel=new Set(FWK.only&&FWK.only.length?FWK.only:s.bldgs), wrap=el('div',{style:'display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px'});
+s.bldgs.forEach(b=>{ const c=el('input',{type:'checkbox','data-fwk-only':b,onchange:e=>{ e.target.checked?sel.add(b):sel.delete(b); FWK.only=sel.size===s.bldgs.length?null:[...sel]; dirty(); save(); render(); repaint(); }}); c.checked=sel.has(b); wrap.append(el('label',{},c,' '+b)); });
+box.append(el('div',{class:'small',style:'margin-top:6px',text:A('Buildings running in parallel (untick to test fewer at once):','المباني اللي شغالة مع بعض (شيل العلامة لتجربة عدد أقل):')}),wrap); }
+const b=s.base; box.append(el('div',{'data-fwk':'cmp',style:'margin-top:6px;font-weight:600',text:b?A('Peak now ','الذروة دلوقتي ')+f1(s.sof.peak.m2)+A(' m² vs baseline ',' م² مقابل الأساس ')+f1(b.m2)+' m² ('+(s.sof.peak.m2-b.m2>=0?'+':'')+f1(s.sof.peak.m2-b.m2)+')':A('Baseline: default strip days, all buildings.','الأساس: أيام الفك الافتراضية وكل المباني.')}),
+el('button',{text:A('Reset what-if','رجّع الافتراضي'),onclick:()=>{ FWK.strip=JSON.parse(JSON.stringify(DEF.strip)); FWK.only=null; dirty(); save(); render(); repaint(); }}));
+box.append(el('div',{style:'margin-top:8px'},chart(s))); return box; }
+function rates(){ const R=FWK.rate, box=el('div',{'data-fwk':'rates'}), touch=()=>{ R.src='USER'; dirty(); save(); }, t=el('table',{style:'border-collapse:collapse;font-size:12px'});
+t.append(el('tr',{},...[A('Item','البند'),A('Rent / unit / day','إيجار / وحدة / يوم'),A('Buy / unit','شراء / وحدة'),A('Unit','الوحدة')].map(x=>el('th',{style:td+';text-align:start',text:x}))));
+[['ply',A('Plywood sheet','لوح كونتر')],['timber',A('Timber (baladi)','خشب بلدي')],['prop',A('Steel prop','جاك حديد')],['frame',A('Shoring frame leg','رجل شباك')],['table',A('Table form','طاولة')],['panel',A('Drop-head panel','لوح دروب هيد')],['colform',A('Column/wall system form','شدة أعمدة/حوائط')]]
+.forEach(([k,n])=>t.append(el('tr',{'data-fwk-r':k},el('td',{style:td,text:n}),el('td',{},num(R[k][0],v=>{ R[k][0]=v; touch(); })),el('td',{},num(R[k][1],v=>{ R[k][1]=v; touch(); })),el('td',{style:td,text:R[k][2]}))));
+const L=FWK.load, S=FWK.strip;
+box.append(el('div',{style:'margin-bottom:6px'},badge(rateSrc()[0]+' · '+rateSrc()[1],rateSrc()[2]),' ',el('label',{class:'small'},A('Currency ','العملة '),el('input',{value:R.cur,style:'width:50px',onchange:e=>{ R.cur=e.target.value||'EGP'; touch(); }}))),t,
+el('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px'},el('label',{},A('Labour soffit /m² ','عمالة أسقف /م² '),num(R.labour.slab,v=>{ R.labour.slab=v; touch(); })),el('label',{},A('Labour vertical /m² ','عمالة رأسي /م² '),num(R.labour.vert,v=>{ R.labour.vert=v; touch(); })),
+el('label',{},A('Mobilisation ','تعبئة '),num(R.mob,v=>{ R.mob=v; touch(); })),el('label',{},A('Demobilisation ','فك ونقل خارج '),num(R.demob,v=>{ R.demob=v; touch(); })),el('label',{},A('Transport ','نقل '),num(R.transport,v=>{ R.transport=v; touch(); }))),
+el('div',{style:'display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px'},el('b',{text:A('Loads (DEMO): ','الأحمال (DEMO): ')}),el('label',{},A('concrete kN/m³ ','خرسانة '),num(L.conc,v=>{ L.conc=v; dirty(); save(); },50)),el('label',{},A('live kN/m² ','حي '),num(L.live,v=>{ L.live=v; dirty(); save(); },50)),el('label',{},A('safety factor ','معامل أمان '),num(L.sf,v=>{ L.sf=v; dirty(); save(); },50)),
+el('label',{},A('back-prop days ','أيام الدعم الخلفي '),num(S.backprop,v=>{ S.backprop=v; dirty(); save(); },50))),
+el('div',{style:'margin-top:8px;display:flex;gap:6px;flex-wrap:wrap'},el('button',{'data-fwk':'assumed',text:A('Load ASSUMED rates','حمّل أسعار افتراضية'),onclick:()=>{ FWK.rate=JSON.parse(JSON.stringify(FWK.assumed)); dirty(); save(); render(); }}),
+el('button',{'data-fwk':'clear',text:A('Clear rates','امسح الأسعار'),onclick:()=>{ FWK.rate=JSON.parse(JSON.stringify(DEF.rate)); dirty(); save(); render(); }}),el('button',{text:A('Show summary','اعرض الملخص'),onclick:()=>{ U.ui.tab='sum'; render(); }})),
+el('div',{class:'small',style:'opacity:.75;margin-top:6px',text:A('Rates are typed by the site team from the supplier\'s price list. ASSUMED values are order-of-magnitude placeholders, never a quote. Prices stay in this app; public outputs do not show them.','الأسعار يكتبها فريق الموقع من قايمة المورد. القيم الافتراضية تقريبية ومش عرض سعر. الأسعار بتفضل جوه البرنامج ومش بتظهر في المخرجات العامة.')}));
+return box; }
+function render(){ if(!U.box)return; const s=state(); U.box.replaceChildren();
+const head=el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px'},el('b',{style:'font-size:14px',text:A('Formwork and shoring','الشدات والتدعيم')}),badge(A('DEMO assumptions: set your own values','افتراضات تجريبية: اكتب قيمك')));
+head.lastChild.setAttribute('data-fwk','demo'); U.box.append(head);
+if(!s){ U.box.append(el('p',{'data-fwk':'empty',text:A('Open a project file that has elements and a schedule, or the lift station model.','افتح ملف مشروع فيه عناصر وجدول، أو موديل محطة الرفع.')})); return; }
+const sel=el('select',{'data-fwk':'sys',onchange:e=>{ FWK.sys=e.target.value; dirty(); save(); render(); }}); Object.keys(FWK.systems).forEach(k=>{ const o=el('option',{value:k,text:A(FWK.systems[k].n[0],FWK.systems[k].n[1])}); if(k===FWK.sys)o.selected=true; sel.append(o); });
+const tb=(k,t)=>el('button',{'data-fwk-tab':k,style:U.ui.tab===k?'font-weight:700;border-bottom:2px solid #ffb300':'',text:t,onclick:()=>{ U.ui.tab=k; render(); }});
+const pc=el('input',{type:'checkbox','data-fwk':'paint',onchange:e=>{ FWK.paint=e.target.checked; save(); U.paintDay=null; repaint(); }}); pc.checked=!!FWK.paint;
+const hc=el('input',{type:'checkbox','data-fwk':'hud',onchange:e=>{ FWK.hud=e.target.checked; save(); hud(); }}); hc.checked=!!FWK.hud;
+U.box.append(el('div',{class:'small',style:'opacity:.8',text:s.label+' · '+s.cyc.length+A(' formed activities',' نشاط فيه شدات')}),el('div',{style:'margin:6px 0'},A('System: ','النظام: '),sel),
+el('div',{style:'display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px'},tb('sum',A('Summary','الملخص')),tb('cyc',A('Cycle','الدورة')),tb('what',A('Stock and what-if','المخزون والسيناريو')),tb('rate',A('Rates and strip','الأسعار والفك')),el('button',{'data-fwk':'csv',text:'CSV',onclick:csv})),
+U.ui.tab==='cyc'?cyc(s):U.ui.tab==='what'?whatif(s):U.ui.tab==='rate'?rates():sum(s),
+el('div',{style:'display:flex;gap:12px;margin-top:8px;font-size:12px;flex-wrap:wrap'},el('label',{},hc,A(' Formwork line in the 4D / 7D HUD',' سطر الشدات في شاشة المحاكاة')),s.src==='gg'?el('label',{},pc,A(' Phase colours on the model (orange formed, blue curing, green stripped)',' ألوان المرحلة على الموديل (برتقالي متشد، أزرق معالجة، أخضر مفكوك)')):''),
+el('div',{class:'small',style:'opacity:.7;margin-top:6px',text:A('Counts and schedules forms; it does not design them. Formwork design and props per ACI 347 by the site engineer.','بيعد ويجدول الشدات بس، مش بيصممها. تصميم الشدة والدعامات حسب ACI 347 على مهندس الموقع.')})); }
+function csv(){ const s=state(); if(!s){ xSt(A('No project file open','مفيش ملف مشروع مفتوح')); return null; }
+const q=x=>{ x=String(x==null?'':x); return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; }, L=[['activity','building','name','kind','m2','props','erect','pour','strip','days_on_site','system','basis'].join(',')];
+s.cyc.forEach(r=>L.push([r.act,r.bldg,r.name,r.kind,r.m2,r.props,r.erect,r.pour,r.strip,fwkDay(r.strip)-fwkDay(r.erect),FWK.sys,'DEMO'].map(q).join(',')));
+const txt='﻿'+L.join('\r\n'); try{ out('formwork_cycle.csv',txt); }catch(e){ console.warn('fwk csv',e); } return txt; }
+function body(){ if(!U.box)U.box=el('div',{id:'fwkPane',style:'height:100%;overflow:auto;padding:8px;box-sizing:border-box'}); const w=WX.win&&WX.win[ID], bd=w&&w.querySelector('.bd'); if(bd&&!U.box.isConnected)bd.appendChild(U.box); return U.box; }
+const DEFP={t:['Formwork','الشدات'],ic:'table',el:()=>{ body(); setTimeout(render,0); return U.box; }};
+try{ const _wd=wxDefs; wxDefs=function(){ _wd(); WX.defs[ID]=DEFP; }; WX.defs[ID]=DEFP; }catch(e){}
+function open(){ try{ wxOpen(ID,[.5,.07,.48,.7]); }catch(e){ console.warn('fwk open',e); } body(); render(); return !!(U.box&&U.box.isConnected); }
+{ const _po=pxOpen; pxOpen=async function(){ const r=await _po.apply(this,arguments); try{ dirty(); if(U.box&&U.box.isConnected)render(); }catch(e){} return r; }; }
+{ const _n=tpNew; tpNew=function(){ const r=_n.apply(this,arguments); try{ dirty(); if(U.box&&U.box.isConnected)render(); hud(); }catch(e){} return r; }; }
+XCMD('fwk_open','table','Formwork and shoring','الشدات والتدعيم',open);
+XCMD('fwk_csv','table','Formwork cycle CSV','دورة الشدات CSV',csv);
+XCMD('fwk_rates','settings','Formwork rates and strip times','أسعار الشدات ومدد الفك',()=>{ U.ui.tab='rate'; open(); });
+let rib=null; try{ if(typeof BFX!=='undefined'&&BFX.add)rib=BFX.add('sched','Tools','Formwork','الشدات','Formwork and Shoring','الشدات والتدعيم','table',['Formwork and shoring: takeoff from the model, sets, floor cycle, stock over time, rent against buy, strip dates; feeds the 4D / 7D HUD','الشدات والتدعيم: الكميات من الموديل، الأطقم، دورة الدور، المخزون مع الوقت، إيجار مقابل شراء، مواعيد الفك؛ بتغذي شاشة المحاكاة'],open); }catch(e){ console.warn('fwk ribbon',e); }
+try{ XDESC.fwk_open=['Formwork and shoring: contact area per element from the project file, props and plywood, floor cycle, stock over time, rent vs buy and strip dates. All capacities and rates are DEMO until you type yours.','الشدات والتدعيم: مساحة التلامس لكل عنصر من ملف المشروع، الجاكات والكونتر، دورة الدور، المخزون مع الوقت، إيجار مقابل شراء ومواعيد الفك. كل القيم تجريبية لحد ما تكتب قيمك.']; if(rib)XDESC[rib]=XDESC.fwk_open; }catch(e){}
+return {open,render,state,at,hud,hudText,csv,dayIso,rib:()=>rib,U};
+})();
+try{ window.FWKU=FWKU; window.FWK=FWK; window.fwkAt=iso=>FWKU.at(iso); window.fwkState=()=>FWKU.state(); }catch(e){}
 function syncUI(){for(const k in togB)togB[k].classList.toggle('on',!!state[k]); document.querySelector('[data-tool="tl_wire"]').classList.toggle('on',state.wire); document.querySelector('[data-tool="tl_meas"]').classList.toggle('on',state.measure);}
 function applyLang(soft){document.documentElement.lang=lang; document.body.dir=lang==='ar'?'rtl':'ltr'; document.querySelectorAll('[data-i]').forEach(e=>{if(DICT[e.dataset.i])e.textContent=tr(e.dataset.i);}); document.querySelectorAll('[data-it]').forEach(e=>{e.title=tr(e.dataset.it);e.setAttribute('aria-label',tr(e.dataset.it));});
 if(soft===true)return; $('lAr').classList.toggle('on',lang==='ar'); $('lEn').classList.toggle('on',lang==='en'); setCap(); refreshSec(); renderEdit([]); renderParts(); renderSaved(); renderBom(); renderSteps(); renderFams(); drawSheetPrev(); const ng=$('nogl'); if(ng)ng.textContent=tr('nogl'); drawMeasureLabel(); document.title=b2('T.O X','T.O X'); try{localStorage.setItem('lsv-lang',lang);}catch(e){}}
