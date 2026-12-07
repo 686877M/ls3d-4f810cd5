@@ -13,3 +13,7 @@ site/index.test.html
 /.claude-plugin/
 /index.test.html
 .DS_Store
+# internal: never public (added by build.py)
+*.map
+.env
+.env.*
