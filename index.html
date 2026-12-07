@@ -3616,7 +3616,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261207-084152';
+XTO.build='20261207-143305';
 (function(){ try{ const m=XTO_MARK.split('<path d="M2 36.5')[0]; const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -26 96 92"><rect x="-8" y="-26" width="96" height="92" rx="18" fill="#1b1209"/><g style="color:#f6d58a" fill="#f6d58a" stroke="#f6d58a" stroke-width="0">'+m+'</g></svg>'; const u='data:image/svg+xml,'+encodeURIComponent(svg); document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(l=>l.remove()); [['icon',''],['apple-touch-icon','']].forEach(r=>{ const l=document.createElement('link'); l.rel=r[0]; l.type='image/svg+xml'; l.href=u; document.head.appendChild(l); }); let th=document.querySelector('meta[name=theme-color]'); if(!th){ th=document.createElement('meta'); th.name='theme-color'; document.head.appendChild(th); } th.content='#1b1209'; }catch(e){} })();
 (function(){ if(!/^https?:/.test(location.protocol))return; const chk=()=>{ if(document.hidden)return; fetch('build.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ t=t&&t.trim(); if(!t||t===XTO.build||document.getElementById('xNewVer'))return; const d=document.createElement('div'); d.id='xNewVer'; d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#e0a33a;color:#1b1209;padding:6px 14px;border-radius:8px;font:600 12px Segoe UI,Arial;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)'; d.textContent='نسخة جديدة متاحة — اضغط للتحميل / New version — click to reload'; d.onclick=()=>location.reload(); document.body.appendChild(d); }).catch(()=>{}); }; setTimeout(chk,4000); setInterval(chk,60000); })();
 (function(){const st=document.createElement('style'); st.textContent=`
@@ -19376,6 +19376,368 @@ function gxiPanel(){ const box=el('div',{id:'gxi-panel'},el('h5',{text:b2('Proje
 XCMD('gxi_list','site','Project imagery (ortho, drone, plans)','صور المشروع (أورثو، درون، لوحات)',()=>{ XC.gxp_list.run(); });
 gxRibAdd('imagery',['Project imagery','صور المشروع'],['gxi_list']);
 PXL.feeds.gxi=()=>gxiLoad(); PXL.drop.gxi=()=>{ Object.values(GXI.img).forEach(x=>x.url&&URL.revokeObjectURL(x.url)); GXI.img={}; GXI.items=[]; };
+/* ====== Program windows (prefix dw): every program tab (R.X, C.X, P.X, N.X, Q.X, O.X, G.X, H.X ...) runs in a desktop-style window instead of always covering the screen.
+   Title bar with minimise / maximise-restore / close, drag the title bar to move (dragging a maximised window restores it), resize from any edge or corner,
+   double-click the title to maximise or restore. Size, position and state are remembered per program type (localStorage 'xto-dwin').
+   A dock strip at the bottom of the desktop lists the open programs: click to bring one back, click the current one to minimise it.
+   How: #xWS (the workspace every pane is laid out in) is moved into a frame #dwWin inside a new desktop #dwDesk; panes keep their fractional layout, so they follow the window size.
+   Limit: one program is shown at a time (all tabs share the same panes), as before; the Start tab is always full size. ====== */
+const DW={st:{},init:false,desk:null,win:null,bar:null,dock:null,hint:null,rt:0,def:{x:.08,y:.06,w:.84,h:.86,max:true,min:false}};
+try{ Object.assign(DW.st,JSON.parse(localStorage.getItem('xto-dwin')||'{}')); }catch(e){}
+function dwSave(){ try{ localStorage.setItem('xto-dwin',JSON.stringify(DW.st)); }catch(e){} }
+function dwCur(){ return typeof WTAB!=='undefined'?WTAB.tabs.find(t=>t.id===WTAB.cur):null; }
+function dwS(type){ return DW.st[type]||(DW.st[type]=Object.assign({},DW.def)); }
+/* panes and the 3D view follow the new workspace size */
+function dwRelayout(now){ clearTimeout(DW.rt); const go=()=>{ try{ Object.keys(WX.lay).forEach(wxPlace); }catch(e){} try{ resize(); }catch(e){} try{ dispatchEvent(new Event('resize')); }catch(e){} }; if(now)go(); else DW.rt=setTimeout(go,60); }
+/* keep a floating window inside the desktop: the title bar always stays reachable */
+function dwClamp(s){ s.w=Math.max(.2,Math.min(1,s.w)); s.h=Math.max(.2,Math.min(1,s.h)); s.x=Math.max(-s.w+.08,Math.min(.92,s.x)); s.y=Math.max(0,Math.min(.94,s.y)); return s; }
+function dwApply(){ if(!DW.init)return; const t=dwCur(), w=DW.win, start=!t||t.type==='start', s=start?null:dwS(t.type);
+ w.classList.toggle('nobar',start); w.classList.toggle('max',start||s.max); w.classList.toggle('min',!start&&!!s.min);
+ if(!start&&!s.max){ dwClamp(s); Object.assign(w.style,{left:(s.x*100)+'%',top:(s.y*100)+'%',width:(s.w*100)+'%',height:(s.h*100)+'%'}); } else Object.assign(w.style,{left:'',top:'',width:'',height:''});
+ if(!start){ const L=lang==='ar'?1:0, ty=WTYPES[t.type]||{n:[t.type,t.type],ic:'layout'}; DW.ttl.innerHTML=ico(ty.ic,15)+'<span>'+xEsc(t.custom?t.name:ty.n[L])+'</span>'; DW.ttl.style.cssText=typeof wtSty==='function'?wtSty(t.type):''; DW.mx.textContent=s.max?'❐':'□'; DW.mx.title=s.max?b2('Restore down','استعادة الحجم'):b2('Maximise','تكبير'); }
+ DW.hint.style.display=!start&&s.min?'flex':'none'; DW.desk.classList.toggle('float',!start&&(!s.max||s.min)); dwDock(); dwRelayout(); }
+function dwMin(on){ const t=dwCur(); if(!t||t.type==='start')return false; dwS(t.type).min=on!==false; dwSave(); dwApply(); return true; }
+function dwMax(on){ const t=dwCur(); if(!t||t.type==='start')return false; const s=dwS(t.type); s.max=on==null?!s.max:!!on; s.min=false; dwSave(); dwApply(); return s.max; }
+function dwSet(r){ const t=dwCur(); if(!t||t.type==='start')return null; const s=dwS(t.type); Object.assign(s,r,{max:false,min:false}); dwClamp(s); dwSave(); dwApply(); return s; }
+function dwClose(){ const t=dwCur(); if(t&&t.type!=='start')wtClose(t.id); }
+/* dock: one button per open program, plus the Start page */
+function dwDock(){ const d=DW.dock; if(!d)return; d.innerHTML=''; const L=lang==='ar'?1:0;
+ (typeof WTAB!=='undefined'?WTAB.tabs:[]).forEach(t=>{ const ty=WTYPES[t.type]; if(!ty)return; const s=t.type==='start'?null:dwS(t.type), on=t.id===WTAB.cur;
+  const b=el('button',{class:'dwd'+(on?' on':'')+(s&&s.min?' mn':''),title:(t.type==='start'?ty.n[L]:(t.custom?t.name:ty.n[L]))+(s&&s.min?' · '+b2('minimised','متصغّر'):''),'data-tab':t.id,onclick:()=>{ if(on&&s){ dwMin(!s.min); return; } wtSwitch(t.id); }});
+  b.style.cssText=typeof wtSty==='function'?wtSty(t.type):''; b.innerHTML=ico(ty.ic,20); d.appendChild(b); }); }
+/* move and resize with pointer events (mouse, pen and touch) */
+function dwDrag(e,mode){ if(e.button>0)return; const t=dwCur(); if(!t||t.type==='start')return; const s=dwS(t.type), R=DW.desk.getBoundingClientRect(), W=R.width||1, H=R.height||1;
+ if(mode==='move'&&s.max){ const fx=(e.clientX-R.left)/W; s.max=false; s.w=Math.min(s.w||.84,.84); s.h=Math.min(s.h||.86,.86); s.x=fx-s.w/2; s.y=0; dwApply(); dwRelayout(true); }
+ const o={x:s.x,y:s.y,w:s.w,h:s.h}, x0=e.clientX, y0=e.clientY; let moved=false; e.preventDefault(); try{ e.target.setPointerCapture(e.pointerId); }catch(_){}
+ const mv=ev=>{ const dx=(ev.clientX-x0)/W, dy=(ev.clientY-y0)/H; moved=true; if(mode==='move'){ s.x=o.x+dx; s.y=o.y+dy; }
+   else { if(mode.includes('e'))s.w=o.w+dx; if(mode.includes('s'))s.h=o.h+dy; if(mode.includes('w')){ const nw=Math.max(.2,o.w-dx); s.x=o.x+o.w-nw; s.w=nw; } if(mode.includes('n')){ const nh=Math.max(.2,o.h-dy); s.y=o.y+o.h-nh; s.h=nh; } }
+   dwClamp(s); Object.assign(DW.win.style,{left:(s.x*100)+'%',top:(s.y*100)+'%',width:(s.w*100)+'%',height:(s.h*100)+'%'}); if(mode!=='move')dwRelayout(); };
+ const up=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); if(moved){ dwSave(); dwRelayout(true); } };
+ addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up); }
+function dwInit(){ if(DW.init)return true; const ws=document.getElementById('xWS'); if(!ws||!ws.parentNode)return false; DW.init=true;
+ const st=document.createElement('style'); st.id='dwCss'; st.textContent='#dwDesk{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--xd2,var(--bg))}#dwDesk.float{background:radial-gradient(ellipse at 30% 0,color-mix(in srgb,var(--xa) 14%,var(--xd2,var(--bg))),var(--xd2,var(--bg)) 70%)}'
+  +'#dwWin{position:absolute;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:10;min-width:240px;min-height:140px}#dwWin.max{inset:0;border:0;box-shadow:none;min-width:0;min-height:0}#dwWin.min{display:none}#dwWin #xWS{flex:1}'
+  +'#dwBar{height:26px;flex:none;display:flex;align-items:center;gap:6px;padding:0 0 0 8px;background:var(--panel);border-bottom:1px solid var(--line);cursor:default;user-select:none;touch-action:none}#dwWin.nobar #dwBar{display:none}'
+  +'#dwBar .dwt{flex:1;display:flex;align-items:center;gap:7px;font-size:12px;color:var(--fg);overflow:hidden;white-space:nowrap}#dwBar .dwt .xi{stroke:var(--tc,var(--xa));fill:none;stroke-width:1.6;stroke-linecap:round}'
+  +'#dwBar .dwb{width:40px;height:26px;border:0;border-radius:0;background:transparent;color:var(--fg);font-size:14px;line-height:1;padding:0;cursor:pointer}#dwBar .dwb:hover{background:var(--panel2)}#dwBar .dwb.x:hover{background:#c42b1c;color:#fff}'
+  +'.dwh{position:absolute;z-index:6;touch-action:none}#dwWin.max .dwh,#dwWin.nobar .dwh{display:none}.dwh.n,.dwh.s{left:8px;right:8px;height:7px;cursor:ns-resize}.dwh.n{top:-4px}.dwh.s{bottom:-4px}.dwh.e,.dwh.w{top:8px;bottom:8px;width:7px;cursor:ew-resize}.dwh.e{right:-4px}.dwh.w{left:-4px}'
+  +'.dwh.ne,.dwh.nw,.dwh.se,.dwh.sw{width:14px;height:14px}.dwh.ne{top:-5px;right:-5px;cursor:nesw-resize}.dwh.sw{bottom:-5px;left:-5px;cursor:nesw-resize}.dwh.nw{top:-5px;left:-5px;cursor:nwse-resize}.dwh.se{bottom:-5px;right:-5px;cursor:nwse-resize}'
+  +'#dwDock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:none;gap:6px;padding:6px 9px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}#dwDesk.float #dwDock{display:flex}'
+  +'#dwDock .dwd{width:38px;height:38px;padding:0;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}#dwDock .dwd .xi{stroke:var(--tc,var(--xa));fill:none;stroke-width:1.6;stroke-linecap:round}#dwDock .dwd.on::after{content:"";position:absolute;bottom:-5px;left:35%;right:35%;height:3px;border-radius:2px;background:var(--tc,var(--xa))}#dwDock .dwd.mn{opacity:.55}#dwDock .dwd:hover{border-color:var(--tc,var(--xa))}'
+  +'#dwHint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted);font-size:13px;pointer-events:none;text-align:center;padding:20px}';
+ document.head.appendChild(st);
+ DW.desk=el('div',{id:'dwDesk'}); ws.parentNode.insertBefore(DW.desk,ws);
+ DW.ttl=el('div',{class:'dwt'}); DW.mx=el('button',{class:'dwb',onclick:()=>dwMax()});
+ DW.bar=el('div',{id:'dwBar',ondblclick:e=>{ if(!e.target.closest('.dwb'))dwMax(); }},DW.ttl,el('button',{class:'dwb',text:'–',title:b2('Minimise','تصغير'),onclick:()=>dwMin(true)}),DW.mx,el('button',{class:'dwb x',text:'×',title:b2('Close','إغلاق'),onclick:dwClose}));
+ DW.bar.addEventListener('pointerdown',e=>{ if(!e.target.closest('.dwb'))dwDrag(e,'move'); });
+ DW.win=el('div',{id:'dwWin',class:'max nobar'},DW.bar); DW.win.appendChild(ws);
+ ['n','s','e','w','ne','nw','se','sw'].forEach(k=>{ const h=el('div',{class:'dwh '+k}); h.addEventListener('pointerdown',e=>dwDrag(e,k)); DW.win.appendChild(h); });
+ DW.hint=el('div',{id:'dwHint',text:b2('The program is minimised. Click its icon in the dock below (or its tab) to bring it back.','البرنامج متصغّر. اضغط أيقونته في الشريط تحت (أو التاب بتاعه) علشان يرجع.')});
+ DW.dock=el('div',{id:'dwDock'}); DW.desk.append(DW.hint,DW.win,DW.dock); dwApply(); dwRelayout(true); return true; }
+/* hooks: opening a tab shows its window (and brings it back if it was minimised); the tab strip and the dock stay in step */
+{ const _sw=wtSwitch; wtSwitch=function(id){ const t=typeof WTAB!=='undefined'&&WTAB.tabs.find(x=>x.id===id); if(t&&t.type!=='start'&&DW.st[t.type]&&DW.st[t.type].min){ DW.st[t.type].min=false; dwSave(); } const r=_sw.apply(this,arguments); try{ dwInit(); dwApply(); }catch(e){} return r; }; }
+{ const _wb=wtBar; wtBar=function(){ const r=_wb.apply(this,arguments); try{ dwDock(); }catch(e){} return r; }; }
+{ const _xs=xtoStart; xtoStart=function(){ const r=_xs.apply(this,arguments); try{ dwInit(); }catch(e){} return r; }; }
+setTimeout(function k(){ try{ if(!dwInit()&&!(k.n=(k.n||0)+1>60))setTimeout(k,500); }catch(e){} },500);
+XCMD('dw_min','layout','Minimise the program window','تصغير نافذة البرنامج',()=>dwMin(true));
+XCMD('dw_max','layout','Maximise or restore the program window','تكبير أو استعادة نافذة البرنامج',()=>dwMax());
+setTimeout(()=>Object.assign(XDESC,{dw_min:['Hide the program window; bring it back from the dock or its tab','يخفي نافذة البرنامج؛ ترجعها من الشريط أو التاب بتاعها'],dw_max:['Switch the program window between full size and a window you can move and resize','يبدّل نافذة البرنامج بين الحجم الكامل ونافذة تتحرك وتتغير مقاساتها']}),0);
+window.DWX={state:()=>{ const t=dwCur(); return {init:DW.init,type:t&&t.type,s:t&&t.type!=='start'?Object.assign({},dwS(t.type)):null,cls:DW.win?DW.win.className:'',dock:DW.dock?DW.dock.children.length:0}; },min:dwMin,max:dwMax,set:dwSet,close:dwClose,apply:dwApply};
+/* ====== Themes (prefix uth): light, dark or follow the system, plus a colour accent, applied to the whole app through the existing skin engine (xSkinApply, c_agent.js)
+   and kept per user: localStorage 'xto-uitheme' = {who, users:{name:{mode,acc}}}. The user name is the profile typed in the Themes pane (this static page has no real accounts).
+   The seasonal accent of c_occ.js (otApply) is overridden while a user accent is chosen. ====== */
+const UTH={who:'default',users:{},mq:null,box:null,
+ acc:[['','Skin default','لون الثيم'],['#3b97e3','Blue','أزرق'],['#2fb8a6','Teal','فيروزي'],['#3fb68b','Green','أخضر'],['#e0643a','Orange','برتقالي'],['#d9a441','Gold','ذهبي'],['#e04a5f','Red','أحمر'],['#9b6bdc','Purple','بنفسجي'],['#e87ba4','Pink','وردي'],['#8d97a3','Grey','رمادي']],
+ modes:[['dark','Dark','غامق'],['light','Light','فاتح'],['system','Follow the system','زي الجهاز']],base:{dark:'graphite',light:'drafting'}};
+try{ const o=JSON.parse(localStorage.getItem('xto-uitheme')||'null'); if(o){ UTH.who=o.who||'default'; UTH.users=o.users||{}; } }catch(e){}
+function uthMe(){ return UTH.users[UTH.who]||null; }
+function uthSave(){ try{ localStorage.setItem('xto-uitheme',JSON.stringify({who:UTH.who,users:UTH.users})); }catch(e){} }
+function uthDark(m){ if(m==='system'){ try{ return matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return true; } } return m!=='light'; }
+/* apply the current user's choice (nothing to do for a user who never chose: the app keeps its own skin) */
+function uthApply(){ const p=uthMe(); if(!p||typeof XSK==='undefined')return false; const dark=uthDark(p.mode), id=UTH.base[dark?'dark':'light'];
+ const keep=XSK.id&&SKIN[XSK.id]&&(xLum(SKIN[XSK.id].bg)<.5)===dark; if(!keep)XSK.id=id; XSK.custom=Object.assign({},XSK.custom); if(p.acc)XSK.custom.acc=p.acc; else delete XSK.custom.acc;
+ xSkinApply(true); const r=document.documentElement; if(p.acc){ r.style.setProperty('--xa',p.acc); r.style.setProperty('--accent',p.acc); } try{ localStorage.setItem('xto-theme',r.dataset.theme); }catch(e){} return r.dataset.theme; }
+function uthSet(k,v){ const p=UTH.users[UTH.who]||(UTH.users[UTH.who]={mode:document.documentElement.dataset.theme==='light'?'light':'dark',acc:''}); p[k]=v; uthSave(); uthApply(); uthPanel(); return Object.assign({},p); }
+function uthUser(n){ n=String(n||'').trim().slice(0,40)||'default'; UTH.who=n; uthSave(); uthApply(); uthPanel(); return n; }
+if(typeof otApply==='function'){ const _oa=otApply; otApply=function(){ const r=_oa.apply(this,arguments); try{ const p=uthMe(); if(p&&p.acc)document.documentElement.style.setProperty('--xa',p.acc); }catch(e){} return r; }; }
+/* other code sets --xa later through references taken before this chunk loaded (seasonal accent, skins): put the user accent back whenever it is overwritten */
+try{ new MutationObserver(()=>{ const p=uthMe(), r=document.documentElement; if(p&&p.acc&&r.style.getPropertyValue('--xa').trim()!==p.acc)r.style.setProperty('--xa',p.acc); }).observe(document.documentElement,{attributes:true,attributeFilter:['style']}); }catch(e){}
+try{ UTH.mq=matchMedia('(prefers-color-scheme: dark)'); UTH.mq.addEventListener('change',()=>{ const p=uthMe(); if(p&&p.mode==='system')uthApply(); }); }catch(e){}
+function uthPanel(){ const b=UTH.box; if(!b||!b.isConnected)return; const p=uthMe()||{mode:document.documentElement.dataset.theme==='light'?'light':'dark',acc:''}, L=lang==='ar'?1:0; b.innerHTML=''; b.style.cssText='padding:14px;overflow:auto;height:100%;box-sizing:border-box;font-size:12px';
+ const row=(...k)=>el('div',{style:'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 12px'},...k);
+ b.append(el('b',{text:b2('Mode','الوضع')}),row(...UTH.modes.map(m=>el('button',{class:p.mode===m[0]?'on':'','data-mode':m[0],text:m[1+L],onclick:()=>uthSet('mode',m[0])}))),
+  el('b',{text:b2('Accent colour','لون التمييز')}),row(...UTH.acc.map(a=>el('button',{'data-acc':a[0],title:a[1+L],style:'width:30px;height:30px;padding:0;border-radius:50%;background:'+(a[0]||'linear-gradient(135deg,var(--panel2) 50%,var(--line) 50%)')+';border:'+(p.acc===a[0]?'3px solid var(--fg)':'1px solid var(--line)'),onclick:()=>uthSet('acc',a[0])})),el('input',{type:'color',title:b2('Any colour','أي لون'),value:p.acc||'#3b97e3',onchange:e=>uthSet('acc',e.target.value)})),
+  el('b',{text:b2('User','المستخدم')}),row(el('input',{type:'text',value:UTH.who,style:'width:160px',onchange:e=>uthUser(e.target.value)}),el('span',{class:'small',text:b2('Each user name keeps its own theme in this browser.','كل اسم مستخدم بيحتفظ بالثيم بتاعه في المتصفح ده.')})),
+  Object.keys(UTH.users).length>1?row(...Object.keys(UTH.users).map(n=>el('button',{class:n===UTH.who?'on':'',text:n,onclick:()=>uthUser(n)}))):'',
+  el('div',{class:'small',text:b2('More skins (fonts, corners, custom colours) are in View > Appearance.','ثيمات أكتر (خطوط وأركان وألوان مخصصة) في عرض > المظهر.')})); }
+UTH.box=el('div',{id:'uthBox',class:'xp'});
+const UTHD={t:['Themes','الثيمات'],ic:'theme',el:()=>{ setTimeout(uthPanel,0); return UTH.box; }};
+{ const _wd=wxDefs; wxDefs=function(){ _wd(); WX.defs['pane:uitheme']=UTHD; }; } try{ WX.defs['pane:uitheme']=UTHD; WXR['pane:uitheme']=()=>uthPanel(); }catch(e){}
+XCMD('ui_theme','theme','Themes: light, dark, accent colour','الثيمات: فاتح وغامق ولون التمييز',()=>{ wxOpen('pane:uitheme',[.6,.1,.3,.6]); uthPanel(); });
+setTimeout(()=>Object.assign(XDESC,{ui_theme:['Choose light, dark or system mode and an accent colour for the whole app; saved for each user name','اختار الوضع الفاتح أو الغامق أو زي الجهاز ولون تمييز للبرنامج كله؛ بيتحفظ لكل اسم مستخدم']}),0);
+/* on the ribbon next to Appearance, wherever that is */
+RIB.forEach(t=>t[2].forEach(g=>{ if(g[1].includes('p_look')&&!g[1].includes('ui_theme'))g[1].splice(g[1].indexOf('p_look')+1,0,'ui_theme'); }));
+setTimeout(()=>{ try{ uthApply(); }catch(e){} },0);
+{ const _xs=xtoStart; xtoStart=function(){ const r=_xs.apply(this,arguments); try{ uthApply(); }catch(e){} return r; }; }
+window.UTHX={apply:uthApply,set:uthSet,user:uthUser,me:uthMe,state:()=>({who:UTH.who,me:uthMe(),theme:document.documentElement.dataset.theme,xa:getComputedStyle(document.documentElement).getPropertyValue('--xa').trim(),skin:XSK.id})};
+/* ====== Hover help table: purpose text for ribbon commands that had none (keyed 'program|English name' like CMDREF, or by command id for fixed ids), and the per-program "How it works" text. Row: [English, Arabic, shortcut (only keys checked in code), picture name from ILL (optional)]. Read by c_tiph.js. ====== */
+const TIPH={
+'takeoff|Paste':['Paste the copied cells into the sheet, starting at the selected cell.','بيلزق الخلايا المنسوخة في الشيت ابتداءً من الخلية المحددة.','Ctrl+V','grid'],
+'takeoff|Cut':['Cut the selected cells; paste them somewhere else to move them.','بيقص الخلايا المحددة؛ الزقها في مكان تاني علشان تنقلها.','Ctrl+X','grid'],
+'takeoff|Copy':['Copy the selected cells (values and formats).','بينسخ الخلايا المحددة (القيم والتنسيق).','Ctrl+C','grid'],
+'takeoff|Undo':['Undo the last change in the sheet.','بيرجع آخر تعديل في الشيت.','Ctrl+Z','undo'],
+'takeoff|Redo':['Redo the change you just undid.','بيرجع التعديل اللي لسه متراجع عنه.','Ctrl+Y','undo'],
+'takeoff|Bold':['Make the text of the selected cells bold.','بيخلي كتابة الخلايا المحددة عريضة.','Ctrl+B','doc'],
+'takeoff|Italic':['Make the text of the selected cells italic.','بيخلي كتابة الخلايا المحددة مائلة.','Ctrl+I','doc'],
+'takeoff|Underline':['Underline the text of the selected cells.','بيحط خط تحت كتابة الخلايا المحددة.','Ctrl+U','doc'],
+'takeoff|Font colour':['Pick a colour for the text of the selected cells.','اختار لون لكتابة الخلايا المحددة.','','sliders'],
+'takeoff|Fill colour':['Pick a background colour for the selected cells.','اختار لون خلفية للخلايا المحددة.','','sliders'],
+'takeoff|All borders':['Draw borders on every edge of every selected cell.','بيرسم حدود على كل أطراف كل خلية محددة.','','grid'],
+'takeoff|Outside borders':['Draw one border around the outside of the selection.','بيرسم حد واحد حوالين التحديد من بره.','','grid'],
+'takeoff|Bottom border':['Draw a border under the selected cells (use it above totals).','بيرسم حد تحت الخلايا المحددة (استخدمه فوق الإجماليات).','','grid'],
+'takeoff|No border':['Remove all borders from the selected cells.','بيشيل كل الحدود من الخلايا المحددة.','','grid'],
+'takeoff|Align left':['Align the cell contents to the left.','بيحاذي محتوى الخلية ناحية الشمال.','','doc'],
+'takeoff|Center':['Center the cell contents.','بيوسّط محتوى الخلية.','','doc'],
+'takeoff|Align right':['Align the cell contents to the right.','بيحاذي محتوى الخلية ناحية اليمين.','','doc'],
+'takeoff|Merge and center':['Merge the selected cells into one cell and center the text (good for headings).','بيدمج الخلايا المحددة في خلية واحدة ويوسّط الكتابة (مفيد للعناوين).','','grid'],
+'takeoff|Unmerge':['Split a merged cell back into normal cells.','بيفك الخلية المدموجة لخلايا عادية تاني.','','grid'],
+'takeoff|General':['Show numbers as typed, with no fixed format.','بيعرض الأرقام زي ما اتكتبت من غير تنسيق ثابت.','','grid'],
+'takeoff|Number':['Show numbers with thousands separators and two decimals.','بيعرض الأرقام بفاصل الآلاف ورقمين عشريين.','','grid'],
+'takeoff|Currency':['Show numbers as money in the project currency.','بيعرض الأرقام كفلوس بعملة المشروع.','','grid'],
+'takeoff|Percent':['Show numbers as percentages (0.25 shows 25%).','بيعرض الأرقام كنسبة مئوية (0.25 تظهر 25%).','','grid'],
+'takeoff|Date':['Show numbers as dates.','بيعرض الأرقام كتواريخ.','','grid'],
+'takeoff|Custom format':['Type your own number format code, e.g. 0.00 "m3".','اكتب كود تنسيق الأرقام بتاعك، مثلاً 0.00 "m3".','','grid'],
+'takeoff|More decimals':['Show one more decimal place.','بيزود رقم عشري واحد في العرض.','','grid'],
+'takeoff|Fewer decimals':['Show one fewer decimal place (the stored value does not change).','بيقلل رقم عشري واحد في العرض (القيمة المحفوظة مبتتغيرش).','','grid'],
+'takeoff|Conditional formatting':['Colour cells automatically by a rule, e.g. red when over budget.','بيلوّن الخلايا لوحده حسب قاعدة، مثلاً أحمر لما يعدي الميزانية.','','grid'],
+'takeoff|Format as table':['Turn the selected range into a table with a header row, banded rows and filters.','بيحوّل النطاق المحدد لجدول بصف عناوين وصفوف ملونة وفلاتر.','Ctrl+T','grid'],
+'takeoff|Cell styles':['Pick a ready style (heading, input, total, note) for the selected cells.','اختار نمط جاهز (عنوان، إدخال، إجمالي، ملاحظة) للخلايا المحددة.','','grid'],
+'takeoff|Input style':['Mark the selected cells as inputs (cells people type into).','بيعلّم الخلايا المحددة إنها خلايا إدخال (اللي الناس بتكتب فيها).','','grid'],
+'takeoff|Total style':['Mark the selected cells as totals (bold with a top border).','بيعلّم الخلايا المحددة إنها إجماليات (عريض بحد من فوق).','','grid'],
+'takeoff|Clear formats':['Remove formatting from the selected cells and keep the values.','بيشيل التنسيق من الخلايا المحددة ويسيب القيم.','','undo'],
+'takeoff|Insert rows':['Insert empty rows above the selection; formulas below shift down.','بيدخل صفوف فاضية فوق التحديد؛ المعادلات اللي تحت بتنزل.','','grid'],
+'takeoff|Insert columns':['Insert empty columns left of the selection.','بيدخل أعمدة فاضية شمال التحديد.','','grid'],
+'takeoff|Delete rows':['Delete the selected rows.','بيمسح الصفوف المحددة.','','grid'],
+'takeoff|Delete columns':['Delete the selected columns.','بيمسح الأعمدة المحددة.','','grid'],
+'takeoff|AutoSum':['Insert a SUM of the numbers above (or left of) the selected cell.','بيحط SUM للأرقام اللي فوق (أو شمال) الخلية المحددة.','Alt+=','grid'],
+'takeoff|Fill down':['Copy the top cell of the selection into the cells below it.','بينسخ أول خلية في التحديد للخلايا اللي تحتها.','Ctrl+D','grid'],
+'takeoff|Fill right':['Copy the left cell of the selection into the cells to its right.','بينسخ أول خلية شمال في التحديد للخلايا اللي يمينها.','Ctrl+R','grid'],
+'takeoff|Clear':['Clear the values of the selected cells.','بيمسح قيم الخلايا المحددة.','Delete','undo'],
+'takeoff|Sort A to Z':['Sort the rows by the selected column, smallest or A first.','بيرتب الصفوف حسب العمود المحدد، الأصغر أو A الأول.','','grid'],
+'takeoff|Sort Z to A':['Sort the rows by the selected column, largest or Z first.','بيرتب الصفوف حسب العمود المحدد، الأكبر أو Z الأول.','','grid'],
+'takeoff|Filter':['Add filter arrows to the header row to show only matching rows.','بيحط أسهم فلتر في صف العناوين علشان تعرض الصفوف المطابقة بس.','Ctrl+Shift+L','grid'],
+'takeoff|Find':['Find a word or number in the sheet.','بيدور على كلمة أو رقم في الشيت.','Ctrl+F','grid'],
+'takeoff|Replace':['Find a value and replace it with another.','بيدور على قيمة ويبدلها بقيمة تانية.','Ctrl+H','grid'],
+'takeoff|Pivot table':['Summarise a table by groups (e.g. total quantity per item or per zone).','بيلخص الجدول بمجموعات (مثلاً إجمالي الكمية لكل بند أو لكل منطقة).','','donut'],
+'takeoff|Table':['Turn the selected range into a table with a header row and filters.','بيحوّل النطاق المحدد لجدول بصف عناوين وفلاتر.','Ctrl+T','grid'],
+'takeoff|Bar chart':['Draw a bar chart of the selected numbers.','بيرسم رسم أعمدة للأرقام المحددة.','','donut'],
+'takeoff|Stacked bar':['Draw stacked bars: each bar split into its parts.','بيرسم أعمدة مكدسة: كل عمود متقسم لأجزائه.','','donut'],
+'takeoff|Line chart':['Draw a line chart of the selected numbers over time.','بيرسم رسم خطي للأرقام المحددة مع الوقت.','','donut'],
+'takeoff|Pie chart':['Draw a pie chart: each value as a share of the total.','بيرسم رسم دائري: كل قيمة كنسبة من الإجمالي.','','donut'],
+'takeoff|S-curve':['Draw the cumulative S-curve of cost or progress over time.','بيرسم منحنى S التراكمي للتكلفة أو الإنجاز مع الوقت.','','gantt'],
+'takeoff|Dashboard':['Open a dashboard of key figures and charts from the sheets.','بيفتح لوحة مؤشرات بالأرقام والرسومات المهمة من الشيتات.','','donut'],
+'takeoff|Dashboard set up':['Choose which cells and charts appear on the dashboard.','اختار الخلايا والرسومات اللي تظهر في لوحة المؤشرات.','','sliders'],
+'takeoff|Export dashboard HTML':['Save the dashboard as one HTML page you can send or open offline.','بيحفظ لوحة المؤشرات كصفحة HTML واحدة تبعتها أو تفتحها من غير نت.','','file'],
+'takeoff|New sheet':['Add a new empty sheet to the workbook.','بيضيف شيت فاضي جديد للملف.','','grid'],
+'takeoff|Rename sheet':['Give the current sheet a new name.','بيدي الشيت الحالي اسم جديد.','','grid'],
+'takeoff|Delete sheet':['Delete the current sheet.','بيمسح الشيت الحالي.','','grid'],
+'takeoff|Comment':['Add a note to the selected cell.','بيضيف ملاحظة على الخلية المحددة.','Shift+F2','doc'],
+'takeoff|Insert today':['Type today\'s date into the selected cell.','بيكتب تاريخ النهارده في الخلية المحددة.','Ctrl+;','grid'],
+'takeoff|Name manager':['Name a cell or range (e.g. Rate) and use the name in formulas.','سمّي خلية أو نطاق (مثلاً Rate) واستخدم الاسم في المعادلات.','','grid'],
+'takeoff|Show formulas':['Show the formulas in the cells instead of their results.','بيعرض المعادلات في الخلايا بدل النتايج.','Ctrl+`','grid'],
+'takeoff|Model quantities':['Make a sheet of quantities read from the 3D model (R.X), linked to it.','بيعمل شيت كميات متقرية من الموديل 3D (R.X) ومربوطة بيه.','','cube'],
+'takeoff|Build BOQ':['Build a bill of quantities sheet from the model and the price list.','بيعمل شيت مقايسة (BOQ) من الموديل وقائمة الأسعار.','','grid'],
+'takeoff|Cost summary':['Make a cost summary sheet: totals by trade from the BOQ.','بيعمل شيت ملخص تكلفة: إجماليات كل بند من المقايسة.','','donut'],
+'takeoff|Office sheet to Q.X':['Copy the current O.X Office spreadsheet into Q.X.','بينسخ شيت O.X Office الحالي لـ Q.X.','','doc'],
+'takeoff|Open xlsx':['Open an Excel .xlsx file as sheets.','بيفتح ملف Excel ‏.xlsx كشيتات.','','file'],
+'takeoff|Import CSV':['Load a CSV file into a new sheet.','بيحمّل ملف CSV في شيت جديد.','','file'],
+'takeoff|Save xlsx':['Save all sheets as one Excel .xlsx file.','بيحفظ كل الشيتات في ملف Excel ‏.xlsx واحد.','','file'],
+'takeoff|Export CSV':['Save the current sheet as a CSV file.','بيحفظ الشيت الحالي كملف CSV.','','file'],
+'takeoff|Data validation':['Limit what can be typed in the selected cells (a list, a number range).','بيحدد المسموح يتكتب في الخلايا المحددة (قائمة، مدى أرقام).','','sliders'],
+'takeoff|Refresh pivots':['Recalculate every pivot table from its source data.','بيعيد حساب كل الجداول المحورية من بياناتها.','','undo'],
+'takeoff|New comment':['Add a note to the selected cell.','بيضيف ملاحظة على الخلية المحددة.','Shift+F2','doc'],
+'takeoff|Freeze panes':['Keep the top rows and left columns visible while you scroll.','بيثبّت الصفوف اللي فوق والأعمدة اللي شمال وانت بتسكرول.','','grid'],
+'takeoff|Q.X sheet':['Open the Q.X quantities spreadsheet.','بيفتح شيت الكميات Q.X.','','grid'],
+'capture|Draw area':['Draw the area the drone must photograph on the map.','ارسم على الخريطة المنطقة اللي الدرون لازم يصورها.','','land'],
+'capture|Corridor centreline':['Draw the centreline of a road or pipe route; the mission flies along it.','ارسم محور طريق أو خط مواسير؛ المهمة بتطير على طوله.','','line'],
+'capture|Orbit point':['Pick the point the drone circles around (for a tower, tank or building).','حدد النقطة اللي الدرون بيلف حواليها (لبرج أو خزان أو مبنى).','','compass'],
+'capture|Use selected':['Use the shape selected on the map as the mission area.','استخدم الشكل المحدد على الخريطة كمنطقة المهمة.','','land'],
+'capture|Go to project':['Move the map to the project location.','بينقل الخريطة لمكان المشروع.','','land'],
+'capture|Nadir grid':['Plan straight-down photos in parallel lines (for orthophoto and terrain).','بيخطط صور رأسية في خطوط متوازية (للأورثو والتضاريس).','','grid'],
+'capture|Double grid':['Plan two crossing grids (better 3D for buildings and slopes).','بيخطط شبكتين متقاطعتين (3D أحسن للمباني والميول).','','grid'],
+'capture|Oblique':['Plan tilted photos from several directions (facades and 3D models).','بيخطط صور مائلة من كذا اتجاه (للواجهات والموديلات 3D).','','cam'],
+'capture|Orbit':['Plan a circle of photos around one point.','بيخطط دايرة صور حوالين نقطة واحدة.','','compass'],
+'capture|Corridor':['Plan photo lines along a road or pipe route.','بيخطط خطوط صور على طول طريق أو خط مواسير.','','line'],
+'capture|Planner panel':['Open the flight planner: camera, height, overlaps, time and batteries.','بيفتح مخطط الطيران: الكاميرا والارتفاع والتداخل والزمن والبطاريات.','','sliders'],
+'capture|Pick building':['Pick a building from OpenStreetMap to plan its flight.','اختار مبنى من OpenStreetMap علشان تخطط طيرانه.','','cube'],
+'capture|Draw footprint':['Draw the outline of a building to plan around it.','ارسم حدود المبنى علشان تخطط حواليه.','','line'],
+'capture|Take-off point':['Mark where the drone takes off and lands.','حدد مكان إقلاع وهبوط الدرون.','','land'],
+'capture|Wind forecast':['Get the wind forecast for the site to choose a safe flight time.','هات توقع الرياح للموقع علشان تختار وقت طيران آمن.','','sliders'],
+'capture|3D view':['Show the building and the flight path in 3D.','بيعرض المبنى ومسار الطيران 3D.','','cube'],
+'capture|Building brief':['Save a one-page brief of the building flight (heights, passes, photos).','بيحفظ ملخص صفحة واحدة لطيران المبنى (الارتفاعات والمرات والصور).','','doc'],
+'capture|Footprints':['Show the ground area each photo covers.','بيعرض مساحة الأرض اللي كل صورة بتغطيها.','','layers'],
+'capture|Coverage map':['Colour the map by how many photos see each spot; gaps show in red.','بيلوّن الخريطة حسب عدد الصور اللي شايفة كل نقطة؛ الفراغات بتظهر أحمر.','','layers'],
+'capture|World Imagery':['Use satellite imagery as the map background.','استخدم صور الأقمار الصناعية كخلفية للخريطة.','','land'],
+'capture|OpenStreetMap':['Use the OpenStreetMap street map as the background.','استخدم خريطة شوارع OpenStreetMap كخلفية.','','land'],
+'capture|Topographic':['Use a topographic map (contours, terrain) as the background.','استخدم خريطة طبوغرافية (كنتور وتضاريس) كخلفية.','','land'],
+'capture|KML':['Save the mission area and lines as KML (opens in Google Earth).','بيحفظ منطقة المهمة والخطوط كـ KML (يفتح في Google Earth).','','file'],
+'capture|GeoJSON':['Save the mission area and lines as GeoJSON for GIS programs.','بيحفظ منطقة المهمة والخطوط كـ GeoJSON لبرامج GIS.','','file'],
+'capture|Waypoints CSV':['Save the flight waypoints (lat, lon, height) as CSV.','بيحفظ نقاط مسار الطيران (خط عرض، خط طول، ارتفاع) كـ CSV.','','file'],
+'capture|Photo positions CSV':['Save the planned photo positions as CSV.','بيحفظ مواقع الصور المخططة كـ CSV.','','file'],
+'capture|Litchi CSV':['Save the waypoints in the Litchi app CSV layout.','بيحفظ النقاط بشكل CSV بتاع تطبيق Litchi.','','file'],
+'capture|QGroundControl plan':['Save the mission as a QGroundControl .plan file.','بيحفظ المهمة كملف ‎.plan‎ لـ QGroundControl.','','file'],
+'capture|Mission Planner waypoints':['Save the mission as a Mission Planner waypoints file.','بيحفظ المهمة كملف نقاط لـ Mission Planner.','','file'],
+'capture|Mission brief':['Save a mission brief: area, height, overlaps, photos, time, batteries, warnings.','بيحفظ ملخص المهمة: المساحة والارتفاع والتداخل والصور والزمن والبطاريات والتحذيرات.','','doc'],
+'capture|Outputs':['Open the Output Center with the flight plan and earthworks report.','بيفتح مركز المخرجات فيه خطة الطيران وتقرير الحفر والردم.','','file'],
+'capture|Survey files':['Import survey points or grids (CSV, XYZ, LandXML) for terrain.','استورد نقاط أو شبكات مساحة (CSV, XYZ, LandXML) للتضاريس.','','file'],
+'capture|Drone photos':['Pick the folder of drone photos; their GPS positions show on the map.','اختار فولدر صور الدرون؛ مواقعها من الـ GPS بتظهر على الخريطة.','','cam'],
+'capture|Flown coverage':['Compare the photos actually taken with the plan and show missed areas.','بيقارن الصور اللي اتصورت فعلاً بالخطة ويعرض المناطق الناقصة.','','layers'],
+'capture|Build TIN':['Build a triangulated ground surface (TIN) from the survey points.','بيعمل سطح أرض مثلثات (TIN) من نقاط المساحة.','','land'],
+'capture|Terrain tools':['Contours, slopes and profiles on the ground surface.','الكنتور والميول والقطاعات على سطح الأرض.','','land'],
+'capture|Cut and fill':['Compute cut and fill volumes between the ground and a design level.','بيحسب كميات الحفر والردم بين الأرض ومنسوب التصميم.','','donut'],
+'capture|Accuracy and control':['Check the survey against control points and report the error.','بيراجع الرفع على نقاط التحكم ويطلع تقرير الخطأ.','','ruler'],
+'capture|Processing hub':['Send photos to processing and track orthophoto and point-cloud jobs.','بيبعت الصور للمعالجة ويتابع شغل الأورثو وسحابة النقاط.','','net'],
+'gis|Attribute Table':['Show the data table of the selected map layer; click a row to find it on the map.','بيعرض جدول بيانات طبقة الخريطة المحددة؛ اضغط صف علشان تلاقيه على الخريطة.','','grid'],
+'gis|Field Calculator':['Fill a column of the layer table with a formula (e.g. area or length).','بيملا عمود في جدول الطبقة بمعادلة (مثلاً المساحة أو الطول).','','grid'],
+'draft|Import DXF':['Bring a DXF drawing into the current drawing.','بيدخل رسمة DXF في الرسمة الحالية.','','file'],
+'coord|Manage Sets':['Save, rename and reuse selection and search sets of model elements.','احفظ وسمّي واستخدم تاني مجموعات اختيار وبحث لعناصر الموديل.','','layers'],
+'coord|Appearance Profiler':['Colour the model by a property or set (e.g. by discipline or status).','لوّن الموديل حسب خاصية أو مجموعة (مثلاً حسب التخصص أو الحالة).','','layers'],
+'coord|TimeLiner Simulate':['Play the construction sequence: the model builds up day by day.','بيشغّل تسلسل التنفيذ: الموديل بيتبني يوم بيوم.','','play'],
+'coord|Section Planes (3D)':['Cut the 3D model with a plane to see inside.','بيقطع الموديل 3D بمستوى علشان تشوف جوه.','','clash'],
+'coord|Section Box from Selection':['Fit a section box around the selected elements and hide the rest.','بيحط صندوق قطاع حوالين العناصر المحددة ويخفي الباقي.','','clash'],
+'office|Conditional Formatting':['Colour cells automatically by a rule, e.g. red when late.','بيلوّن الخلايا لوحده حسب قاعدة، مثلاً أحمر لما يتأخر.','','grid'],
+'office|Freeze Panes':['Keep the top rows and left columns visible while you scroll.','بيثبّت الصفوف اللي فوق والأعمدة اللي شمال وانت بتسكرول.','','grid'],
+gxp_list:['List the projects that have a site location and fly the map to one.','بيعرض المشاريع اللي ليها مكان على الخريطة ويروح لأي واحد فيهم.','','land'],
+gxp_photos:['Show the project\'s geotagged site photos on the map.','بيعرض صور موقع المشروع اللي فيها مكان على الخريطة.','','cam'],
+gxp_entry:['Make the line for this project in projects/index.json (name, location, files).','بيعمل سطر المشروع ده في projects/index.json (الاسم والمكان والملفات).','','file'],
+gxi_list:['List the project\'s orthophotos, drone images and plan sheets and show one on the map.','بيعرض صور الأورثو والدرون واللوحات بتاعة المشروع ويحط أي واحدة على الخريطة.','','land'],
+svx_revs:['List the survey revisions of the site and switch between them.','بيعرض نسخ الرفع المساحي للموقع ويبدّل بينها.','','land'],
+svx_imp:['Import a new survey (points or grid) as a new revision.','استورد رفع جديد (نقاط أو شبكة) كنسخة جديدة.','','file'],
+svx_cmp:['Compare two survey revisions and show where the ground went up or down.','قارن نسختين رفع واعرض الأرض علت فين ونزلت فين.','','land'],
+svx_des:['Compare the survey with the design levels and show the differences.','قارن الرفع بمناسيب التصميم واعرض الفروق.','','ruler'],
+svx_stk:['Make the setting-out list (point, E, N, level) for the site team.','بيعمل قائمة التوقيع (نقطة، شرق، شمال، منسوب) لفريق الموقع.','','file'],
+gantt_open:['Open the Gantt chart of the schedule: bars, links and the critical path.','بيفتح مخطط جانت للجدول: الأعمدة والعلاقات والمسار الحرج.','','gantt'],
+proj_dash:['Open one dashboard with all project data: progress, cost, issues and files.','بيفتح لوحة واحدة فيها كل بيانات المشروع: الإنجاز والتكلفة والمشاكل والملفات.','','donut'],
+bim_ifc_split:['Save the model as separate IFC files per discipline (structure, MEP, electrical).','بيحفظ الموديل ملفات IFC منفصلة لكل تخصص (إنشائي، ميكانيكا، كهربا).','','file'],
+bim_cobie:['Save the COBie 2.4 handover workbook (spaces, equipment, types) as Excel.','بيحفظ ملف تسليم COBie 2.4 (الفراغات والمعدات والأنواع) كـ Excel.','','file'],
+bim_ids_check:['Check the model against an IDS file (required properties) and list what fails.','بيراجع الموديل على ملف IDS (الخصائص المطلوبة) ويعرض اللي مش مطابق.','','clash'],
+svy_meta:['Set the coordinate system, datum and survey frame of the project points.','حدد نظام الإحداثيات والمرجع وإطار الرفع لنقاط المشروع.','','compass']
+};
+/* How it works: [what it is for, usual steps, how it links to the other programs], each [English, Arabic]. */
+const TIPHOW={
+start:[['The Start tab is the front door: open or start a project, see what is on, and jump to any program.','تاب البداية هو المدخل: افتح أو ابدأ مشروع، شوف الجاري، وروح لأي برنامج.'],['Open or create a project · pick the program for the job from the tabs · your work saves itself every few seconds.','افتح أو اعمل مشروع · اختار البرنامج المناسب من التابات · شغلك بيتحفظ لوحده كل كام ثانية.'],['Every program reads and writes the same project, so a change in one shows in the others.','كل البرامج بتقرا وتكتب في نفس المشروع، فأي تعديل في واحد بيظهر في الباقي.']],
+hub:[['Missions: say what you came to do and T.O X opens the right tools in order.','المهام: قول جاي تعمل إيه وT.O X يفتحلك الأدوات المناسبة بالترتيب.'],['Pick a mission (new project, bring one, modify, review, follow up) · follow the steps it opens.','اختار مهمة (مشروع جديد، هات مشروع، عدّل، راجع، تابع) · امشي ورا الخطوات اللي بتفتحها.'],['Each step opens a program tab (R.X, P.X, Q.X…) on the same project.','كل خطوة بتفتح تاب برنامج (R.X، P.X، Q.X…) على نفس المشروع.']],
+model:[['R.X Model is the 3D building model: walls, floors, structure, systems, views and sheets.','R.X Model هو موديل المبنى 3D: حوائط وأرضيات وإنشائي وأنظمة ومناظير ولوحات.'],['Set levels and grids · place walls, columns, beams, slabs · add doors, windows, systems · make views, sections and sheets · check and export (IFC).','حدد المناسيب والمحاور · حط الحوائط والأعمدة والكمرات والبلاطات · ضيف الأبواب والشبابيك والأنظمة · اعمل المناظير والقطاعات واللوحات · راجع وصدّر (IFC).'],['Quantities flow to Q.X, elements link to P.X activities for 4D, N.X checks clashes, C.X draws the 2D sheets.','الكميات بتروح Q.X، والعناصر بتتربط بأنشطة P.X للـ 4D، وN.X بيراجع التعارضات، وC.X بيرسم اللوحات 2D.']],
+draft:[['C.X Drafting is the 2D CAD editor for plans, details and shop drawings.','C.X Drafting هو محرر الكاد 2D للمساقط والتفاصيل والرسومات التنفيذية.'],['Draw (line, polyline, circle) · modify (move, copy, trim, offset) · annotate (text, dimensions, hatch) · lay out the sheet · print or export DXF/PDF.','ارسم (خط، بولي لاين، دايرة) · عدّل (نقل، نسخ، قص، أوفست) · اكتب (نص، أبعاد، تهشير) · رتّب اللوحة · اطبع أو صدّر DXF/PDF.'],['Sections and plans come from R.X; DXF in and out links to other CAD programs; S.X survey points can be drawn here.','القطاعات والمساقط جاية من R.X؛ الـ DXF دخول وخروج بيربط ببرامج الكاد التانية؛ ونقاط المساحة من S.X ممكن تترسم هنا.']],
+sched:[['P.X Schedule plans the work in time: activities, links, calendars, the critical path and the baseline.','P.X Schedule بيخطط الشغل في الوقت: الأنشطة والعلاقات والتقويمات والمسار الحرج والخط الأساسي.'],['Make the WBS · add activities with durations · link them · schedule · set a baseline · update progress and compare.','اعمل الـ WBS · ضيف الأنشطة بمددها · اربطها · احسب الجدول · ثبّت خط أساسي · حدّث الإنجاز وقارن.'],['Activities link to R.X elements (4D in M.X), costs come from Q.X, and XER/XML files go to and from Primavera.','الأنشطة بتتربط بعناصر R.X (الـ 4D في M.X)، والتكاليف من Q.X، وملفات XER/XML رايحة جاية مع بريمافيرا.']],
+survey:[['S.X Survey handles survey points, ground surfaces, contours, alignments and volumes.','S.X Survey بيتعامل مع نقاط المساحة وأسطح الأرض والكنتور والمحاور والكميات.'],['Import points · build the surface (TIN) · show contours · draw alignments and profiles · compute volumes · make the setting-out list.','استورد النقاط · اعمل السطح (TIN) · اعرض الكنتور · ارسم المحاور والقطاعات · احسب الكميات · اعمل قائمة التوقيع.'],['The ground goes to R.X and the site model, volumes go to Q.X, and G.X shows it on the map.','الأرض بتروح R.X وموديل الموقع، والكميات بتروح Q.X، وG.X بيعرضها على الخريطة.']],
+coord:[['N.X Coordination combines all the models to review them, find clashes and follow the construction sequence.','N.X Coordination بيجمع كل الموديلات علشان تراجعها وتلاقي التعارضات وتتابع تسلسل التنفيذ.'],['Append models · save viewpoints and sets · run clash tests · review and assign the clashes · play the TimeLiner · export the report.','ضيف الموديلات · احفظ المناظير والمجموعات · شغّل اختبارات التعارض · راجع ووزّع التعارضات · شغّل التايم لاينر · صدّر التقرير.'],['Models come from R.X and T.X; TimeLiner uses P.X activities; clashes become issues for the team.','الموديلات جاية من R.X وT.X؛ والتايم لاينر بيستخدم أنشطة P.X؛ والتعارضات بتبقى مشاكل للفريق.']],
+detect:[['D.X Detection finds clashes in the model, site hazards and conflicts in the simulation.','D.X Detection بيلاقي التعارضات في الموديل ومخاطر الموقع وتعارضات المحاكاة.'],['Pick what to test · run the check · review each result on the model · export the list.','اختار هتختبر إيه · شغّل الفحص · راجع كل نتيجة على الموديل · صدّر القائمة.'],['Reads the R.X model and the P.X sequence; results go to the team issues.','بيقرا موديل R.X وتسلسل P.X؛ والنتايج بتروح مشاكل الفريق.']],
+takeoff:[['Q.X Quantities is the BOQ and cost spreadsheet with formulas, linked to the model.','Q.X Quantities هو شيت المقايسة والتكلفة بالمعادلات، ومربوط بالموديل.'],['Pull model quantities · build the BOQ · add prices · use formulas, pivots and charts · save xlsx or the dashboard.','اسحب كميات الموديل · اعمل المقايسة · ضيف الأسعار · استخدم المعادلات والمحوري والرسومات · احفظ xlsx أو لوحة المؤشرات.'],['Quantities come from R.X, S.X and T.X; costs go to P.X and the project dashboard; O.X sheets can be copied in.','الكميات جاية من R.X وS.X وT.X؛ والتكاليف بتروح P.X ولوحة المشروع؛ وشيتات O.X ممكن تتنسخ هنا.']],
+levels:[['L.X Levels puts levels, sections and dimensions of the model together.','L.X Levels بيجمع مناسيب الموديل وقطاعاته وأبعاده مع بعض.'],['Pick a level or section · read and edit levels · add dimensions · export the sheet.','اختار منسوب أو قطاع · اقرا وعدّل المناسيب · ضيف الأبعاد · صدّر اللوحة.'],['Uses the R.X model; sheets go to C.X and the outputs.','بيستخدم موديل R.X؛ واللوحات بتروح C.X والمخرجات.']],
+sim:[['M.X Simulation plays the project in time: animation, 4D timeline, scenarios and cost.','M.X Simulation بيشغّل المشروع في الوقت: تحريك وتايم لاين 4D وسيناريوهات وتكلفة.'],['Pick a scenario · play the timeline · compare scenarios · record a video or shots.','اختار سيناريو · شغّل التايم لاين · قارن السيناريوهات · سجّل فيديو أو صور.'],['Uses R.X elements linked to P.X activities and Q.X costs.','بيستخدم عناصر R.X المربوطة بأنشطة P.X وتكاليف Q.X.']],
+analysis:[['E.X Analysis holds the calculation sheets, design codes and design review.','E.X Analysis فيه شيتات الحسابات والأكواد ومراجعة التصميم.'],['Pick a calculation · enter or pull the inputs · check against the code · print the calc sheet.','اختار حساب · ادخل أو اسحب المدخلات · راجع على الكود · اطبع شيت الحسابات.'],['Inputs come from the R.X model and site data; results go to the review and outputs.','المدخلات جاية من موديل R.X وبيانات الموقع؛ والنتايج بتروح المراجعة والمخرجات.']],
+office:[['O.X Office is the spreadsheet, report editor, slides and media for the project paperwork.','O.X Office هو الشيت ومحرر التقارير والعروض والميديا لورق المشروع.'],['Open or make a document · write and format · add tables, charts and pictures · save PDF, xlsx or slides.','افتح أو اعمل مستند · اكتب ونسّق · ضيف جداول ورسومات وصور · احفظ PDF أو xlsx أو عرض.'],['Tables can go to Q.X; reports pull pictures and numbers from the other programs.','الجداول ممكن تروح Q.X؛ والتقارير بتسحب صور وأرقام من البرامج التانية.']],
+plant:[['T.X Plant designs piping and equipment and makes the final isometric sheets.','T.X Plant بيصمم المواسير والمعدات ويطلع لوحات الأيزومتريك النهائية.'],['Place equipment · route pipes with fittings and valves · check · make isometrics · export the lists.','حط المعدات · مدّ المواسير بالقطع والمحابس · راجع · اعمل الأيزومتريك · صدّر القوائم.'],['Pipes sit in the R.X model, clashes are checked in N.X, and quantities go to Q.X.','المواسير موجودة في موديل R.X، والتعارضات بتتراجع في N.X، والكميات بتروح Q.X.']],
+hx:[['H.X Home designs rooms and interiors: furniture, finishes, 3D walk and render.','H.X Home بيصمم الأوض والديكور: العفش والتشطيبات والمشي 3D والرندر.'],['Draw the rooms · place furniture and finishes · walk through in 3D · render and share · export the furniture list.','ارسم الأوض · حط العفش والتشطيبات · امشي جوه 3D · ارندر وشارك · صدّر قائمة العفش.'],['Rooms can come from the R.X model; the furniture list goes to Q.X.','الأوض ممكن تيجي من موديل R.X؛ وقائمة العفش بتروح Q.X.']],
+hv:[['V.X HVAC sizes the cooling load per room, the ducts and the AC electrical load.','V.X HVAC بيحسب حمل التبريد لكل أوضة والدكت وحمل كهربا التكييف.'],['Define rooms · compute the load · pick units · size the ducts · check the electrical load.','حدد الأوض · احسب الحمل · اختار الوحدات · احسب مقاسات الدكت · راجع الحمل الكهربي.'],['Rooms come from R.X; ducts go back to the model; quantities go to Q.X.','الأوض جاية من R.X؛ والدكت بترجع للموديل؛ والكميات بتروح Q.X.']],
+gis:[['G.X GIS is the web map: coordinates, satellite imagery, measuring, drawing and data import / export.','G.X GIS هو الخريطة على الويب: إحداثيات وصور أقمار وقياس ورسم واستيراد وتصدير بيانات.'],['Go to the site · pick a basemap · add layers · draw and measure · read the attribute table · export.','روح للموقع · اختار خريطة الخلفية · ضيف الطبقات · ارسم وقيس · اقرا جدول الخصائص · صدّر.'],['Survey revisions come from S.X, drone missions from F.X, and the site location is shared by every program.','نسخ الرفع جاية من S.X، ومهام الدرون من F.X، ومكان الموقع مشترك بين كل البرامج.']],
+capture:[['F.X Capture plans drone flights and turns survey data into terrain, cut and fill and accuracy checks.','F.X Capture بيخطط طيران الدرون ويحوّل بيانات المساحة لتضاريس وحفر وردم ومراجعة دقة.'],['Draw the area · choose the mission type · check coverage and wind · export the flight file · import the photos and survey · build the terrain · compute cut and fill.','ارسم المنطقة · اختار نوع المهمة · راجع التغطية والرياح · صدّر ملف الطيران · استورد الصور والمساحة · اعمل التضاريس · احسب الحفر والردم.'],['The map is shared with G.X; terrain goes to S.X and R.X; volumes go to Q.X.','الخريطة مشتركة مع G.X؛ والتضاريس بتروح S.X وR.X؛ والكميات بتروح Q.X.']]
+};
+/* ====== Hover help for every ribbon button (name, one-line purpose, shortcut, moving picture) and a per-program "How it works" pane. Text: CMDREF / XDESC first, then TIPH (c_tiph_data.js). Pictures: the shared ILL set of c_ui2.js. Help text and UI only; no command behaviour changes. Load last. ====== */
+const TIPIC={table:'grid',grid:'grid',csv:'file',xlsx:'file',export:'file',impt:'file',html:'file',pdf:'file',ifc:'file',camera:'cam',site:'land',terrain:'land',level:'ruler',mDist:'ruler',line:'line',poly:'line',spline:'line',rect:'line',circle:'line',point:'line',layer:'layers',erase:'undo',rot:'undo',play:'play',section:'clash',gear:'sliders',light:'sliders',text:'doc',tag:'doc',column:'cube',wall:'cube',sched:'gantt',link:'net',panel:'donut',eye:'compass',move:'line',align:'doc',copy:'grid',trim:'line',hatch:'layers',block:'cube',array:'grid',info:'help',layout:'donut'};
+const TIPDF={model:'cube',draft:'line',sched:'gantt',survey:'land',coord:'clash',detect:'clash',takeoff:'grid',levels:'layers',sim:'play',analysis:'donut',office:'doc',plant:'tank',hx:'cube',hv:'pipe',gis:'land',capture:'cam',hub:'net',start:'folder'};
+function tiphRow(m){ const r=TIPH[m.type+'|'+m.en]||TIPH[m.id]; return r?{ar:r[1],en:r[0],v:0,key:r[2]||'',own:1,ill:r[3]||''}:null; }
+{ const _cd=crDesc; crDesc=function(m){ return _cd(m)||tiphRow(m); }; }
+/* the hover text for one command id: name, purpose (both languages), shortcut, where it sits, picture name */
+function tiphInfo(id){ const c=XC[id]; if(!c)return null; const m=RIBM[id], L=lang==='ar'?1:0; let d=m?crDesc(Object.assign({id},m)):null;
+ if(!d&&XDESC[id])d={en:XDESC[id][0],ar:XDESC[id][1],key:''}; if(!d&&m&&m.impl&&m.impl[0]!=='='&&XDESC[m.impl])d={en:XDESC[m.impl][0],ar:XDESC[m.impl][1],key:''}; if(!d&&TIPH[id]){ const r=TIPH[id]; d={en:r[0],ar:r[1],key:r[2]||'',ill:r[3]||''}; }
+ if(!d)return null; const ty=m?m.type:ribType(), base=m&&m.impl&&m.impl[0]!=='='?m.impl:(m?'':id), hit=base&&ILMAP.find(x=>x[0].test(base));
+ const ill=(d.ill&&ILL[d.ill]&&d.ill)||(hit&&ILL[hit[1]]&&hit[1])||(ILL[TIPIC[c.ic]]&&TIPIC[c.ic])||TIPDF[ty]||'help';
+ const tx=x=>Array.isArray(x)?x[L]:x, where=m?tx(L?(m.tabAr||m.tab):m.tab)+' › '+tx(L?(m.panelAr||m.panel):m.panel):'';
+ return {name:c.t[L],en:d.en,ar:d.ar,txt:L?d.ar:d.en,key:d.key||'',where,ill,stub:!!c.stub}; }
+{ const _ui=ui2Illus; ui2Illus=function(k){ k=String(k||''); if(k.slice(0,4)==='ill:'&&ILL[k.slice(4)])return '<svg class="il" viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--fg)">'+ILL[k.slice(4)]+'</svg>'; return _ui(k); }; }
+{ const _tf=tipFor; tipFor=function(t){ if(t&&t.dataset&&t.dataset.cmd){ const i=tiphInfo(t.dataset.cmd); if(i)return {k:'ill:'+i.ill,h:i.name,d:i.txt,f:[i.key?b2('Shortcut: ','الاختصار: ')+i.key:'',i.where,i.stub?b2('not built yet','لسه مش متبني'):''].filter(String).join(' · ')}; } return _tf(t); }; }
+/* drop-down buttons made by c_menus.js (mn_tabs, mn_<prefix>): name the menu and list what is inside */
+{ const _mg=mnGroupButtons; mnGroupButtons=function(){ const rib=document.getElementById('xRib'), keep={}; if(rib)rib.querySelectorAll('.bs > .xb').forEach(b=>{ const m=(b.title||'').match(/^([^:]{2,24}):\s*(.+)$/); if(m&&XC[b.dataset.cmd])(keep[m[1]]=keep[m[1]]||[]).push([m[2].split('\n')[0],XC[b.dataset.cmd].ic]); }); _mg(); if(rib)rib.querySelectorAll('.xb[data-cmd^="mn_"]').forEach(h=>{ const k=h.dataset.cmd.slice(3); if(keep[k]){ h.dataset.tipItems=keep[k].map(x=>x[0]).join(' · '); h.dataset.tipIc=keep[k][0][1]; } }); }; }
+function tiphMenu(t){ const id=t.dataset.cmd; if(id.slice(0,3)!=='mn_'||XC[id])return null; const nm=(t.textContent||'').replace('▾','').trim();
+ if(id==='mn_tabs')return {k:'ill:folder',h:nm,d:b2('Drop-down: open a new program tab (R.X, C.X, P.X, Q.X…), grouped by kind of work.','قائمة: افتح تاب برنامج جديد (R.X، C.X، P.X، Q.X…) متقسمة حسب نوع الشغل.'),f:b2('Click to open the list','اضغط علشان تفتح القائمة')};
+ return {k:'ill:'+(TIPIC[t.dataset.tipIc]||'layers'),h:nm,d:b2('Drop-down with: ','قائمة فيها: ')+(t.dataset.tipItems||nm),f:b2('Click to open the list','اضغط علشان تفتح القائمة')}; }
+{ const _tm=tipFor; tipFor=function(t){ if(t&&t.dataset&&t.dataset.cmd){ const r=tiphMenu(t); if(r)return r; } return _tm(t); }; }
+/* ---------- How it works pane ---------- */
+const HOWB={box:null};
+function howTabs(ty){ const L=lang==='ar'?1:0, PR=RIBP[ty], vis=RIBSET[ty], list=PR?PR.tabs:RIB.filter(t=>!vis||vis.includes(t[0])); return list.map(t=>[t[1][L],t[2]]); }
+function howPanel(){ const b=HOWB.box; if(!b)return; const L=lang==='ar'?1:0, ty=ribType(), H=TIPHOW[ty], nm=WTYPES[ty]?WTYPES[ty].n[L]:ty; b.innerHTML=''; b.style.cssText='height:100%;overflow:auto;padding:10px 12px;box-sizing:border-box;font-size:12px';
+ b.appendChild(el('h3',{style:'margin:0 0 6px',text:b2('How it works · ','بيشتغل إزاي · ')+nm}));
+ if(H)[[b2('What it is for','ده بيعمل إيه'),H[0]],[b2('Usual steps','الخطوات المعتادة'),H[1]],[b2('How it links to the other programs','بيرتبط بالبرامج التانية إزاي'),H[2]]].forEach(s=>b.append(el('b',{style:'display:block;margin-top:8px',text:s[0]}),el('div',{style:'line-height:1.6',text:s[1][L]})));
+ b.appendChild(el('b',{style:'display:block;margin:12px 0 4px',text:b2('Every tool on the ribbon','كل أداة في الريبون')}));
+ const tb=el('table',{class:'dctab',style:'width:100%'}), bd=el('tbody'); tb.innerHTML='<thead><tr><th style="width:22%">'+b2('Tool','الأداة')+'</th><th>'+b2('What it does','بتعمل إيه')+'</th><th style="width:13%">'+b2('Shortcut','الاختصار')+'</th></tr></thead>';
+ howTabs(ty).forEach(t=>{ t[1].forEach(g=>{ const ids=g[1].filter(id=>XC[id]); if(!ids.length)return; const gn=Array.isArray(g[0])?g[0][L]:g[0]; bd.appendChild(el('tr',{},el('td',{colspan:'3',style:'background:var(--bg);font-weight:700;font-size:11px',text:t[0]+' › '+gn}))); ids.forEach(id=>{ const i=tiphInfo(id); bd.appendChild(el('tr',{},el('td',{},el('b',{text:XC[id].t[L]})),el('td',{text:i?i.txt:''}),el('td',{},el('code',{text:i?i.key:''})))); }); }); });
+ tb.appendChild(bd); b.appendChild(tb); }
+const HOWD={t:['How it works','بيشتغل إزاي'],ic:'info',el:()=>{ if(!HOWB.box)HOWB.box=el('div'); setTimeout(howPanel,0); return HOWB.box; }};
+{ const _wd=wxDefs; wxDefs=function(){ _wd(); WX.defs['pane:howto']=HOWD; }; } try{ WX.defs['pane:howto']=HOWD; }catch(e){}
+function howOpen(){ wxOpen('pane:howto',[.14,.06,.72,.84]); try{ if(HOWB.box&&HOWB.box.isConnected)howPanel(); }catch(e){} }
+XCMD('howto','info','How it works (this program)','بيشتغل إزاي (البرنامج ده)',howOpen); XDESC.howto=['Explains this program: what it is for, the usual steps, how it links to the others, and every ribbon tool.','بيشرح البرنامج ده: بيعمل إيه، الخطوات المعتادة، بيرتبط بالباقي إزاي، وكل أداة في الريبون.'];
+{ const _xr=xRibbon; xRibbon=function(){ _xr(); try{ const rib=$('xRib'); if(!rib||rib.querySelector('#xRibHow'))return; const h=document.createElement('button'); h.id='xRibHow'; h.textContent='? '+b2('How it works','بيشتغل إزاي'); h.title=b2('How this program works, step by step, in Arabic and English','البرنامج ده بيشتغل إزاي، خطوة بخطوة، عربي وإنجليزي'); h.onclick=howOpen; const r=rib.querySelector('#xRibRef'); if(r)rib.insertBefore(h,r); else rib.appendChild(h); }catch(e){} }; }
+(function(){ const st=document.createElement('style'); st.textContent='#xRibHow{position:sticky;inset-inline-end:6px;align-self:flex-start;margin-inline-start:6px;flex:none;white-space:nowrap;background:rgba(138,200,246,.14);border:1px solid rgba(138,200,246,.35);color:#9ccff6;border-radius:6px;padding:3px 10px;font:11px "Segoe UI",Arial;cursor:pointer}#xRib:not(.prog) #xRibHow{margin-inline-start:auto}@media (prefers-reduced-motion:reduce){#xTip svg.il *{animation:none!important}}'; document.head.appendChild(st); })();
+/* ====== c_admin.js: internal admin dashboard on the T.O X server (PocketBase, 00_Source/server). Tabs: Users (= the invite list: only these emails can sign in with Google) with roles, Projects (members and their roles), Activity (sign-in log).
+   Uses the Google sign-in token that c_login.js stores in localStorage xto-sync. The server rules decide who sees what (migration 1765065600_tox_admin.js); this page only shows what the server lets the signed-in user read. All server text goes in with textContent, never innerHTML. ====== */
+const ADM={box:null,tab:'users',me:null,msg:''};
+const ADM_PROLES=['admin','appointing_party','lead_appointed_party','appointed_party','task_team','viewer'];
+const admS=()=>{ let S={}; try{ S=JSON.parse(localStorage.getItem('xto-sync')||'{}')||{}; }catch(e){} return S; };
+const admT=(e,a)=>typeof b2==='function'?b2(e,a):e;
+async function admApi(method,path,body){ const S=admS(); if(!S.url||!S.token)throw Object.assign(new Error(admT('Sign in with Google first.','ادخل بحساب جوجل الأول.')),{k:'signin'});
+ const r=await fetch(S.url.replace(/\/+$/,'')+path,{method,headers:Object.assign({'Content-Type':'application/json'},{Authorization:S.token}),body:body===undefined?undefined:JSON.stringify(body)});
+ const j=r.status===204?{}:await r.json().catch(()=>({})); if(r.status===401)throw Object.assign(new Error(admT('Your sign-in expired. Sign in again.','الدخول انتهى. ادخل تاني.')),{k:'signin'});
+ if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status)); return j; }
+const admList=(c,q)=>admApi('GET','/api/collections/'+c+'/records?perPage=500&skipTotal=1'+(q||'')).then(j=>j.items||[]);
+const admPw=()=>{ const a=new Uint8Array(24); crypto.getRandomValues(a); return 'g'+[...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }; /* never shown: invited people sign in with Google */
+function admSay(t,bad){ ADM.msg=t||''; const m=ADM.box&&ADM.box.querySelector('[data-adm-msg]'); if(m){ m.textContent=ADM.msg; m.style.color=bad?'#e0643a':'#7cb342'; } }
+const admCell=(t,o)=>el('td',Object.assign({style:'padding:4px 8px;border-bottom:1px solid var(--line)'},o||{}),t==null?'':String(t));
+const admTable=(heads,rows)=>el('table',{style:'border-collapse:collapse;width:100%;font-size:12px'},el('tr',null,heads.map(h=>el('th',{style:'text-align:start;padding:4px 8px;border-bottom:1px solid var(--line);opacity:.75'},h))),rows);
+const admSel=(vals,cur,on)=>{ const s=el('select',{onchange:()=>on(s.value)}); vals.forEach(v=>{ const o=el('option',{value:v},v); if(v===cur)o.selected=true; s.appendChild(o); }); return s; };
+const admWhen=s=>{ try{ return new Date(String(s).replace(' ','T')).toLocaleString(); }catch(e){ return s; } };
+
+async function admUsers(b){ const users=await admList('users','&sort=email'); const logs=await admList('logins','&sort=-created&fields=user,created').catch(()=>[]); const last={}; logs.forEach(x=>{ if(!last[x.user])last[x.user]=x.created; });
+ const em=el('input',{type:'email',placeholder:admT('Google email to invite','إيميل جوجل للدعوة'),style:'min-width:240px'}), rl=admSel(['member','admin'],'member',()=>{});
+ b.appendChild(el('div',{style:'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px'},em,rl,el('button',{'data-adm':'invite',onclick:async()=>{ const e=em.value.trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return admSay(admT('Type a valid email.','اكتب إيميل صحيح.'),1); const p=admPw();
+   try{ await admApi('POST','/api/collections/users/records',{email:e,password:p,passwordConfirm:p,role:rl.value}); admSay(admT('Invited: ','اتضاف: ')+e+admT('. They can now sign in with Google.','. يقدر يدخل بجوجل دلوقتي.')); ADM.render(); }catch(x){ admSay(x.message,1); } }},admT('Invite','ضيف'))));
+ b.appendChild(el('div',{class:'small',style:'opacity:.75;margin-bottom:6px'},admT('Only the emails in this list can sign in. Others see "not invited".','بس الإيميلات اللي في القايمة دي تقدر تدخل. الباقي يشوف "مش متضاف".')));
+ b.appendChild(admTable([admT('Email','الإيميل'),admT('Name','الاسم'),admT('Role','الدور'),admT('Last sign-in','آخر دخول'),''],users.map(u=>el('tr',{'data-adm-user':u.email},admCell(u.email),admCell(u.name),
+  el('td',{style:'padding:4px 8px;border-bottom:1px solid var(--line)'},u.id===ADM.me.id?(u.role||'member'):admSel(['member','admin'],u.role||'member',async v=>{ try{ await admApi('PATCH','/api/collections/users/records/'+u.id,{role:v}); admSay(u.email+' → '+v); }catch(x){ admSay(x.message,1); ADM.render(); } })),
+  admCell(last[u.id]?admWhen(last[u.id]):'—'),
+  el('td',{style:'padding:4px 8px;border-bottom:1px solid var(--line)'},u.id===ADM.me.id?admT('(you)','(إنت)'):el('button',{'data-adm':'remove',onclick:async()=>{ if(!confirm(admT('Remove ','شيل ')+u.email+admT('? They will no longer be able to sign in.','؟ مش هيقدر يدخل تاني.')))return; try{ await admApi('DELETE','/api/collections/users/records/'+u.id); admSay(admT('Removed: ','اتشال: ')+u.email); ADM.render(); }catch(x){ admSay(x.message,1); } }},admT('Remove','شيل')))))));
+ }
+
+async function admProjects(b){ const [mem,users]=await Promise.all([admList('members','&sort=proj&expand=user'),admList('users','&sort=email&fields=id,email')]); const byId={}; users.forEach(u=>byId[u.id]=u.email);
+ const pj=el('input',{placeholder:admT('Project id (e.g. p-6868)','كود المشروع (مثلاً p-6868)')}), us=admSel(users.map(u=>u.email),users[0]&&users[0].email,()=>{}), ro=admSel(ADM_PROLES,'viewer',()=>{});
+ b.appendChild(el('div',{style:'display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px'},pj,us,ro,el('button',{'data-adm':'addmember',onclick:async()=>{ const p=pj.value.trim(), u=users.find(x=>x.email===us.value); if(!p||!u)return admSay(admT('Type the project id and pick a person.','اكتب كود المشروع واختار الشخص.'),1);
+   try{ await admApi('POST','/api/collections/members/records',{user:u.id,proj:p,role:ro.value}); admSay(u.email+' → '+p+' ('+ro.value+')'); ADM.render(); }catch(x){ admSay(x.message,1); } }},admT('Add to project','ضيف للمشروع'))));
+ const projs=[...new Set(mem.map(m=>m.proj))]; b.appendChild(el('div',{class:'small',style:'opacity:.75;margin-bottom:6px'},projs.length+admT(' projects, ',' مشروع، ')+mem.length+admT(' memberships',' عضوية')));
+ b.appendChild(admTable([admT('Project','المشروع'),admT('Person','الشخص'),admT('Role','الدور'),''],mem.map(m=>el('tr',null,admCell(m.proj),admCell(byId[m.user]||(m.expand&&m.expand.user&&m.expand.user.email)||m.user),
+  el('td',{style:'padding:4px 8px;border-bottom:1px solid var(--line)'},admSel(ADM_PROLES,m.role,async v=>{ try{ await admApi('PATCH','/api/collections/members/records/'+m.id,{role:v}); admSay(m.proj+': '+v); }catch(x){ admSay(x.message,1); ADM.render(); } })),
+  el('td',{style:'padding:4px 8px;border-bottom:1px solid var(--line)'},el('button',{onclick:async()=>{ try{ await admApi('DELETE','/api/collections/members/records/'+m.id); ADM.render(); }catch(x){ admSay(x.message,1); } }},admT('Remove','شيل'))))))); }
+
+async function admActivity(b){ const logs=await admList('logins','&sort=-created&perPage=300'); const by={}; logs.forEach(x=>{ const u=by[x.email]=by[x.email]||{n:0,last:x.created}; u.n++; });
+ b.appendChild(el('div',{class:'small',style:'opacity:.75;margin-bottom:6px'},Object.keys(by).length+admT(' people, ',' شخص، ')+logs.length+admT(' sign-ins (latest 300)',' مرة دخول (آخر 300)')));
+ b.appendChild(admTable([admT('Person','الشخص'),admT('Sign-ins','مرات الدخول'),admT('Last','آخر مرة')],Object.keys(by).map(k=>el('tr',null,admCell(k),admCell(by[k].n),admCell(admWhen(by[k].last))))));
+ b.appendChild(el('h4',{style:'margin:12px 0 4px'},admT('Latest sign-ins','آخر مرات الدخول')));
+ b.appendChild(admTable([admT('Time','الوقت'),admT('Person','الشخص'),admT('Method','الطريقة'),admT('Device','الجهاز')],logs.slice(0,100).map(x=>el('tr',{'data-adm-log':x.email},admCell(admWhen(x.created)),admCell(x.email),admCell(x.method),admCell(String(x.ua||'').slice(0,70)))))); }
+
+const ADM_TABS=[['users','Users & invites','المستخدمين والدعوات',admUsers],['projects','Projects','المشاريع',admProjects],['activity','Activity','النشاط',admActivity]];
+ADM.render=async function(){ const box=ADM.box; if(!box)return; const L=lang==='ar'?1:0, my=ADM.seq=(ADM.seq||0)+1, b=el('div'); box.dir=L?'rtl':'ltr'; const S=admS(); /* built off-screen, shown only if no newer render started meanwhile */
+ b.appendChild(el('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px'},el('b',null,admT('Admin dashboard','لوحة الأدمن')),el('span',{class:'small',style:'opacity:.7'},S.url?(S.email||'')+' · '+S.url:admT('server not connected','السيرفر مش متوصّل')),el('button',{onclick:()=>ADM.render()},admT('Refresh','تحديث'))));
+ const bar=el('div',{style:'display:flex;gap:4px;margin-bottom:8px'}); ADM_TABS.forEach(t=>bar.appendChild(el('button',{class:ADM.tab===t[0]?'on':'','data-adm-tab':t[0],onclick:()=>{ ADM.tab=t[0]; ADM.msg=''; ADM.render(); }},t[1+L]))); b.appendChild(bar);
+ b.appendChild(el('div',{'data-adm-msg':'1',class:'small',style:'min-height:16px;margin-bottom:6px'},ADM.msg)); const body=el('div'); b.appendChild(body);
+ try{ const me=await admApi('GET','/api/collections/users/records/'+encodeURIComponent(S.uid||'_')); ADM.me=me;
+  if(me.role!=='admin'){ body.appendChild(el('div',{'data-adm-state':'notadmin'},admT('You are signed in as ','إنت داخل باسم ')+me.email+admT('. Only an admin can use this page. Ask the owner to make you admin.','. الصفحة دي للأدمن بس. اطلب من صاحب الحساب يخليك أدمن.'))); }
+  else await (ADM_TABS.find(t=>t[0]===ADM.tab)||ADM_TABS[0])[3](body); }
+ catch(e){ body.appendChild(el('div',{'data-adm-state':e.k||'error',style:'color:#e0643a'},e.message)); if(e.k==='signin')body.appendChild(el('div',{class:'small',style:'opacity:.75;margin-top:6px'},admT('Google sign-in is on the entry screen. It works once the server is live (00_Source/server/deploy/deploy.md).','الدخول بجوجل من شاشة البداية، وبيشتغل أول ما السيرفر يطلع.'))); }  b.dataset.admDone=String(my); if(my===ADM.seq)box.replaceChildren(b); };
+const ADMDEF={t:['Admin dashboard','لوحة الأدمن'],ic:'lock',el:()=>{ if(!ADM.box)ADM.box=el('div',{style:'height:100%;overflow:auto;padding:10px;box-sizing:border-box'}); setTimeout(ADM.render,0); return ADM.box; }};
+{ const _wd=wxDefs; wxDefs=function(){ _wd(); WX.defs['pane:admin']=ADMDEF; }; } try{ WX.defs['pane:admin']=ADMDEF; }catch(e){}
+function admOpen(tab){ if(tab)ADM.tab=tab; try{ wxOpen('pane:admin',[.08,.08,.72,.8]); }catch(e){ console.warn('admOpen',e); } ADM.render(); }
+XCMD('admin_dash','lock','Admin dashboard','لوحة الأدمن',()=>admOpen());
+setTimeout(()=>{ try{ XDESC.admin_dash=['Users and invites (only listed Google emails can sign in), roles, project members and the sign-in log, on the T.O X server','المستخدمين والدعوات (بس إيميلات جوجل اللي في القايمة تدخل)، الأدوار، أعضاء المشاريع وسجل الدخول، على سيرفر T.O X']; }catch(e){} },0);
 /* ====== c_agpd_core.js: Agentic Project Delivery (human-governed, model-linked), core records.
    Study sections: 4 roles and who signs; 6.2 Agent Authority Matrix; 6.4 audit log.
    - AGPD.ROLES: the roles of section 4 plus the existing site roles. sign: 'always' (never delegated), 'own' (record correctness and
