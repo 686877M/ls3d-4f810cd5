@@ -1,0 +1,4 @@
+{"projects":[
+ {"name":"Garden Gate","code":"GG","file":"garden_gate.toxp","note":"16 buildings, structural BIM: concrete, rebar, clashes, schedule, GIS"},
+ {"name":"Sewage Lift Station","code":"LS","file":"lift_station.toxp","note":"Lift station, site, networks"}
+]}

@@ -1,0 +1,15 @@
+vendor/web-ifc/web-ifc.wasm
+vendor/web-ifc/web-ifc-api-iife.js.map
+vendor/pdfjs/pdf.worker.min.js
+vendor/stt/
+site/index.test.html
+# internal: never public (kept in private repo 686877M/tox-private-archive)
+/docs/
+/src/
+/tools/
+/skills/
+/template/
+/.claude-flow/
+/.claude-plugin/
+/index.test.html
+.DS_Store
