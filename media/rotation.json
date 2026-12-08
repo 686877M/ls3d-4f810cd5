@@ -1,0 +1,500 @@
+{
+ "days": 3,
+ "items": [
+  {
+   "id": "eg_giza_wide",
+   "t": "v",
+   "th": "eg",
+   "added": "2026-11-21",
+   "src": "Pexels 10717893, Blanka OG",
+   "lic": "Pexels"
+  },
+  {
+   "id": "eg_giza_skyline",
+   "t": "v",
+   "th": "eg",
+   "added": "2026-11-21",
+   "src": "Pexels 10719817, Blanka OG",
+   "lic": "Pexels"
+  },
+  {
+   "id": "eg_giza_orbit",
+   "t": "v",
+   "th": "eg",
+   "added": "2026-11-21",
+   "src": "Pexels 10719349, Blanka OG",
+   "lic": "Pexels"
+  },
+  {
+   "id": "n_cairo",
+   "t": "v",
+   "th": "eg",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "egScene0",
+   "t": "g",
+   "th": "eg",
+   "added": "2026-12-07",
+   "src": "generated: pyramids and caravan"
+  },
+  {
+   "id": "egScene1",
+   "t": "g",
+   "th": "eg",
+   "added": "2026-12-07",
+   "src": "generated: Cairo mosques skyline"
+  },
+  {
+   "id": "egScene2",
+   "t": "g",
+   "th": "eg",
+   "added": "2026-12-07",
+   "src": "generated: Ibn Tulun arcade"
+  },
+  {
+   "id": "egScene3",
+   "t": "g",
+   "th": "eg",
+   "added": "2026-12-07",
+   "src": "generated: star lattice"
+  },
+  {
+   "id": "egScene4",
+   "t": "g",
+   "th": "eg",
+   "added": "2026-12-07",
+   "src": "generated: Nile and feluccas"
+  },
+  {
+   "id": "cine_kaaba_a",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "cine_kaaba_b",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "kaaba_n1",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "kaaba_n2",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "haram_entry_720p",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "haram_s2",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "haram_s3",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "haram_s4",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "mk_tower_wide",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-12-07",
+   "src": "owner (makkah_s1, widened)"
+  },
+  {
+   "id": "mk_top_wide",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-12-07",
+   "src": "owner (haram_top_s1, widened)"
+  },
+  {
+   "id": "mk_drone_wide",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-12-07",
+   "src": "owner (makkah_aerial_1080p, widened)"
+  },
+  {
+   "id": "n_ifadha",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "Tawaf Ifadha 2016, Amm Salim",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "id": "n_alula",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "adh_kaaba_day_wide",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "Pexels"
+  },
+  {
+   "id": "adh_kaaba_dusk_wide",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "Pexels"
+  },
+  {
+   "id": "adh_kaaba_dusk_sky",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "Pexels"
+  },
+  {
+   "id": "adh_ceiling_chandelier",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "Pexels"
+  },
+  {
+   "id": "adh_chandelier_pan",
+   "t": "v",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "Pexels"
+  },
+  {
+   "id": "adh_aerial_night_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC0"
+  },
+  {
+   "id": "adh_arcade_ceiling_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "adh_arcade_columns",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "id": "adh_ceiling_chandelier_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "adh_facade_night_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "id": "adh_kaaba_dusk_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "id": "adh_minarets_day_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "id": "adh_mataf_night_photo",
+   "t": "p",
+   "th": "mk",
+   "added": "2026-11-20",
+   "src": "ADH_CREDITS.txt",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "id": "cine_dome_a",
+   "t": "v",
+   "th": "md",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "cine_dome_b",
+   "t": "v",
+   "th": "md",
+   "added": "2026-11-19",
+   "src": "owner"
+  },
+  {
+   "id": "n_nabawi",
+   "t": "v",
+   "th": "md",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "n_roof_a",
+   "t": "v",
+   "th": "md",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "n_roof_b",
+   "t": "v",
+   "th": "md",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "md_dome_wide",
+   "t": "v",
+   "th": "md",
+   "added": "2026-12-07",
+   "src": "owner (madinah_s2, widened)"
+  },
+  {
+   "id": "md_minaret_wide",
+   "t": "v",
+   "th": "md",
+   "added": "2026-12-07",
+   "src": "owner (madinah_s1, widened)"
+  },
+  {
+   "id": "aqsa_dome_timelapse",
+   "t": "v",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 4202514, Abimelec Castillo",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_aerial",
+   "t": "v",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Commons, Masajida Allah",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "id": "aqsa_qibli_ext",
+   "t": "v",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Commons, Masajida Allah",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "id": "aqsa_haram_view_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 11696778, Yasir Gurbuz",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_qibli_facade_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 11659894, Yasir Gurbuz",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_qibli_sunset_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 38430994, Anat Landa",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_dome_arches_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 11696756, Yasir Gurbuz",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_dome_olives_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 34497941, Michelle Chadwick",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_skyline_aerial_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 15442791, Ioannis Stavrakakis",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_oldcity_roofs_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 6159081, Karolina Balogova",
+   "lic": "Pexels"
+  },
+  {
+   "id": "aqsa_citadel_night_photo",
+   "t": "p",
+   "th": "aq",
+   "pending": 1,
+   "added": "2026-12-07",
+   "src": "Pexels 38431315, Anat Landa",
+   "lic": "Pexels"
+  },
+  {
+   "id": "n_gold",
+   "t": "v",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "n_topo",
+   "t": "v",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "n_lantern",
+   "t": "v",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "Pexels/Pixabay",
+   "lic": "free"
+  },
+  {
+   "id": "idScene0",
+   "t": "g",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "generated: topographic contours"
+  },
+  {
+   "id": "idScene1",
+   "t": "g",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "generated: network wave"
+  },
+  {
+   "id": "idScene2",
+   "t": "g",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "generated: low-poly landscape"
+  },
+  {
+   "id": "idScene3",
+   "t": "g",
+   "th": "g",
+   "added": "2026-11-19",
+   "src": "generated: wireframe sphere"
+  },
+  {
+   "id": "idScene4",
+   "t": "g",
+   "th": "g",
+   "added": "2026-12-07",
+   "src": "generated: eight-point star lattice"
+  },
+  {
+   "id": "idScene5",
+   "t": "g",
+   "th": "g",
+   "added": "2026-12-07",
+   "src": "generated: flowing gold strands"
+  },
+  {
+   "id": "idScene6",
+   "t": "g",
+   "th": "g",
+   "added": "2026-12-07",
+   "src": "generated: desert night, crescent and dunes"
+  },
+  {
+   "id": "idScene7",
+   "t": "g",
+   "th": "g",
+   "added": "2026-12-07",
+   "src": "generated: corridor of arches"
+  }
+ ]
+}
