@@ -1,5 +1,72 @@
 {
  "days": 3,
+ "intro": [
+  {
+   "id": "sunrise",
+   "open": "draw",
+   "trans": "dissolve",
+   "motion": "push",
+   "gfx": "idScene5",
+   "th": [
+    "eg",
+    "md",
+    "mk"
+   ],
+   "sec": 6
+  },
+  {
+   "id": "giza",
+   "open": "track",
+   "trans": "wipe",
+   "motion": "pan",
+   "gfx": "egScene3",
+   "th": [
+    "eg",
+    "eg",
+    "md"
+   ],
+   "sec": 6
+  },
+  {
+   "id": "arches",
+   "open": "rise",
+   "trans": "iris",
+   "motion": "drift",
+   "gfx": "idScene7",
+   "th": [
+    "eg",
+    "mk",
+    "md"
+   ],
+   "sec": 6
+  },
+  {
+   "id": "lattice",
+   "open": "iris",
+   "trans": "slide",
+   "motion": "pull",
+   "gfx": "idScene4",
+   "th": [
+    "eg",
+    "md",
+    "mk"
+   ],
+   "sec": 6
+  },
+  {
+   "id": "nile",
+   "open": "draw",
+   "trans": "wipe",
+   "motion": "drift",
+   "gfx": "egScene4",
+   "th": [
+    "eg",
+    "mk",
+    "eg"
+   ],
+   "sec": 6
+  }
+ ],
  "items": [
   {
    "id": "eg_giza_wide",
@@ -87,63 +154,72 @@
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "weak: washed out or vertical clip with blurred side bars (owner 2026-12-08)"
   },
   {
    "id": "kaaba_n2",
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "haram_entry_720p",
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "entry: Haram entry clip (owner 2026-12-08)"
   },
   {
    "id": "haram_s2",
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "entry: Haram entry clip (owner 2026-12-08)"
   },
   {
    "id": "haram_s3",
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "entry: Haram entry clip (owner 2026-12-08)"
   },
   {
    "id": "haram_s4",
    "t": "v",
    "th": "mk",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "entry: Haram entry clip (owner 2026-12-08)"
   },
   {
    "id": "mk_tower_wide",
    "t": "v",
    "th": "mk",
    "added": "2026-12-07",
-   "src": "owner (makkah_s1, widened)"
+   "src": "owner (makkah_s1, widened)",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "mk_top_wide",
    "t": "v",
    "th": "mk",
    "added": "2026-12-07",
-   "src": "owner (haram_top_s1, widened)"
+   "src": "owner (haram_top_s1, widened)",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "mk_drone_wide",
    "t": "v",
    "th": "mk",
    "added": "2026-12-07",
-   "src": "owner (makkah_aerial_1080p, widened)"
+   "src": "owner (makkah_aerial_1080p, widened)",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "n_ifadha",
@@ -175,7 +251,8 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "Pexels"
+   "lic": "Pexels",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "adh_kaaba_dusk_sky",
@@ -183,7 +260,8 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "Pexels"
+   "lic": "Pexels",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "adh_ceiling_chandelier",
@@ -207,7 +285,8 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "CC0"
+   "lic": "CC0",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "adh_arcade_ceiling_photo",
@@ -239,7 +318,8 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "CC BY 4.0"
+   "lic": "CC BY 4.0",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "adh_kaaba_dusk_photo",
@@ -247,7 +327,8 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "CC BY 2.0"
+   "lic": "CC BY 2.0",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "adh_minarets_day_photo",
@@ -263,21 +344,24 @@
    "th": "mk",
    "added": "2026-11-20",
    "src": "ADH_CREDITS.txt",
-   "lic": "CC BY 2.0"
+   "lic": "CC BY 2.0",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "cine_dome_a",
    "t": "v",
    "th": "md",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "weak: washed out or vertical clip with blurred side bars (owner 2026-12-08)"
   },
   {
    "id": "cine_dome_b",
    "t": "v",
    "th": "md",
    "added": "2026-11-19",
-   "src": "owner"
+   "src": "owner",
+   "removed": "weak: washed out or vertical clip with blurred side bars (owner 2026-12-08)"
   },
   {
    "id": "n_nabawi",
@@ -308,14 +392,16 @@
    "t": "v",
    "th": "md",
    "added": "2026-12-07",
-   "src": "owner (madinah_s2, widened)"
+   "src": "owner (madinah_s2, widened)",
+   "removed": "weak: washed out or vertical clip with blurred side bars (owner 2026-12-08)"
   },
   {
    "id": "md_minaret_wide",
    "t": "v",
    "th": "md",
    "added": "2026-12-07",
-   "src": "owner (madinah_s1, widened)"
+   "src": "owner (madinah_s1, widened)",
+   "removed": "weak: washed out or vertical clip with blurred side bars (owner 2026-12-08)"
   },
   {
    "id": "aqsa_dome_timelapse",
@@ -414,7 +500,8 @@
    "pending": 1,
    "added": "2026-12-07",
    "src": "Pexels 38431315, Anat Landa",
-   "lic": "Pexels"
+   "lic": "Pexels",
+   "removed": "night: night or dusk shot (owner 2026-12-08)"
   },
   {
    "id": "n_gold",
