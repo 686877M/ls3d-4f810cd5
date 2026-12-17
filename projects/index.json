@@ -1,5 +1,5 @@
 {"projects":[
  {"name": "Garden Gate", "code": "GG", "file": "garden_gate.toxp", "note": "16 buildings, structural BIM: concrete, rebar, clashes, schedule, GIS"},
- {"name": "الدائري الإقليمي", "code": "RR", "file": "regional_ring_road.toxp", "note": "Regional Ring Road landscape: master plan and roads, planting (2,284 trees, 84.5 ha beds), covered drainage IN05/IN02 with 3D depths, survey and contours. Each system is its own layer group."},
+ {"name": "الدائري الإقليمي", "code": "RR", "file": "regional_ring_road.toxp", "note": "Regional Ring Road landscape in 3D: solid roads on levels, sand grading of the planted beds, 2,284 trees by species and groundcover, covered drainage IN05/IN02 with clean-outs. One on/off filter per system on the same master plan."},
  {"name": "Sewage Lift Station", "code": "LS", "file": "lift_station.toxp", "note": "Lift station, site, networks"}
 ]}

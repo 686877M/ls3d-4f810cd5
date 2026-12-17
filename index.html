@@ -12467,6 +12467,36 @@ bar.replaceChildren(...Object.keys(PXLK).map(k=>{ const has=pxLHas(k), none=!has
 return el('button',{'data-pxlay':k,'aria-pressed':on?'true':'false',disabled:none?'':null,title:none?b2('none in data','مفيش في البيانات'):busy?b2('loading…','بيحمّل…'):PXLK[k][0],
 style:'border-radius:12px;padding:2px 10px;border:1px solid var(--line);cursor:'+(none?'default':'pointer')+';background:'+(on?'#1e88e5':'rgba(0,0,0,.45)')+';color:#fff;opacity:'+(none?.45:1),onclick:()=>pxLay(k,!PXLY.on[k]).catch(e=>xSt(String(e.message||e)))},
 el('span',{text:b2(PXLK[k][0],PXLK[k][1])+(none?b2(' · none in data',' · مفيش'):busy?' …':'')})); })); return bar; }
+/* SYX: per-system filters + 3D models for site projects (tox.systems/1, models/systems.json). Added Dec 17 2026 for الدائري الإقليمي. */
+const SYX={on:{},bar:null,g:null,meta:null,busy:{},hf:null,m:{}};
+function syxMeta(){ const f=PX.files&&PX.files['models/systems.json']; if(!f)return null; try{ const j=JSON.parse(new TextDecoder().decode(f)); return j&&j.schema==='tox.systems/1'&&Array.isArray(j.items)?j:null; }catch(e){ console.warn('syx meta',e); return null; } }
+function syxHF(){ const M=SYX.meta, h=M&&M.height, f=h&&PX.files[h.path]; if(!f)return null; if(SYX.hf&&SYX.hf.src===f)return SYX.hf;
+const A=new Uint16Array(f.buffer.slice(f.byteOffset,f.byteOffset+f.length)), nx=h.nx, nz=h.nz;
+const fn=(x,z)=>{ let u=(x-h.x0)/h.dx, v=(z-h.z0)/h.dx; u=Math.min(Math.max(u,0),nx-1.001); v=Math.min(Math.max(v,0),nz-1.001); const i=v|0, j=u|0, a=v-i, b=u-j, q=i*nx+j;
+return h.base+h.scale*(A[q]*(1-a)*(1-b)+A[q+nx]*a*(1-b)+A[q+1]*(1-a)*b+A[q+nx+1]*a*b)-h.datum; };
+fn.src=f; return SYX.hf=fn; }
+function syxGroup(){ if(SYX.g&&SYX.g.parent===spG)return SYX.g; const g=SYX.g=new T.Group(); g.userData.sp='syx'; spG.add(g); return g; }
+function syxDrape(){ const hf=syxHF(); if(!hf||!G)return; const GY=G.GY; spG.children.forEach(c=>{ if(c.userData.sp!=='master')return; c.children.forEach(o=>{
+if(o.isLineSegments){ const p=o.geometry.attributes.position, a=p.array; for(let i=0;i<a.length;i+=3)a[i+1]=GY+hf(a[i],a[i+2])+.12; p.needsUpdate=true; o.geometry.computeBoundingSphere(); }
+else if(o.isMesh)o.position.y=GY+hf(o.position.x,o.position.z)+.3; }); }); }
+async function syxModel(p){ const GY=G?G.GY:0; let m=SYX.m[p]; if(!m){ if(!PX.files[p])return null; const gl=await pxGlb(p); m=SYX.m[p]=gl.scene; m.userData.syx=p;
+m.traverse(o=>{ if(o.isMesh&&o.material){ o.material.side=T.DoubleSide; o.matrixAutoUpdate=false; o.updateMatrix(); } }); }
+m.position.y=GY; const g=syxGroup(); if(m.parent!==g)g.add(m); return m; }
+function syxItem(it,on){ SYX.on[it.id]=!!on; (it.groups||[]).forEach(k=>{ SP.mnet[k]=on?1:0; }); (it.nets||[]).forEach(k=>{ SP.nets[k]=!!on; });
+const ps=it.models||[]; ps.forEach(p=>{ const m=SYX.m[p]; if(m)m.visible=!!on; }); try{ spApply(); }catch(e){}
+if(!on||!ps.length){ syxBar(); return Promise.resolve(); } SYX.busy[it.id]=true; syxBar();
+return Promise.all(ps.map(p=>syxModel(p).then(m=>{ if(m)m.visible=!!SYX.on[it.id]; }))).catch(e=>{ console.warn('syx model',e); xSt(String(e.message||e)); }).finally(()=>{ SYX.busy[it.id]=false; syxBar(); }); }
+function syxBar(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode, M=SYX.meta; let bar=SYX.bar; if(!PX.cur||!M||!host){ if(bar)bar.remove(); SYX.bar=null; return null; }
+if(!bar)bar=SYX.bar=el('div',{id:'pxSys',style:'position:absolute;left:8px;bottom:44px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;font-size:12px;max-width:calc(100% - 16px)'});
+if(bar.parentNode!==host)host.appendChild(bar);
+bar.replaceChildren(...M.items.map(it=>{ const none=!!it.none, on=!!SYX.on[it.id]&&!none, busy=!!SYX.busy[it.id];
+return el('button',{'data-syx':it.id,'aria-pressed':on?'true':'false',disabled:none?'':null,title:none?b2('none in data','مفيش في البيانات'):busy?b2('loading…','بيحمّل…'):b2(it.en,it.ar),
+style:'border-radius:12px;padding:2px 10px;border:1px solid var(--line);cursor:'+(none?'default':'pointer')+';background:'+(on?'#1e88e5':'rgba(0,0,0,.45)')+';color:#fff;opacity:'+(none?.45:1),onclick:()=>{ if(!none)syxItem(it,!SYX.on[it.id]); }},
+el('span',{text:b2(it.en,it.ar)+(none?b2(' · none in data',' · مفيش'):busy?' …':'')})); })); return bar; }
+function syxReset(){ if(SYX.nabs0!==undefined){ SP.nabs=SYX.nabs0; SYX.nabs0=undefined; }  Object.values(SYX.m).forEach(m=>{ if(m.parent)m.parent.remove(m); }); SYX.m={}; SYX.on={}; SYX.busy={}; SYX.hf=null; SYX.g=null; SYX.meta=syxMeta(); }
+{ const _sb=spBuild; spBuild=function(){ const r=_sb.apply(this,arguments); try{ if(SYX.meta&&PX.cur){ syxDrape(); const g=syxGroup(); Object.values(SYX.m).forEach(m=>{ m.position.y=G?G.GY:0; if(m.parent!==g)g.add(m); }); } }catch(e){ console.warn('syx build',e); } return r; }; }
+{ const _po=pxOpen; pxOpen=async function(){ const r=await _po.apply(this,arguments); try{ syxReset(); if(SYX.meta){ SYX.nabs0=SP.nabs; SP.nabs=true; spBuild(); SYX.meta.items.forEach(it=>{ if(!it.none)syxItem(it,it.on!==false); }); } syxBar(); }catch(e){ console.warn('syx open',e); } return r; }; }
+{ const _pc=pxClose; pxClose=function(){ const r=_pc.apply(this,arguments); try{ syxReset(); syxBar(); }catch(e){} return r; }; }
 function pxLGroup(){ if(PXLY.g&&PXLY.g.parent===spG)return PXLY.g; const g=PXLY.g=new T.Group(); g.userData.sp='pxlay'; spG.add(g); return g; }
 async function pxLay(k,on){ PXLY.on[k]=!!on; if(k==='str'){ Object.values(PX.bm).forEach(m=>{ m.visible=PXLY.on.str; }); pxLBar(); return pxLCount(k); }
 pxLGroup().children.filter(o=>o.userData.pxl===k).forEach(o=>{ o.visible=PXLY.on[k]; }); if(!on){ pxLBar(); return pxLCount(k); }
