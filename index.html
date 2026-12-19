@@ -151,8 +151,8 @@ try{ const r=await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider(
 catch(e){ const c=String(e&&e.code||''); ui.say(...(/popup-closed|cancelled-popup/.test(c)?['Sign-in cancelled.','اتلغى الدخول.']:/popup-blocked/.test(c)?['Allow pop-ups for this site, then press the button again.','اسمح بالنوافذ المنبثقة للموقع ده ودوس تاني.']:/unauthorized-domain|operation-not-allowed/.test(c)?['Google sign-in is not switched on for this site yet.','الدخول بجوجل لسه مش متفعّل للموقع ده.']:['Sign-in failed. Try again.','الدخول منجحش. جرّب تاني.'])); }
 finally{ ui.busy(false); } }
 async function loginFbAuto(ui){ try{ const fb=await loginFbLoad(), u=await loginFbUser(fb); if(!u||LOGIN.done)return; if(!await loginFbVisit(fb,u))return loginPaused(fb); ui.open(); }catch(e){} }
-window.TOX_BUILD={id:'20261219-180500',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-180500')}catch(e){}
-(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-180500';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
+window.TOX_BUILD={id:'20261219-203000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-203000')}catch(e){}
+(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-203000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
 <div id="errbar" hidden></div>
 <script>window.addEventListener('error',function(e){var X=function(t){return String(t).replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'')};var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent=X('Script error: '+(e.message||e.error)+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')'+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(function(x){return x.trim().replace(/^at /,'')}).join(' < '):''));}});</script>
 <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
@@ -2695,7 +2695,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261219-180500';
+XTO.build='20261219-203000';
 try{ xtoIconSet(); }catch(e){}
 /* Dec 19: reload that skips the browser cache for the page and the project list, so the newest build opens. */
 function xHardReload(){ const u=location.pathname; Promise.all([fetch(u,{cache:'reload'}),fetch('projects/index.json',{cache:'reload'}),fetch('build.txt',{cache:'reload'})].map(p=>p.catch(()=>null))).then(()=>{ try{ navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update())); }catch(e){} setTimeout(()=>location.reload(),150); }); }
@@ -12646,6 +12646,17 @@ const G3D_LIB={three:'https://esm.sh/three@0.170.0',tiles:'https://esm.sh/3d-til
   draco:'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js',dracoDec:'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'};
 function g3dKey(){ try{ return localStorage.getItem('xto-g3d-key')||''; }catch(e){ return ''; } }
 function g3dMask(s){ s=String(s&&s.message||s||''); const k=g3dKey(); if(k)s=s.split(k).join('***'); return s.replace(/key=[^&\s"']+/g,'key=***').slice(0,240); }
+/* rev 11 (Dec 19 2026): while Google 3D is on, our own ground and the surroundings ground (which cover it) are hidden and come
+   back when it is off; errors are shown in plain words in the key panel and the status bar; saving a key starts it. */
+function g3dCover(on){ try{ const M=SYX&&SYX.meta; if(!M)return; if(on){ G3D.cov=[]; (M.items||[]).forEach(it=>{ if(it.id==='ground'&&SYX.on[it.id]){ G3D.cov.push(['item',it]); syxItem(it,false); } });
+    Object.keys(SYX.m||{}).forEach(p=>{ const m=SYX.m[p]; if(/surround_ground/.test(p)&&m&&m.visible){ m.visible=false; G3D.cov.push(['m',m]); } }); }
+  else{ (G3D.cov||[]).forEach(c=>{ if(c[0]==='item')syxItem(c[1],true); else c[1].visible=true; }); G3D.cov=null; } }catch(e){ console.warn('g3d cover',e); } }
+function g3dWhy(e){ const t=g3dMask(e), l=t.toLowerCase();
+  if(/403|permission|referer|referrer|forbidden|blocked|not authorized|billing/.test(l))return b2('Google refused the key (403). In Google Cloud check: Map Tiles API is enabled, billing is on for the project, the key allows Map Tiles API, and its website restriction includes https://686877m.github.io/*','جوجل رفض المفتاح (403). في Google Cloud اتأكد: Map Tiles API متفعلة، والفوترة (Billing) شغالة على المشروع، والمفتاح مسموح له بـ Map Tiles API، وقيد المواقع فيه https://686877m.github.io/*')+' · '+t;
+  if(/400|api key not valid|invalid|api_key_invalid/.test(l))return b2('The key is not valid (400). Copy it again from Google Cloud > Credentials.','المفتاح مش صحيح (400). انسخه تاني من Google Cloud > Credentials.')+' · '+t;
+  if(/429|quota|rate/.test(l))return b2('Daily quota reached (429).','الحصة اليومية خلصت (429).')+' · '+t;
+  if(/failed to fetch|networkerror|load failed|import|module/.test(l))return b2('Could not reach Google or the 3D library. Check the internet or an ad blocker.','مش قادر يوصل لجوجل أو لمكتبة الـ 3D. اتأكد من النت أو مانع الإعلانات.')+' · '+t;
+  return t; }
 function g3dGeo(){ const M=SYX&&SYX.meta; const g=M&&M.geo; return g&&isFinite(g.lat)&&isFinite(g.lon)&&isFinite(g.h_ell)?g:null; }
 function g3dDh(){ try{ return +(localStorage.getItem('xto-g3d-dh')||0)||0; }catch(e){ return 0; } }
 async function g3dLoad(){ if(G3D.lib)return G3D.lib; const [three,tiles,plug,core,draco]=await Promise.all([import(G3D_LIB.three),import(G3D_LIB.tiles),import(G3D_LIB.plug),import(G3D_LIB.core),import(G3D_LIB.draco)]);
@@ -12665,14 +12676,14 @@ async function g3dStart(){ const g=g3dGeo(), key=g3dKey(); if(!g)return; if(!key
     const dl=new L.draco.DRACOLoader(); dl.setDecoderPath(G3D_LIB.dracoDec); tl.registerPlugin(new L.plug.GLTFExtensionsPlugin({dracoLoader:dl}));
     tl.registerPlugin(new L.plug.TileCompressionPlugin()); tl.registerPlugin(new L.plug.TilesFadePlugin());
     tl.registerPlugin(new L.plug.ReorientationPlugin({lat:g.lat*Math.PI/180,lon:g.lon*Math.PI/180,height:g.h_ell,recenter:true}));
-    tl.addEventListener('load-error',e=>{ G3D.err=g3dMask(e&&e.error||'load error'); g3dAtt(); });
+    tl.addEventListener('load-error',e=>{ G3D.err=g3dWhy(e&&e.error||'load error'); g3dAtt(); g3dPanelSt(); try{ xSt&&xSt(b2('Google 3D: ','جوجل 3D: ')+G3D.err); }catch(_){} });
     tl.errorTarget=12; G3D.tiles=tl; G3D.root.add(tl.group); g3dPlace();
-    G3D.save={bg:scene.background,tm:renderer.toneMapping}; G3D.on=true; tl.setCamera(G3D.cam); g3dLoop();
-  }catch(e){ G3D.err=g3dMask(e); G3D.on=false; xSt&&xSt(b2('Google 3D: ','جوجل 3D: ')+G3D.err); }
+    G3D.save={bg:scene.background,tm:renderer.toneMapping}; G3D.on=true; g3dCover(true); tl.setCamera(G3D.cam); g3dLoop();
+  }catch(e){ G3D.err=g3dWhy(e); G3D.on=false; g3dCover(false); xSt&&xSt(b2('Google 3D: ','جوجل 3D: ')+G3D.err); g3dPanelSt(); }
   G3D.busy=false; syxBar(); g3dAtt(); }
 function g3dStop(){ G3D.on=false; if(G3D.raf)cancelAnimationFrame(G3D.raf); G3D.raf=0;
   if(G3D.tiles){ try{ G3D.tiles.dispose(); }catch(e){} G3D.root.clear(); G3D.tiles=null; }
-  if(G3D.save){ scene.background=G3D.save.bg; renderer.toneMapping=G3D.save.tm; G3D.save=null; }
+  if(G3D.save){ scene.background=G3D.save.bg; renderer.toneMapping=G3D.save.tm; G3D.save=null; } g3dCover(false);
   if(G3D.att){ G3D.att.remove(); G3D.att=null; } syxBar(); }
 function g3dLoop(){ if(!G3D.on)return; G3D.raf=requestAnimationFrame(g3dLoop);
   try{ const cv=renderer.domElement, w=Math.max(2,cv.clientWidth|0), h=Math.max(2,cv.clientHeight|0), pr=Math.min(devicePixelRatio||1,1.5);
@@ -12696,6 +12707,7 @@ async function g3dAlign(){ // match the Google surface to our height field aroun
   if(d.length<5){ xSt&&xSt(b2('Zoom in until Google 3D has loaded, then try again.','قرّب لحد ما جوجل 3D يحمّل وجرب تاني.')); return; }
   d.sort((a,b)=>a-b); const m=d[d.length>>1]; try{ localStorage.setItem('xto-g3d-dh',String(Math.round((g3dDh()+m)*100)/100)); }catch(e){} g3dPlace();
   xSt&&xSt(b2('Google 3D level shifted by ','اتظبط منسوب جوجل 3D بـ ')+(-m).toFixed(2)+' m'); }
+function g3dPanelSt(){ try{ const d=G3D.panel&&G3D.panel.querySelector('.g3dst'); if(d)d.textContent=G3D.err||(G3D.on?b2('On: tiles load as you move the view.','شغال: الصور بتحمّل وانت بتتحرك.'):''); }catch(e){} }
 function g3dPanel(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode; if(!host)return; let p=G3D.panel; if(p){ p.remove(); G3D.panel=null; return; }
   const inp=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform'),style:'width:100%;box-sizing:border-box;margin:6px 0;padding:4px'});
   const dh=el('input',{type:'number',step:'0.1',value:String(g3dDh()),style:'width:80px;margin:0 6px;padding:2px'});
@@ -12703,8 +12715,9 @@ function g3dPanel(){ const host=renderer&&renderer.domElement&&renderer.domEleme
   p=G3D.panel=el('div',{style:'position:absolute;left:8px;bottom:80px;z-index:7;width:300px;max-width:calc(100% - 16px);background:rgba(20,24,30,.94);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px'},
     el('b',{text:b2('Google 3D (live photorealistic tiles)','جوجل 3D (صور حقيقية مباشرة)')}),
     el('div',{style:'opacity:.75;margin-top:4px',text:has?b2('A key is saved in this browser only.','فيه مفتاح محفوظ في المتصفح ده بس.'):b2('Paste your key. It stays in this browser only and is never saved in the project.','الصق المفتاح. هيفضل في المتصفح ده بس ومش هيتحفظ في المشروع.')}),
+    el('div',{class:'g3dst',style:'margin-top:4px;color:#ffd27a'},G3D.err||(G3D.on?b2('On: tiles load as you move the view.','شغال: الصور بتحمّل وانت بتتحرك.'):'')),
     inp,
-    el('div',{},btn(b2('Save key','حفظ المفتاح'),()=>{ const v=inp.value.trim(); if(!v)return; try{ localStorage.setItem('xto-g3d-key',v); }catch(e){} inp.value=''; g3dPanel(); if(G3D.on)g3dStart(); }),
+    el('div',{},btn(b2('Save key','حفظ المفتاح'),()=>{ const v=inp.value.trim(); if(!v)return; try{ localStorage.setItem('xto-g3d-key',v); }catch(e){} inp.value=''; g3dPanel(); g3dStart(); }),
       btn(b2('Delete key','مسح المفتاح'),()=>{ try{ localStorage.removeItem('xto-g3d-key'); }catch(e){} if(G3D.on)g3dStop(); g3dPanel(); })),
     el('div',{style:'margin-top:6px'},el('span',{text:b2('Level ± m','تعديل المنسوب ± م')}),dh,
       btn(b2('Apply','تطبيق'),()=>{ try{ localStorage.setItem('xto-g3d-dh',String(+dh.value||0)); }catch(e){} g3dPlace(); }),
