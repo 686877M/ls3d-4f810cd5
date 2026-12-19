@@ -1,5 +1,70 @@
-{"projects":[
- {"name": "Garden Gate", "code": "GG", "file": "garden_gate.toxp", "note": "16 buildings, structural BIM: concrete, rebar, clashes, schedule, GIS"},
- {"name": "الدائري الإقليمي", "code": "RR", "rev": 11, "file": "regional_ring_road.toxp", "note": "Regional Ring Road landscape in 3D: solid roads on levels, sand grading of the planted beds, 2,284 trees by species and groundcover, covered drainage IN05/IN02 as MEP pieces (pipes, reduced tees, Ø110 risers, end plugs, cast-iron lids, gravel envelope, tanks) with levels, item codes, tap-for-data and quantities, a natural ground surface, trees at planting size with tap-for-data, IN04 drainage, full irrigation mains with valves, surroundings of the New Capital (buildings, roads, landmarks) on their own switch, real ground from the DEM, models load per system, optional live Google 3D tiles with your own key, leafy tree crowns, textured beds and daylight look. One on/off filter per system on the same master plan."},
- {"name": "Sewage Lift Station", "code": "LS", "file": "lift_station.toxp", "note": "Lift station, site, networks"}
-]}
+{
+ "projects": [
+  {
+   "name": "Garden Gate",
+   "code": "GG",
+   "file": "garden_gate.toxp",
+   "note": "16 buildings, structural BIM: concrete, rebar, clashes, schedule, GIS"
+  },
+  {
+   "name": "الدائري الإقليمي",
+   "code": "RR",
+   "rev": 11,
+   "file": "regional_ring_road.toxp",
+   "note": "Regional Ring Road landscape in 3D: solid roads on levels, sand grading of the planted beds, 2,284 trees by species and groundcover, covered drainage IN05/IN02 as MEP pieces (pipes, reduced tees, Ø110 risers, end plugs, cast-iron lids, gravel envelope, tanks) with levels, item codes, tap-for-data and quantities, a natural ground surface, trees at planting size with tap-for-data, IN04 drainage, full irrigation mains with valves, surroundings of the New Capital (buildings, roads, landmarks) on their own switch, real ground from the DEM, models load per system, optional live Google 3D tiles with your own key, leafy tree crowns, textured beds and daylight look. One on/off filter per system on the same master plan."
+  },
+  {
+   "name": "Sewage Lift Station",
+   "code": "LS",
+   "file": "lift_station.toxp",
+   "note": "Lift station, site, networks"
+  }
+ ],
+ "store": true,
+ "files": {
+  "projects/garden_gate.toxp": {
+   "sha256": "351449c663b019b7a8f81b7b4cbca31e2a5b118d23530ee19ea2ede744ef4f15",
+   "size": 42893079
+  },
+  "projects/lift_station.toxp": {
+   "sha256": "71d71a760e9ce27cc5d00f6c344b96d02488e7d8fa7bf5356cd5453598b55c07",
+   "size": 302292
+  },
+  "projects/regional_ring_road.toxp": {
+   "sha256": "6541a024749c96d61db055388014b3ab08463f08c1811fefecb8f974ff1958a0",
+   "size": 5638416
+  },
+  "projects/rr/rr_drainage.glb.gz": {
+   "sha256": "2707c15ef5254dfa8c3d17f044771b8093c0249837a65a59760dca4d474efbb7",
+   "size": 674010
+  },
+  "projects/rr/rr_grading.glb.gz": {
+   "sha256": "a1edc786d31703440e157b5a3a8736bc951f04e0c568eb14e2c33d735c752eb8",
+   "size": 7781033
+  },
+  "projects/rr/rr_ground.glb.gz": {
+   "sha256": "801d0ffc96f855711683e13a47be657dbbac16df83af9de67e9e7cf9b5765911",
+   "size": 3908335
+  },
+  "projects/rr/rr_planting.glb.gz": {
+   "sha256": "273e11b00f83fb4f5b2d38f2bb891b67abd39953986658478b8d95a701a467c0",
+   "size": 18302224
+  },
+  "projects/rr/rr_roads.glb.gz": {
+   "sha256": "de6987b88ff8c33148a60a55d9872d409bc93e530d00ad2146cffe346862be63",
+   "size": 10536979
+  },
+  "projects/rr/rr_surround_buildings.glb.gz": {
+   "sha256": "18199a9b703a3b650ea77dab5f947a22323a393cb2f41bc7c7fbe4070ad2ee4b",
+   "size": 8765171
+  },
+  "projects/rr/rr_surround_ground.glb.gz": {
+   "sha256": "896f5bd70b86dce458bfafda49e109a767a29c42d17a593944be86ab6546c3a2",
+   "size": 4959942
+  },
+  "projects/rr/rr_surround_roads.glb.gz": {
+   "sha256": "8904879b78064cef2e4b4578cb9a0465b7109bfb9f20a85e3394d58ada994885",
+   "size": 2531952
+  }
+ }
+}
