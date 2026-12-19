@@ -151,8 +151,8 @@ try{ const r=await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider(
 catch(e){ const c=String(e&&e.code||''); ui.say(...(/popup-closed|cancelled-popup/.test(c)?['Sign-in cancelled.','اتلغى الدخول.']:/popup-blocked/.test(c)?['Allow pop-ups for this site, then press the button again.','اسمح بالنوافذ المنبثقة للموقع ده ودوس تاني.']:/unauthorized-domain|operation-not-allowed/.test(c)?['Google sign-in is not switched on for this site yet.','الدخول بجوجل لسه مش متفعّل للموقع ده.']:['Sign-in failed. Try again.','الدخول منجحش. جرّب تاني.'])); }
 finally{ ui.busy(false); } }
 async function loginFbAuto(ui){ try{ const fb=await loginFbLoad(), u=await loginFbUser(fb); if(!u||LOGIN.done)return; if(!await loginFbVisit(fb,u))return loginPaused(fb); ui.open(); }catch(e){} }
-window.TOX_BUILD={id:'20261218-174000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261218-174000')}catch(e){}
-(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261218-174000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
+window.TOX_BUILD={id:'20261219-122000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-122000')}catch(e){}
+(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-122000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
 <div id="errbar" hidden></div>
 <script>window.addEventListener('error',function(e){var X=function(t){return String(t).replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'')};var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent=X('Script error: '+(e.message||e.error)+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')'+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(function(x){return x.trim().replace(/^at /,'')}).join(' < '):''));}});</script>
 <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
@@ -563,6 +563,7 @@ panStart.set( x, y );
 }
 }
 function handleTouchStartDolly( event ) {
+if ( !event.touches || event.touches.length < 2 ) return; // Dec 19: tablet pinch guard
 const dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
 const dy = event.touches[ 0 ].pageY - event.touches[ 1 ].pageY;
 const distance = Math.sqrt( dx * dx + dy * dy );
@@ -603,9 +604,11 @@ pan( panDelta.x, panDelta.y );
 panStart.copy( panEnd );
 }
 function handleTouchMoveDolly( event ) {
+if ( !event.touches || event.touches.length < 2 ) return; // Dec 19: a finger lifted mid-pinch on Android
 const dx = event.touches[ 0 ].pageX - event.touches[ 1 ].pageX;
 const dy = event.touches[ 0 ].pageY - event.touches[ 1 ].pageY;
 const distance = Math.sqrt( dx * dx + dy * dy );
+if ( !( distance > 0 ) || !( dollyStart.y > 0 ) ) { dollyStart.set( 0, distance ); return; }
 dollyEnd.set( 0, distance );
 dollyDelta.set( 0, Math.pow( dollyEnd.y / dollyStart.y, scope.zoomSpeed ) );
 dollyOut( dollyDelta.y );
@@ -784,6 +787,9 @@ scope.dispatchEvent( _startEvent );
 function onTouchMove( event ) {
 if ( scope.enabled === false ) return;
 event.preventDefault();
+if ( !event.touches || !event.touches.length ) return;
+if ( ( state === STATE.TOUCH_DOLLY_PAN || state === STATE.TOUCH_DOLLY_ROTATE ) && event.touches.length < 2 ) { if ( scope.enableRotate !== false ) { handleTouchStartRotate( event ); state = STATE.TOUCH_ROTATE; } return; }
+if ( ( state === STATE.TOUCH_ROTATE || state === STATE.TOUCH_PAN ) && event.touches.length >= 2 && scope.touches.TWO === THREE.TOUCH.DOLLY_PAN ) { handleTouchStartDollyPan( event ); state = STATE.TOUCH_DOLLY_PAN; return; }
 switch ( state ) {
 case STATE.TOUCH_ROTATE:
 if ( scope.enableRotate === false ) return;
@@ -2689,7 +2695,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261218-174000';
+XTO.build='20261219-122000';
 try{ xtoIconSet(); }catch(e){}
 (function(){ if(!/^https?:/.test(location.protocol))return; const chk=()=>{ if(document.hidden)return; fetch('build.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ t=t&&t.trim(); if(!t||t===XTO.build||document.getElementById('xNewVer'))return; const d=document.createElement('div'); d.id='xNewVer'; d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#e0a33a;color:#1b1209;padding:6px 14px;border-radius:8px;font:600 12px Segoe UI,Arial;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)'; d.textContent='نسخة جديدة متاحة — اضغط للتحميل / New version — click to reload'; d.onclick=()=>location.reload(); document.body.appendChild(d); }).catch(()=>{}); }; setTimeout(chk,4000); setInterval(chk,60000); })();
 (function(){const st=document.createElement('style'); st.textContent=`
@@ -12579,13 +12585,34 @@ function syxMat(o){ const t=o.material; if(t.map){ t.map.encoding=T.LinearEncodi
 if(o.userData&&o.userData.noShadow&&t.transparent){ t.depthWrite=false; t.polygonOffset=true; t.polygonOffsetFactor=-2; t.polygonOffsetUnits=-2; o.renderOrder=2; } t.needsUpdate=true; }
 function syxLook(on){ const R=renderer; if(!R)return; let hemi=null; scene.traverse(l=>{ if(l.isHemisphereLight&&!hemi)hemi=l; });
 if(on){ if(SYX.look0)return; SYX.look0={hi:hemi?[hemi,hemi.intensity,hemi.color.getHex(),hemi.groundColor.getHex()]:null,si:sun.intensity,sc:sun.color.getHex(),sp:sun.position.clone(),ri:rim.intensity,tm:R.toneMapping,ex:R.toneMappingExposure,bg:scene.background};
- if(hemi){ hemi.intensity=.62; hemi.color.setHex(0xdce9ff); hemi.groundColor.setHex(0x8f7a56); } sun.intensity=1.05; sun.color.setHex(0xfff0d6); sun.position.set(-8,18,10); rim.intensity=.18;
- R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.25; scene.background=new T.Color(0xc9dcec);
+ if(hemi){ hemi.intensity=.55; hemi.color.setHex(0xdce9ff); hemi.groundColor.setHex(0x8f7a56); } sun.intensity=1.05; sun.color.setHex(0xfff0d6); sun.position.set(-8,18,10); rim.intensity=.18;
+ R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.05; scene.background=new T.Color(0xc9dcec);
  scene.traverse(o=>{ if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ m.needsUpdate=true; }); }); }
 else if(SYX.look0){ const k=SYX.look0; SYX.look0=null; if(k.hi){ k.hi[0].intensity=k.hi[1]; k.hi[0].color.setHex(k.hi[2]); k.hi[0].groundColor.setHex(k.hi[3]); } sun.intensity=k.si; sun.color.setHex(k.sc); sun.position.copy(k.sp); rim.intensity=k.ri; R.toneMapping=k.tm; R.toneMappingExposure=k.ex; scene.background=k.bg;
  scene.traverse(o=>{ if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{ m.needsUpdate=true; }); }); }
 try{ renderer.render(scene,camera); }catch(e){} }
 { const _rl=syxReset; syxReset=function(){ try{ syxLook(false); }catch(e){} const r=_rl.apply(this,arguments); try{ if(SYX.meta&&SYX.meta.look==='landscape')syxLook(true); }catch(e){ console.warn('syx look',e); } return r; }; }
+/* SYX surroundings (المحيط): New Administrative Capital around the project, from Overture Maps + Copernicus DEM. Added Dec 19 2026.
+   Needs rr3d_viewer_patch.js, rr3d_mep_patch.js (syxPanel, syxRow) and rr3d_rev4_patch.js (syxPickOf) before it.
+   1) While the item "surroundings" is on, the camera can see and zoom out to ~40 km (far plane and max distance raised, restored when off).
+   2) Tapping a landmark building or a red pin shows its name, type, height and where the height came from. */
+{ let f0=null, md0=null; setInterval(()=>{ try{ if(!camera)return; const on=!!(typeof SYX!=='undefined'&&SYX.on&&SYX.on.surroundings);
+  if(on){ if(f0===null){ f0=camera.far; if(typeof controls!=='undefined'&&controls)md0=controls.maxDistance; }
+    if(camera.far<90000){ camera.far=90000; camera.updateProjectionMatrix(); } if(typeof controls!=='undefined'&&controls&&controls.maxDistance<45000)controls.maxDistance=45000; }
+  else if(f0!==null){ camera.far=f0; f0=null; camera.updateProjectionMatrix(); if(md0!==null&&typeof controls!=='undefined'&&controls){ controls.maxDistance=md0; md0=null; } } }catch(e){} },300); }
+function syxSurHtml(d){ const ar=lang==='ar', m=v=>v==null?null:(+v).toFixed(1)+' m';
+  const src={map:b2('from the map data','من بيانات الخريطة'),floors:b2('from the number of floors on the map (3.3 m per floor)','من عدد الأدوار على الخريطة (3.3 م للدور)'),assumed:b2('assumed from the footprint size','مفترض من مساحة المبنى')}[d.height_src];
+  let h='<b>'+xEsc((ar?(d.name_ar||d.name):(d.name_en||d.name))||b2('Building','مبنى'))+'</b><div style="margin:2px 0 6px;opacity:.8">'+xEsc(b2('Surroundings','المحيط'))+'</div>';
+  h+=syxRow(b2('Type','النوع'),d.class||d.category)+syxRow(b2('Height','الارتفاع'),m(d.height))+syxRow(b2('Height from','الارتفاع جاي'),src)
+   +syxRow(b2('Floors','الأدوار'),d.floors)+syxRow(b2('Ground level','منسوب الأرض'),d.level!=null?(+d.level).toFixed(2):null)
+   +syxRow('E / N',(d.x+682600).toFixed(1)+' / '+(809900-d.z).toFixed(1));
+  return h+'<div style="opacity:.65;margin-top:6px">'+xEsc((d.source||'')+' · Overture Maps')+'</div>'; }
+{ const _pk=syxPick; syxPick=function(e){ try{ if(SYX.meta&&PX.cur&&SP.on&&SYX.on.surroundings){ const it=SYX.meta.items.find(i=>i.id==='surroundings'); const j=it&&syxPickOf(it.pick);
+  if(j){ const r=renderer.domElement.getBoundingClientRect(), v=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1), rc=new T.Raycaster(); rc.setFromCamera(v,camera);
+    const ms=[]; (it.models||[]).forEach(p=>{ const m=SYX.m[p]; if(m&&m.visible)m.traverse(o=>{ if(o.isMesh&&o.visible&&o.userData&&o.userData.kind==='surround'&&o.userData.ids)ms.push(o); }); });
+    const h=ms.length?rc.intersectObjects(ms,false)[0]:null;
+    if(h&&h.faceIndex!=null){ const u=h.object.userData, t=u.tri; let lo=0,hi=t.length-1; while(lo<hi){ const m=(lo+hi+1)>>1; if(t[m]<=h.faceIndex)lo=m; else hi=m-1; }
+      const d=j.pieces[u.ids[lo]]; if(d){ syxPanel(syxSurHtml(d)); return true; } } } } }catch(err){ console.warn('syx surround pick',err); } return _pk.apply(this,arguments); }; }
 function pxLGroup(){ if(PXLY.g&&PXLY.g.parent===spG)return PXLY.g; const g=PXLY.g=new T.Group(); g.userData.sp='pxlay'; spG.add(g); return g; }
 async function pxLay(k,on){ PXLY.on[k]=!!on; if(k==='str'){ Object.values(PX.bm).forEach(m=>{ m.visible=PXLY.on.str; }); pxLBar(); return pxLCount(k); }
 pxLGroup().children.filter(o=>o.userData.pxl===k).forEach(o=>{ o.visible=PXLY.on[k]; }); if(!on){ pxLBar(); return pxLCount(k); }
