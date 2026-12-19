@@ -1,0 +1,19 @@
+rules_version = '2';
+// T.O X project files (decision A2, 2026-12-19): readable only after sign-in.
+// Upload the files under projects/ with the same names as in projects/index.json "files".
+// Owner choice still open: any signed-in Google account (below), or only approved accounts
+// (then replace isSignedIn() with a check against your allow list).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    match /projects/{path=**} {
+      allow read: if isSignedIn();
+      allow write: if false; // upload from the Firebase Console only
+    }
+    match /{other=**} {
+      allow read, write: if false;
+    }
+  }
+}
