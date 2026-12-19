@@ -151,8 +151,8 @@ try{ const r=await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider(
 catch(e){ const c=String(e&&e.code||''); ui.say(...(/popup-closed|cancelled-popup/.test(c)?['Sign-in cancelled.','اتلغى الدخول.']:/popup-blocked/.test(c)?['Allow pop-ups for this site, then press the button again.','اسمح بالنوافذ المنبثقة للموقع ده ودوس تاني.']:/unauthorized-domain|operation-not-allowed/.test(c)?['Google sign-in is not switched on for this site yet.','الدخول بجوجل لسه مش متفعّل للموقع ده.']:['Sign-in failed. Try again.','الدخول منجحش. جرّب تاني.'])); }
 finally{ ui.busy(false); } }
 async function loginFbAuto(ui){ try{ const fb=await loginFbLoad(), u=await loginFbUser(fb); if(!u||LOGIN.done)return; if(!await loginFbVisit(fb,u))return loginPaused(fb); ui.open(); }catch(e){} }
-window.TOX_BUILD={id:'20261219-122000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-122000')}catch(e){}
-(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-122000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
+window.TOX_BUILD={id:'20261219-125000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-125000')}catch(e){}
+(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-125000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
 <div id="errbar" hidden></div>
 <script>window.addEventListener('error',function(e){var X=function(t){return String(t).replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'')};var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent=X('Script error: '+(e.message||e.error)+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')'+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(function(x){return x.trim().replace(/^at /,'')}).join(' < '):''));}});</script>
 <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
@@ -2695,7 +2695,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261219-122000';
+XTO.build='20261219-125000';
 try{ xtoIconSet(); }catch(e){}
 (function(){ if(!/^https?:/.test(location.protocol))return; const chk=()=>{ if(document.hidden)return; fetch('build.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{ t=t&&t.trim(); if(!t||t===XTO.build||document.getElementById('xNewVer'))return; const d=document.createElement('div'); d.id='xNewVer'; d.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#e0a33a;color:#1b1209;padding:6px 14px;border-radius:8px;font:600 12px Segoe UI,Arial;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)'; d.textContent='نسخة جديدة متاحة — اضغط للتحميل / New version — click to reload'; d.onclick=()=>location.reload(); document.body.appendChild(d); }).catch(()=>{}); }; setTimeout(chk,4000); setInterval(chk,60000); })();
 (function(){const st=document.createElement('style'); st.textContent=`
@@ -12613,6 +12613,95 @@ function syxSurHtml(d){ const ar=lang==='ar', m=v=>v==null?null:(+v).toFixed(1)+
     const h=ms.length?rc.intersectObjects(ms,false)[0]:null;
     if(h&&h.faceIndex!=null){ const u=h.object.userData, t=u.tri; let lo=0,hi=t.length-1; while(lo<hi){ const m=(lo+hi+1)>>1; if(t[m]<=h.faceIndex)lo=m; else hi=m-1; }
       const d=j.pieces[u.ids[lo]]; if(d){ syxPanel(syxSurHtml(d)); return true; } } } } }catch(err){ console.warn('syx surround pick',err); } return _pk.apply(this,arguments); }; }
+/* G3D: live Google Photorealistic 3D Tiles behind a site project (Map Tiles API). Added Dec 19 2026.
+   Needs rr3d_viewer_patch.js (SYX, syxBar, syxHF) before it, and a "geo" block in models/systems.json:
+   "geo": {"lat":29.99739572, "lon":31.70225952, "h_ell":329.03, "gamma_deg":0.35112, "k":1.0000566, "src":"..."}
+   - The key is typed by the person in this browser and kept only in localStorage ("xto-g3d-key"). It is never put in
+     the project, the repo, the console or an error message (masked as ***).
+   - Tiles are streamed live from tile.googleapis.com and kept only in memory (no files, no service-worker cache:
+     sw.js only caches same-origin GETs). Google logo text and the data attributions are shown while it is on.
+   - It is drawn as the 3D view's background (a second renderer from three r170 + 3d-tiles-renderer 0.5.5, loaded
+     from esm.sh on first use), so the project's own layers always draw on top of it.
+   - Height: y = 0 is level datum (systems.json height.datum). h_ell = ellipsoid height of that level at the origin;
+     the "±" field and "محاذاة" button fine-tune it (stored per browser in "xto-g3d-dh"). */
+const G3D={on:false,busy:false,lib:null,tiles:null,R:null,cv:null,cam:null,sc:null,root:null,tex:null,raf:0,save:null,att:null,err:'',dh:0};
+const G3D_LIB={three:'https://esm.sh/three@0.170.0',tiles:'https://esm.sh/3d-tiles-renderer@0.5.5?deps=three@0.170.0',
+  plug:'https://esm.sh/3d-tiles-renderer@0.5.5/plugins?deps=three@0.170.0',core:'https://esm.sh/3d-tiles-renderer@0.5.5/core/plugins?deps=three@0.170.0',
+  draco:'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js',dracoDec:'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'};
+function g3dKey(){ try{ return localStorage.getItem('xto-g3d-key')||''; }catch(e){ return ''; } }
+function g3dMask(s){ s=String(s&&s.message||s||''); const k=g3dKey(); if(k)s=s.split(k).join('***'); return s.replace(/key=[^&\s"']+/g,'key=***').slice(0,240); }
+function g3dGeo(){ const M=SYX&&SYX.meta; const g=M&&M.geo; return g&&isFinite(g.lat)&&isFinite(g.lon)&&isFinite(g.h_ell)?g:null; }
+function g3dDh(){ try{ return +(localStorage.getItem('xto-g3d-dh')||0)||0; }catch(e){ return 0; } }
+async function g3dLoad(){ if(G3D.lib)return G3D.lib; const [three,tiles,plug,core,draco]=await Promise.all([import(G3D_LIB.three),import(G3D_LIB.tiles),import(G3D_LIB.plug),import(G3D_LIB.core),import(G3D_LIB.draco)]);
+  return G3D.lib={three,tiles,plug,core,draco}; }
+function g3dPlace(){ const g=g3dGeo(), L=G3D.lib; if(!g||!L||!G3D.root)return; const GY=(typeof G!=='undefined'&&G&&G.GY)||0;
+  // ReorientationPlugin puts (lat,lon,h_ell) at 0,0,0 with +X west, +Y up, +Z north (true): turn 180 deg to our +X east, -Z north. Our frame is the grid (EPSG:22992):
+  // rotate by the grid convergence about +Y and scale by the grid scale factor.
+  G3D.root.rotation.set(0,Math.PI+(g.gamma_deg||0)*Math.PI/180,0); const k=g.k||1; G3D.root.scale.set(k,k,k);
+  G3D.root.position.set(0,GY-(G3D.dh=g3dDh()),0); G3D.root.updateMatrixWorld(true); }
+function g3dTex(){ if(G3D.tex)return G3D.tex; const t=G3D.tex=new T.CanvasTexture(G3D.cv); t.minFilter=T.LinearFilter; t.magFilter=T.LinearFilter; t.generateMipmaps=false; return t; }
+async function g3dStart(){ const g=g3dGeo(), key=g3dKey(); if(!g)return; if(!key){ g3dPanel(); return; } if(G3D.busy)return; G3D.busy=true; G3D.err=''; syxBar();
+  try{ const L=await g3dLoad(), X=L.three;
+    if(!G3D.R){ G3D.cv=document.createElement('canvas'); G3D.R=new X.WebGLRenderer({canvas:G3D.cv,antialias:true,preserveDrawingBuffer:true}); G3D.R.setPixelRatio(1);
+      G3D.sc=new X.Scene(); G3D.sc.add(new X.AmbientLight(0xffffff,3)); G3D.cam=new X.PerspectiveCamera(42,1,1,200000); G3D.root=new X.Group(); G3D.sc.add(G3D.root); }
+    if(G3D.tiles){ try{ G3D.tiles.dispose(); }catch(e){} G3D.root.clear(); G3D.tiles=null; }
+    const tl=new L.tiles.TilesRenderer(); tl.registerPlugin(new L.core.GoogleCloudAuthPlugin({apiToken:key,autoRefreshToken:true}));
+    const dl=new L.draco.DRACOLoader(); dl.setDecoderPath(G3D_LIB.dracoDec); tl.registerPlugin(new L.plug.GLTFExtensionsPlugin({dracoLoader:dl}));
+    tl.registerPlugin(new L.plug.TileCompressionPlugin()); tl.registerPlugin(new L.plug.TilesFadePlugin());
+    tl.registerPlugin(new L.plug.ReorientationPlugin({lat:g.lat*Math.PI/180,lon:g.lon*Math.PI/180,height:g.h_ell,recenter:true}));
+    tl.addEventListener('load-error',e=>{ G3D.err=g3dMask(e&&e.error||'load error'); g3dAtt(); });
+    tl.errorTarget=12; G3D.tiles=tl; G3D.root.add(tl.group); g3dPlace();
+    G3D.save={bg:scene.background,tm:renderer.toneMapping}; G3D.on=true; tl.setCamera(G3D.cam); g3dLoop();
+  }catch(e){ G3D.err=g3dMask(e); G3D.on=false; xSt&&xSt(b2('Google 3D: ','جوجل 3D: ')+G3D.err); }
+  G3D.busy=false; syxBar(); g3dAtt(); }
+function g3dStop(){ G3D.on=false; if(G3D.raf)cancelAnimationFrame(G3D.raf); G3D.raf=0;
+  if(G3D.tiles){ try{ G3D.tiles.dispose(); }catch(e){} G3D.root.clear(); G3D.tiles=null; }
+  if(G3D.save){ scene.background=G3D.save.bg; renderer.toneMapping=G3D.save.tm; G3D.save=null; }
+  if(G3D.att){ G3D.att.remove(); G3D.att=null; } syxBar(); }
+function g3dLoop(){ if(!G3D.on)return; G3D.raf=requestAnimationFrame(g3dLoop);
+  try{ const cv=renderer.domElement, w=Math.max(2,cv.clientWidth|0), h=Math.max(2,cv.clientHeight|0), pr=Math.min(devicePixelRatio||1,1.5);
+    if(G3D.cv.width!==Math.round(w*pr)||G3D.cv.height!==Math.round(h*pr)){ G3D.R.setPixelRatio(pr); G3D.R.setSize(w,h,false); if(G3D.tex){ G3D.tex.dispose(); G3D.tex=null; } }
+    camera.updateMatrixWorld(); const c=G3D.cam; c.fov=camera.fov; c.aspect=w/h; c.near=Math.max(.5,camera.near); c.far=200000; c.updateProjectionMatrix();
+    camera.matrixWorld.decompose(c.position,c.quaternion,c.scale); c.updateMatrixWorld(true);
+    const t=G3D.tiles; t.setResolutionFromRenderer(c,G3D.R); t.update(); G3D.R.render(G3D.sc,c);
+    scene.background=g3dTex(); G3D.tex.needsUpdate=true; renderer.toneMapping=T.NoToneMapping;
+    if(((G3D.n=(G3D.n||0)+1)%30)===0)g3dAtt();
+  }catch(e){ G3D.err=g3dMask(e); } }
+function g3dAtt(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode; if(!G3D.on||!host){ if(G3D.att){ G3D.att.remove(); G3D.att=null; } return; }
+  if(!G3D.att){ G3D.att=el('div',{id:'g3dAtt',style:'position:absolute;right:8px;bottom:8px;z-index:6;max-width:60%;font:11px/1.3 Arial,sans-serif;color:#fff;text-shadow:0 0 3px #000;text-align:right;pointer-events:none'}); }
+  if(G3D.att.parentNode!==host)host.appendChild(G3D.att);
+  let a=[]; try{ a=(G3D.tiles&&G3D.tiles.getAttributions())||[]; }catch(e){}
+  const txt=a.filter(x=>x&&x.type==='string').map(x=>x.value).join(' ');
+  G3D.att.replaceChildren(el('b',{text:'Google',style:'font-size:14px;letter-spacing:.2px;margin-right:6px'}),el('span',{text:txt}),G3D.err?el('div',{text:G3D.err,style:'color:#ffd27a'}):''); }
+async function g3dAlign(){ // match the Google surface to our height field around the view target (open ground: median of 25 rays)
+  if(!G3D.on||!G3D.tiles)return; const X=G3D.lib.three, hf=syxHF(); if(!hf){ xSt&&xSt(b2('No project height field.','مفيش مناسيب للمشروع.')); return; }
+  const GY=(typeof G!=='undefined'&&G&&G.GY)||0, tg=controls.target, rc=new X.Raycaster(), d=[];
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){ const x=tg.x+i*40, z=tg.z+j*40; rc.set(new X.Vector3(x,GY+5000,z),new X.Vector3(0,-1,0)); const h=rc.intersectObject(G3D.tiles.group,true)[0]; if(h)d.push(h.point.y-(GY+hf(x,z))); }
+  if(d.length<5){ xSt&&xSt(b2('Zoom in until Google 3D has loaded, then try again.','قرّب لحد ما جوجل 3D يحمّل وجرب تاني.')); return; }
+  d.sort((a,b)=>a-b); const m=d[d.length>>1]; try{ localStorage.setItem('xto-g3d-dh',String(Math.round((g3dDh()+m)*100)/100)); }catch(e){} g3dPlace();
+  xSt&&xSt(b2('Google 3D level shifted by ','اتظبط منسوب جوجل 3D بـ ')+(-m).toFixed(2)+' m'); }
+function g3dPanel(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode; if(!host)return; let p=G3D.panel; if(p){ p.remove(); G3D.panel=null; return; }
+  const inp=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform'),style:'width:100%;box-sizing:border-box;margin:6px 0;padding:4px'});
+  const dh=el('input',{type:'number',step:'0.1',value:String(g3dDh()),style:'width:80px;margin:0 6px;padding:2px'});
+  const has=!!g3dKey(), btn=(t,f)=>el('button',{style:'margin:2px 4px 2px 0;padding:2px 8px;border-radius:8px',onclick:f},t);
+  p=G3D.panel=el('div',{style:'position:absolute;left:8px;bottom:80px;z-index:7;width:300px;max-width:calc(100% - 16px);background:rgba(20,24,30,.94);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px'},
+    el('b',{text:b2('Google 3D (live photorealistic tiles)','جوجل 3D (صور حقيقية مباشرة)')}),
+    el('div',{style:'opacity:.75;margin-top:4px',text:has?b2('A key is saved in this browser only.','فيه مفتاح محفوظ في المتصفح ده بس.'):b2('Paste your key. It stays in this browser only and is never saved in the project.','الصق المفتاح. هيفضل في المتصفح ده بس ومش هيتحفظ في المشروع.')}),
+    inp,
+    el('div',{},btn(b2('Save key','حفظ المفتاح'),()=>{ const v=inp.value.trim(); if(!v)return; try{ localStorage.setItem('xto-g3d-key',v); }catch(e){} inp.value=''; g3dPanel(); if(G3D.on)g3dStart(); }),
+      btn(b2('Delete key','مسح المفتاح'),()=>{ try{ localStorage.removeItem('xto-g3d-key'); }catch(e){} if(G3D.on)g3dStop(); g3dPanel(); })),
+    el('div',{style:'margin-top:6px'},el('span',{text:b2('Level ± m','تعديل المنسوب ± م')}),dh,
+      btn(b2('Apply','تطبيق'),()=>{ try{ localStorage.setItem('xto-g3d-dh',String(+dh.value||0)); }catch(e){} g3dPlace(); }),
+      btn(b2('Auto-align','محاذاة تلقائية'),()=>{ g3dAlign().then(()=>{ dh.value=String(g3dDh()); }); })),
+    el('div',{style:'opacity:.6;margin-top:6px',text:b2('Tip: switch "Ground" off to see Google under the project.','نصيحة: اقفل "الأرض" عشان تشوف جوجل تحت المشروع.')}));
+  host.appendChild(p); }
+{ const _sb=syxBar; syxBar=function(){ const bar=_sb.apply(this,arguments); try{ if(bar&&g3dGeo()){ const on=G3D.on;
+  bar.appendChild(el('button',{'data-syx':'g3d','aria-pressed':on?'true':'false',title:b2('Google Photorealistic 3D Tiles (live)','صور جوجل 3D الحقيقية (مباشر)'),
+    style:'border-radius:12px;padding:2px 10px;border:1px solid var(--line);cursor:pointer;background:'+(on?'#34a853':'rgba(0,0,0,.45)')+';color:#fff',
+    onclick:()=>{ if(G3D.on)g3dStop(); else g3dStart(); }},el('span',{text:b2('Google 3D','جوجل 3D')+(G3D.busy?' …':'')})));
+  bar.appendChild(el('button',{'data-syx':'g3dkey',title:b2('Google 3D key and level','مفتاح ومنسوب جوجل 3D'),style:'border-radius:12px;padding:2px 8px;border:1px solid var(--line);cursor:pointer;background:rgba(0,0,0,.45);color:#fff',onclick:g3dPanel},el('span',{text:'⚙'})));
+  } else if(!g3dGeo()&&G3D.on)g3dStop(); }catch(e){} return bar; }; }
+{ const _rs=syxReset; syxReset=function(){ if(G3D.on)g3dStop(); if(G3D.panel){ G3D.panel.remove(); G3D.panel=null; } return _rs.apply(this,arguments); }; }
 function pxLGroup(){ if(PXLY.g&&PXLY.g.parent===spG)return PXLY.g; const g=PXLY.g=new T.Group(); g.userData.sp='pxlay'; spG.add(g); return g; }
 async function pxLay(k,on){ PXLY.on[k]=!!on; if(k==='str'){ Object.values(PX.bm).forEach(m=>{ m.visible=PXLY.on.str; }); pxLBar(); return pxLCount(k); }
 pxLGroup().children.filter(o=>o.userData.pxl===k).forEach(o=>{ o.visible=PXLY.on[k]; }); if(!on){ pxLBar(); return pxLCount(k); }
