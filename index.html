@@ -152,8 +152,8 @@ try{ const r=await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider(
 catch(e){ const c=String(e&&e.code||''); ui.say(...(/popup-closed|cancelled-popup/.test(c)?['Sign-in cancelled.','اتلغى الدخول.']:/popup-blocked/.test(c)?['Allow pop-ups for this site, then press the button again.','اسمح بالنوافذ المنبثقة للموقع ده ودوس تاني.']:/unauthorized-domain|operation-not-allowed/.test(c)?['Google sign-in is not switched on for this site yet.','الدخول بجوجل لسه مش متفعّل للموقع ده.']:['Sign-in failed. Try again.','الدخول منجحش. جرّب تاني.'])); }
 finally{ ui.busy(false); } }
 async function loginFbAuto(ui){ try{ const fb=await loginFbLoad(), u=await loginFbUser(fb); if(!u||LOGIN.done)return; if(!await loginFbVisit(fb,u))return loginPaused(fb); ui.open(); }catch(e){} }
-window.TOX_BUILD={id:'20261219-233000',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-233000')}catch(e){}
-(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-233000';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
+window.TOX_BUILD={id:'20261219-234500',owner:'6868 Group',rights:'All rights reserved'};try{console.info('T.O X \u00b7 (c) 2026 6868 Group \u00b7 All rights reserved \u00b7 build 20261219-234500')}catch(e){}
+(function(){var D=document,T='\u00a9 2026 6868 Group \u00b7 T.O X \u00b7 build 20261219-234500';D.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;if(k==='f12'||(m&&!e.shiftKey&&(k==='s'||k==='u'))||(m&&(e.shiftKey||e.altKey)&&(k==='i'||k==='j'||k==='c')))e.preventDefault();},true);D.addEventListener('contextmenu',function(e){var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable],[contenteditable=true]'))return;e.preventDefault();},true);D.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();},true);function wm(){if(!D.body)return setTimeout(wm,200);var w=D.createElement('div');w.id='xWm';w.setAttribute('aria-hidden','true');w.textContent=T;w.setAttribute('style','position:fixed;left:6px;bottom:2px;z-index:2147483646;pointer-events:none;user-select:none;font:10px/1.4 system-ui,sans-serif;color:#888;opacity:.45');D.body.appendChild(w);var h=location.hostname,ok=!/^https?:$/.test(location.protocol)||/^(686877m\.github\.io|localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/\.(test|localhost)$/.test(h);if(!ok){var n=D.createElement('div');n.id='xCopyNote';n.textContent='\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u0635\u0631\u0651\u062d \u0628\u0647\u0627 \u00b7 Unauthorised copy of T.O X. '+T+'. All rights reserved.';n.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#8a1f11;color:#fff;font:13px/1.6 system-ui,sans-serif;text-align:center;padding:4px;pointer-events:none');D.body.appendChild(n);}}wm();try{console.warn('T.O X: (c) 2026 6868 Group. All rights reserved. Copying or reverse engineering this application is not allowed.')}catch(e){}})();</script>
 <div id="errbar" hidden></div>
 <script>window.addEventListener('error',function(e){if(/ResizeObserver loop/.test(String(e&&e.message||'')))return;var X=function(t){return String(t).replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'')};var b=document.getElementById('errbar');if(b){b.hidden=false;b.textContent=X('Script error: '+(e.message||e.error)+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno+')'+((e.error&&e.error.stack)?' | '+String(e.error.stack).split('\n').slice(1,4).map(function(x){return x.trim().replace(/^at /,'')}).join(' < '):''));}});</script>
 <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
@@ -2696,7 +2696,7 @@ const ico=(n,sz)=>'<svg class="xi" viewBox="0 0 24 24" width="'+(sz||34)+'" heig
 const XTO_MARK='<defs><clipPath id="xtc"><rect x="-10" y="4" width="140" height="20"/></clipPath></defs><g transform="translate(-18.65 -6) scale(1.5)"><g transform="matrix(1 0 -.78 1 18.72 0)" fill="currentColor" stroke="none"><path d="M7.1 4H25V7H7.1a1.5 1.5 0 0 1 0-3z"/><path d="M21.2 4H25V24H21.2z"/><path fill-rule="evenodd" d="M28 4H38.6V24H28ZM31.8 7V21H34.8V7Z"/><g clip-path="url(#xtc)"><path d="M41.6 2H45.4V26H41.6z"/><path d="M41.6 14H45.4L64.12 26H60.32Z"/></g></g></g><path d="M2 36.5H18M64 36.5H80M2 35.2v2.6M80 35.2v2.6" stroke-width="1" fill="none"/><text x="41" y="39.2" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="7.6" font-weight="300" letter-spacing="2.4" fill="currentColor" stroke="none">6 8 6 8</text>';
 const XTO={on:false,name:'T.O X',tag:'TECHNICAL OFFICE X',short:'T.O X',ver:'2026.11'};
 function xtoTagSvg(fill,op,y){ y=y||44.5; return '<g fill="'+fill+'" stroke="none" opacity="'+op+'" font-family="Segoe UI,Arial,sans-serif"><text x="2" y="'+y+'" textLength="78" lengthAdjust="spacing" font-size="3.4" font-weight="300">TECHNICAL OFFICE <tspan font-size="5.2" font-weight="400">X</tspan></text><text x="28" y="'+(y+5.6)+'" textLength="26" lengthAdjust="spacing" font-size="3.6" font-weight="200">6868</text></g>'; }
-XTO.build='20261219-233000';
+XTO.build='20261219-234500';
 try{ xtoIconSet(); }catch(e){}
 /* Dec 19: reload that skips the browser cache for the page and the project list, so the newest build opens. */
 function xHardReload(){ const u=location.pathname; Promise.all([fetch(u,{cache:'reload'}),fetch('projects/index.json',{cache:'reload'}),fetch('build.txt',{cache:'reload'})].map(p=>p.catch(()=>null))).then(()=>{ try{ navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update())); }catch(e){} setTimeout(()=>location.reload(),150); }); }
@@ -12524,7 +12524,93 @@ return SYXE[p]=(async()=>{ const hit=await syxIdb('get',u); if(hit){ PX.files[p]
 async function syxModel(p){ const GY=G?G.GY:0; let m=SYX.m[p]; if(!m){ if(!PX.files[p])await syxExt(p); if(!PX.files[p])return null; const gl=await pxGlb(p); m=SYX.m[p]=gl.scene; m.userData.syx=p;
 m.traverse(o=>{ if(o.isMesh&&o.material){ o.material.side=T.DoubleSide; o.matrixAutoUpdate=false; o.updateMatrix(); syxMat(o); } }); }
 m.position.y=GY; const g=syxGroup(); if(m.parent!==g)g.add(m); return m; }
-function syxItem(it,on){ SYX.on[it.id]=!!on; (it.groups||[]).forEach(k=>{ SP.mnet[k]=on?1:0; }); (it.nets||[]).forEach(k=>{ SP.nets[k]=!!on; });
+/* buildings_v2 tile loader for T.O X (three.js r128+). Not wired into the viewer: the merge owner inserts it and passes the viewer's own GLB loader.
+ * Tiles are meshopt-compressed (EXT_meshopt_compression + KHR_mesh_quantization + KHR_texture_transform), so the viewer's GLTFLoader needs
+ * setMeshoptDecoder(MeshoptDecoder) before loadGlb is called.
+ *
+ *   const bv2 = createBV2({ THREE, scene, camera, base: 'projects/rr/bv2/', loadGlb: url => viewerLoadGlbGz(url),   // -> Promise<gltf>
+ *                           getFocus: () => controls.target,      // optional, default camera position
+ *                           onLoad: obj => syxApplyLook(obj) });   // optional (shadows, fog, look)
+ *   bv2.setVisible(true);  // when the system switch is on
+ *   bv2.update();          // every frame (cheap: it only acts when the view moved or every 0.5 s)
+ *
+ * Near LOD: 1 km tiles, full detail, chosen nearest first within nearRadius and a triangle budget.
+ * Far LOD: 4 km blocks, one node per 1 km tile (plain blocks, no sheds); a tile's far node hides while its near tile is shown.
+ */
+function createBV2(o) {
+  const THREE = o.THREE, base = o.base || '', loadGlb = o.loadGlb;
+  const nearR = o.nearRadius || 1100, farR = o.farRadius || 7000, budget = o.triBudget || 650000, maxLoads = o.maxLoads || 2;
+  const group = new THREE.Group(); group.name = 'buildings_v2'; group.visible = false; o.scene.add(group);
+  let idx = null, on = false, busy = 0, last = { x: 1e9, y: 1e9, z: 1e9, t: 0 };
+  const near = new Map(), far = new Map();   // id -> {state:'loading'|'ready', obj}
+  const farNode = new Map();                  // tile id -> far node object
+  fetch(base + 'bv2_index.json').then(r => r.json()).then(j => { idx = j; last.t = 0; });
+
+  function dist(box, p) {
+    const dx = Math.max(box[0] - p.x, 0, p.x - box[2]), dz = Math.max(box[1] - p.z, 0, p.z - box[3]);
+    return Math.hypot(dx, dz, Math.max(0, p.y - 60) * 0.8);   // looking from high up counts as further away
+  }
+  function dispose(obj) {
+    obj.traverse(m => {
+      if (!m.isMesh) return; m.geometry.dispose();
+      (Array.isArray(m.material) ? m.material : [m.material]).forEach(mt => { if (mt.map) mt.map.dispose(); mt.dispose(); });
+    });
+  }
+  function load(map, id, file, after) {
+    map.set(id, { state: 'loading' }); busy++;
+    loadGlb(base + file).then(g => {
+      busy--; const e = map.get(id); const obj = g.scene || g;
+      if (!e) { dispose(obj); return; }                       // dropped while loading
+      obj.name = id; if (o.onLoad) o.onLoad(obj); group.add(obj); e.state = 'ready'; e.obj = obj; if (after) after(obj); last.t = 0;   // next update continues the queue
+    }).catch(err => { busy--; map.delete(id); console.warn('bv2', id, err); });
+  }
+  function drop(map, id) {
+    const e = map.get(id); if (!e) return; map.delete(id);
+    if (e.obj) { group.remove(e.obj); dispose(e.obj); }
+  }
+  function syncFar() {
+    farNode.forEach((n, tid) => { const e = near.get(tid); n.visible = !(e && e.state === 'ready'); });
+  }
+  function update() {
+    if (!on || !idx) return;
+    const p = o.getFocus ? o.getFocus() : o.camera.position, c = o.camera.position, now = performance.now();
+    const f = { x: p.x, y: c.y, z: p.z };
+    if (Math.hypot(f.x - last.x, f.z - last.z, f.y - last.y) < 40 && now - last.t < 500 && busy === 0) return;
+    last = { x: f.x, y: f.y, z: f.z, t: now };
+    // near tiles: nearest first, within radius and triangle budget
+    const want = new Set(); let tris = 0;
+    idx.tiles.map(t => [dist(t.box_xz, f), t]).filter(a => a[0] < nearR).sort((a, b) => a[0] - b[0])
+      .forEach(([d, t]) => { if (tris + t.tris <= budget || want.size === 0) { want.add(t.id); tris += t.tris; } });
+    for (const t of idx.tiles) {
+      if (want.has(t.id)) { if (!near.has(t.id) && busy < maxLoads) load(near, t.id, t.file, syncFar); }
+      else if (near.has(t.id) && dist(t.box_xz, f) > nearR * 1.25) drop(near, t.id);
+    }
+    // far blocks
+    for (const b of idx.far) {
+      const d = dist(b.box_xz, f);
+      if (d < farR && !far.has(b.id) && busy < maxLoads)
+        load(far, b.id, b.file, obj => { obj.traverse(n => { if (/^bv2_t\d+_\d+$/.test(n.name) && n !== obj) farNode.set(n.name, n); }); syncFar(); });
+      else if (d > farR * 1.3 && far.has(b.id)) { const e = far.get(b.id); if (e.obj) e.obj.traverse(n => farNode.delete(n.name)); drop(far, b.id); }
+    }
+    syncFar();
+  }
+  return {
+    group, update,
+    setVisible(v) { on = !!v; group.visible = on; if (on) last.t = 0; },
+    stats() { let n = 0; near.forEach(e => e.state === 'ready' && n++); return { near: n, far: far.size, loading: busy }; },
+    dispose() { [...near.keys()].forEach(k => drop(near, k)); [...far.keys()].forEach(k => drop(far, k)); o.scene.remove(group); }
+  };
+}
+if (typeof window !== 'undefined') window.createBV2 = createBV2;
+
+/* Dec 20 rev 18: New Capital buildings v2 (tiles near the camera, far blocks further out), from tox-import/surroundings/buildings_v2. */
+async function syxGlbUrl(u){ let b=await syxIdb('get',u); if(!b){ const r=await fetch(u); if(!r.ok)throw new Error('download '+u+' '+r.status); let blob=await r.blob(); const hd=new Uint8Array(await blob.slice(0,2).arrayBuffer()); if(hd[0]===0x1f&&hd[1]===0x8b)blob=await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).blob(); b=new Uint8Array(await blob.arrayBuffer()); syxIdb('put',u,b); }
+ if(!T.GLTFLoader)await HXA.js('GLTFLoader.js'); const ld=new T.GLTFLoader(); if(ld.setMeshoptDecoder)ld.setMeshoptDecoder(await pxMeshopt()); return new Promise((ok,no)=>ld.parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.length),'',ok,no)); }
+function syxBv2(it,on){ try{ if(!SYX.bv2){ if(!on)return; const g=syxGroup(); SYX.bv2=createBV2({THREE:T,scene:g,camera,base:it.bv2,loadGlb:syxGlbUrl,getFocus:()=>g.worldToLocal(controls.target.clone()),onLoad:obj=>obj.traverse(o=>{ if(o.isMesh&&o.material){ o.material.side=T.DoubleSide; o.matrixAutoUpdate=false; o.updateMatrix(); syxMat(o); } })});
+  SYX.bv2.group.position.y=G?G.GY:0; SYX.bv2T=setInterval(()=>{ try{ if(SYX.bv2&&PX.cur)SYX.bv2.update(); }catch(e){} },300); }
+ SYX.bv2.setVisible(!!on); const host=renderer&&renderer.domElement&&renderer.domElement.parentNode; let a=SYX.bv2A; if(!a&&host){ a=SYX.bv2A=el('div',{style:'position:absolute;right:8px;bottom:6px;z-index:5;font-size:10px;color:#333;background:rgba(255,255,255,.7);padding:1px 6px;border-radius:6px;pointer-events:none'}); }
+ if(a){ a.textContent=it.attr||''; if(host&&a.parentNode!==host)host.appendChild(a); a.style.display=on?'block':'none'; } }catch(e){ console.warn('bv2',e); } }
+function syxItem(it,on){ SYX.on[it.id]=!!on; if(it.bv2)syxBv2(it,on); (it.groups||[]).forEach(k=>{ SP.mnet[k]=on?1:0; }); (it.nets||[]).forEach(k=>{ SP.nets[k]=!!on; });
 const ps=it.models||[]; ps.forEach(p=>{ const m=SYX.m[p]; if(m)m.visible=!!on&&!syxHid(p); });
 const XM=SYX.meta, own=p=>((XM&&XM.items)||[]).find(x=>(x.models||[]).includes(p)), hl=[];
 (it.hides||[]).forEach(p=>{ const o=own(p), m=SYX.m[p]; if(!o)return; if(m)m.visible=!!SYX.on[o.id]&&!syxHid(p); else if(!on&&SYX.on[o.id])hl.push([o,p]); });
@@ -12551,7 +12637,7 @@ function syxSmall(){ try{ return Math.min(innerWidth,(screen&&screen.width)||inn
 function syxFly(it){ try{ if(!it||!it.fly||!SYX.on[it.id])return; const bb=new T.Box3(); (it.models||[]).forEach(p=>{ const m=SYX.m[p]; if(m&&m.visible)bb.expandByObject(m); }); if(!bb.isEmpty())frameBox(bb,0.9); }catch(e){} }
 function syxFs(on){ const v=document.getElementById('view'); if(!v)return; on=!!on; if(on&&!SYX.fs){ SYX.fsHome=[v.parentNode,v.nextSibling]; document.body.appendChild(v); } else if(!on&&SYX.fs&&SYX.fsHome){ const h=SYX.fsHome; try{ h[0].insertBefore(v,h[1]&&h[1].parentNode===h[0]?h[1]:null); }catch(e){ h[0].appendChild(v); } SYX.fsHome=null; } SYX.fs=on; v.classList.toggle('xfs',on); syxBar(); try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
 function syxPct(it){ if((it.models||[]).length>4){ const ms=it.models.filter(p=>!syxHid(p)&&syxWant(p)); return ms.filter(p=>SYX.m[p]).length+'/'+ms.length; } const P=SYX.prog||{}; const v=(it.models||[]).map(p=>P[p]).filter(x=>x!==undefined); return v.length?v.map(x=>typeof x==='number'?x+'%':x).join(' '):'…'; }
-function syxReset(){ if(SYX.nabs0!==undefined){ SP.nabs=SYX.nabs0; SYX.nabs0=undefined; }  Object.values(SYX.m).forEach(m=>{ if(m.parent)m.parent.remove(m); }); SYX.m={}; SYX.on={}; SYX.busy={}; SYX.hf=null; SYX.g=null; SYX.meta=syxMeta(); }
+function syxReset(){ try{ if(SYX.bv2){ clearInterval(SYX.bv2T); SYX.bv2.dispose(); SYX.bv2=null; } if(SYX.bv2A){ SYX.bv2A.remove(); SYX.bv2A=null; } }catch(e){} if(SYX.nabs0!==undefined){ SP.nabs=SYX.nabs0; SYX.nabs0=undefined; }  Object.values(SYX.m).forEach(m=>{ if(m.parent)m.parent.remove(m); }); SYX.m={}; SYX.on={}; SYX.busy={}; SYX.hf=null; SYX.g=null; SYX.meta=syxMeta(); }
 { const _sb=spBuild; spBuild=function(){ const r=_sb.apply(this,arguments); try{ if(SYX.meta&&PX.cur){ syxDrape(); const g=syxGroup(); Object.values(SYX.m).forEach(m=>{ m.position.y=G?G.GY:0; if(m.parent!==g)g.add(m); }); } }catch(e){ console.warn('syx build',e); } return r; }; }
 { const _po=pxOpen; pxOpen=async function(){ const r=await _po.apply(this,arguments); try{ syxReset(); if(SYX.meta){ SYX.nabs0=SP.nabs; SP.nabs=true; spBuild(); SYX.boot=1; setTimeout(()=>{ SYX.boot=0; },4000); SYX.meta.items.forEach(it=>{ if(!it.none)SYX.on[it.id]=it.on!==false; }); SYX.meta.items.forEach(it=>{ if(!it.none)syxItem(it,it.on!==false); }); } syxBar(); if(SYX.meta&&syxSmall()){ SYX.barOpen=false; syxFs(true); } try{ if(SYX.meta&&!SYX.nearH){ SYX.nearH=1; controls.addEventListener('change',()=>{ clearTimeout(SYX.nearT); SYX.nearT=setTimeout(syxNear,700); }); } }catch(e){} }catch(e){ console.warn('syx open',e); } return r; }; }
 { const _pc=pxClose; pxClose=function(){ const r=_pc.apply(this,arguments); try{ syxReset(); syxBar(); }catch(e){} return r; }; }
@@ -12635,7 +12721,7 @@ const id=u.ids[lo]; for(const it of its){ const j=syxPickOf(it.pick); const d=j&
 /* Rev 5 (Dec 18 2026): landscape look for site projects whose systems.json says look:'landscape'. Detail textures keep their
    authored values (linear), soft ground shadows draw over the beds without fighting them, and the lights read like daylight
    (warm sun, blue sky fill, sand-coloured ground bounce, filmic tone). Everything is put back when the project closes. */
-function syxMat(o){ const t=o.material; if(t.map){ t.map.encoding=T.LinearEncoding; try{ t.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); }catch(e){} t.map.needsUpdate=true; }
+function syxMat(o){ const t=o.material; if(o.userData&&o.userData.kind==='surround_ground'&&t&&t.map){ t.map=null; if(t.color)t.color.setHex(0xddd3c0); t.needsUpdate=true; } /* Dec 20 rev 18: plain model ground around the project, no photo (Saud Dec 19 11:04 PM) */ if(t.map){ t.map.encoding=T.LinearEncoding; try{ t.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); }catch(e){} t.map.needsUpdate=true; }
 if(o.userData&&o.userData.noShadow&&t.transparent){ t.depthWrite=false; t.polygonOffset=true; t.polygonOffsetFactor=-2; t.polygonOffsetUnits=-2; o.renderOrder=2; } t.needsUpdate=true; }
 function syxLook(on){ const R=renderer; if(!R)return; let hemi=null; scene.traverse(l=>{ if(l.isHemisphereLight&&!hemi)hemi=l; });
 if(on){ if(SYX.look0)return; SYX.look0={hi:hemi?[hemi,hemi.intensity,hemi.color.getHex(),hemi.groundColor.getHex()]:null,si:sun.intensity,sc:sun.color.getHex(),sp:sun.position.clone(),ri:rim.intensity,tm:R.toneMapping,ex:R.toneMappingExposure,bg:scene.background};
