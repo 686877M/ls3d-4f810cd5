@@ -10,10 +10,10 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 23,
+      "rev": 24,
       "file": "regional_ring_road.toxp",
       "note": "Regional Ring Road landscape in 3D: continuous dual-carriageway OpenDRIVE ring with IN02, IN04, IN05, IN06 and IN08, sourced terrain/buildings, drainage, planting, irrigation and surroundings, per-system loading, and an off-by-default IN05 detailed trial system.",
-      "qa": "projects/rr/rr_revision_19.md"
+      "qa": "projects/rr/rr_revision_24.md"
     },
     {
       "name": "Sewage Lift Station",
