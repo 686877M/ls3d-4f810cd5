@@ -12680,7 +12680,7 @@ if(syxSmall()){ const bs='border-radius:12px;padding:6px 14px;border:1px solid v
  lb.style.cssText=bs+(SYX.barOpen?'#1e88e5':'rgba(0,0,0,.6)'); const lt=b2('☰ Layers','☰ الطبقات')+' ('+nOn+')'+(anyBusy?b2(' · loading…',' · بيحمّل…'):''); if(lb.firstChild.textContent!==lt)lb.firstChild.textContent=lt;
  bar.style.maxHeight='46vh'; bar.style.overflowY='auto'; bar.style.bottom='calc(44px + env(safe-area-inset-bottom, 0px))'; kids=[fb,lb].concat(SYX.barOpen?items:[]); }
 const cur=[...bar.children]; if(cur.length!==kids.length||cur.some((c,i)=>c!==kids[i]))bar.replaceChildren(...kids);
-syxFsTop(host); syxMenuRender(); return bar; }
+if(SYX.fsTop)SYX.fsTop.style.display='none'; syxMenuRender(); return bar; }
 function syxFsTop(host){ let x=SYX.fsTop; if(!SYX.fs){ if(x)x.style.display='none'; return; }
  if(!x){ x=SYX.fsTop=el('button',{'data-syxfstop':'1','aria-label':'Exit full screen',style:'position:absolute;top:calc(58px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);z-index:30;white-space:nowrap;min-height:44px;padding:8px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.72);color:#fff;font-size:16px;font-weight:600;touch-action:manipulation;pointer-events:auto'},el('span',{text:b2('✕ Exit','✕ خروج')}));
   const go=e=>{ e.preventDefault(); e.stopPropagation(); syxFs(false); }; x.addEventListener('click',go); x.addEventListener('pointerup',go); }
