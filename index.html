@@ -24,6 +24,24 @@ h1{font-size:20px;margin:0;letter-spacing:-.01em;text-wrap:balance}
 #view.xfs{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:9000!important;margin:0!important}
 #tools{position:absolute;inset-block-start:10px;inset-inline-end:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
 #tools button{width:38px;height:38px;padding:0;font-weight:600;font-size:15px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(4px)}
+#pxSys{display:none!important}
+#syxMenu{position:absolute;inset-inline-end:max(8px,env(safe-area-inset-right,0px));inset-block-end:calc(8px + env(safe-area-inset-bottom,0px));z-index:8;direction:inherit;touch-action:manipulation}
+#syxMenu .syxMenuButton{width:50px;height:50px;border-radius:50%;padding:0;border:1px solid rgba(255,255,255,.35);background:rgba(16,24,32,.9);color:#fff;box-shadow:0 5px 18px rgba(0,0,0,.32);font-size:21px;line-height:1}
+#syxMenu .syxMenuButton[aria-expanded="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#syxMenu .syxMenuPopup{position:absolute;inset-inline-end:0;inset-block-end:58px;width:min(330px,calc(100vw - 20px));max-height:min(72vh,560px);overflow:auto;padding:10px;background:color-mix(in srgb,var(--panel) 96%,transparent);color:var(--fg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
+#syxMenu .syxMenuTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-weight:700}
+#syxMenu .syxMenuSection{padding:7px 0;border-top:1px solid var(--line)}
+#syxMenu .syxMenuSection:first-child{border-top:0;padding-top:0}
+#syxMenu .syxMenuRow{display:flex;align-items:center;gap:8px;min-height:42px;padding:4px 6px;border-radius:9px;cursor:pointer;touch-action:manipulation}
+#syxMenu .syxMenuRow:hover{background:var(--panel2)}
+#syxMenu .syxMenuRow input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+#syxMenu .syxMenuRow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#syxMenu .syxMenuActions{display:flex;gap:6px;flex-wrap:wrap}
+#syxMenu .syxMenuActions button,#syxMenu .syxMenuKey button{min-height:40px;padding:7px 10px;touch-action:manipulation}
+#syxMenu .syxMenuKey{display:flex;gap:6px;align-items:center;margin-top:7px}
+#syxMenu .syxMenuKey input{min-width:0;flex:1;height:40px}
+#syxMenu .syxMenuStatus{font-size:12px;color:var(--muted);margin-top:5px;min-height:1.3em}
+@media(max-width:420px){#syxMenu .syxMenuPopup{width:min(330px,calc(100vw - 12px));max-height:68vh;padding:8px}#syxMenu .syxMenuButton{width:48px;height:48px}}
 #badge{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--hot);color:#fff;border-radius:999px;padding:2px 11px;font-size:12px;display:none;z-index:2}
 #cap{position:absolute;inset-inline:10px;inset-block-end:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;z-index:2;max-height:34%;overflow:auto}
 #cap b{color:var(--accent)}
@@ -12489,7 +12507,7 @@ return el('button',{'data-pxlay':k,'aria-pressed':on?'true':'false',disabled:non
 style:'border-radius:12px;padding:2px 10px;border:1px solid var(--line);cursor:'+(none?'default':'pointer')+';background:'+(on?'#1e88e5':'rgba(0,0,0,.45)')+';color:#fff;opacity:'+(none?.45:1),onclick:()=>pxLay(k,!PXLY.on[k]).catch(e=>xSt(String(e.message||e)))},
 el('span',{text:b2(PXLK[k][0],PXLK[k][1])+(none?b2(' · none in data',' · مفيش'):busy?' …':'')})); })); return bar; }
 /* SYX: per-system filters + 3D models for site projects (tox.systems/1, models/systems.json). Added Dec 17 2026 for الدائري الإقليمي. */
-const SYX={on:{},bar:null,g:null,meta:null,busy:{},hf:null,m:{}};
+const SYX={on:{},bar:null,g:null,meta:null,busy:{},hf:null,m:{},menu:null,menuOpen:false,menuBound:false};
 function syxMeta(){ const f=PX.files&&PX.files['models/systems.json']; if(!f)return null; try{ const j=JSON.parse(new TextDecoder().decode(f)); return j&&j.schema==='tox.systems/1'&&Array.isArray(j.items)?j:null; }catch(e){ console.warn('syx meta',e); return null; } }
 function syxHF(){ const M=SYX.meta, h=M&&M.height, f=h&&PX.files[h.path]; if(!f)return null; if(SYX.hf&&SYX.hf.src===f)return SYX.hf;
 const A=new Uint16Array(f.buffer.slice(f.byteOffset,f.byteOffset+f.length)), nx=h.nx, nz=h.nz;
@@ -12622,6 +12640,31 @@ const q=ld.slice(), run=()=>{ const a=q.shift(); if(!a)return Promise.resolve();
 return Promise.all([run(),run(),run(),run()]).then(()=>{ if(on&&!SYX.boot)syxFly(it); }).catch(e=>{ console.warn('syx model',e); xSt(String(e.message||e)); }).finally(()=>{ ld.forEach(x=>{ SYX.busy[x[0].id]=false; }); syxBar(); }); }
 function syxHid(p){ const M=SYX.meta; return !!(M&&(M.items||[]).some(h=>SYX.on[h.id]&&(h.hides||[]).includes(p))); }
 function syxBtn(k,mk){ SYX.btn=SYX.btn||{}; return SYX.btn[k]||(SYX.btn[k]=mk()); }
+function syxMenuClose(){ const M=SYX.menu; if(!M)return; SYX.menuOpen=false; M.popup.hidden=true; M.button.setAttribute('aria-expanded','false'); if(SYX.menuBound){ document.removeEventListener('pointerdown',SYX.menuOut,true); document.removeEventListener('keydown',SYX.menuKey,true); SYX.menuBound=false; } }
+function syxMenuToggle(){ if(!SYX.menu)return; if(SYX.menuOpen){ syxMenuClose(); return; } SYX.menuOpen=true; SYX.menu.popup.hidden=false; SYX.menu.button.setAttribute('aria-expanded','true'); SYX.menuOut=e=>{ if(SYX.menu&&!SYX.menu.wrap.contains(e.target))syxMenuClose(); }; SYX.menuKey=e=>{ if(e.key==='Escape')syxMenuClose(); }; document.addEventListener('pointerdown',SYX.menuOut,true); document.addEventListener('keydown',SYX.menuKey,true); }
+function syxMenuRender(){
+ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode, M=SYX.meta;
+ if(!PX.cur||!M||!host){ if(SYX.menu){ syxMenuClose(); SYX.menu.wrap.remove(); SYX.menu=null; } return null; }
+ let Q=SYX.menu;
+ if(!Q){
+  const wrap=el('div',{id:'syxMenu'}), button=el('button',{class:'syxMenuButton',type:'button','aria-label':b2('Viewer controls','تحكم العارض'),'aria-expanded':'false',title:b2('Viewer controls','تحكم العارض'),onclick:syxMenuToggle},'☰'), popup=el('div',{class:'syxMenuPopup',role:'dialog','aria-label':b2('Viewer controls','تحكم العارض'),hidden:''});
+  wrap.append(button,popup); Q=SYX.menu={wrap,button,popup};
+ }
+ if(Q.wrap.parentNode!==host)host.appendChild(Q.wrap);
+ const title=el('div',{class:'syxMenuTitle'},el('span',{text:b2('Viewer controls','تحكم العارض')}),el('button',{type:'button','aria-label':b2('Close','إغلاق'),title:b2('Close','إغلاق'),text:'×',onclick:syxMenuClose}));
+ const layers=el('div',{class:'syxMenuSection'},el('div',{class:'syxMenuTitle',text:b2('Layers','الطبقات')}));
+ (M.items||[]).forEach(it=>{ const cb=el('input',{type:'checkbox'}); cb.checked=!!SYX.on[it.id]&&!it.none; cb.disabled=!!it.none; cb.onchange=()=>{ if(!it.none)syxItem(it,cb.checked); syxMenuRender(); }; layers.append(el('label',{class:'syxMenuRow',title:it.none?b2('Not available in this project','غير موجود في المشروع'):b2(it.en,it.ar)},cb,el('span',{text:b2(it.en,it.ar)+(it.none?b2(' · unavailable',' · غير متاح'):SYX.busy[it.id]?' …':'')}))); });
+ const fsButton=el('button',{type:'button',text:SYX.fs?b2('Exit full screen','الخروج من الشاشة الكاملة'):b2('Full screen','ملء الشاشة'),onclick:()=>{ syxFs(!SYX.fs); syxMenuRender(); }});
+ const view=el('div',{class:'syxMenuSection'},el('div',{class:'syxMenuTitle',text:b2('View','المنظر')}),el('div',{class:'syxMenuActions'},fsButton,
+  el('button',{type:'button',text:b2('Reset view','إرجاع المنظر'),onclick:()=>{ try{ spZoom(false); }catch(e){} syxMenuClose(); }}) ));
+ const g3=el('div',{class:'syxMenuSection'}), gtitle=el('div',{class:'syxMenuTitle',text:b2('Google 3D','جوجل 3D')}), toggle=el('input',{type:'checkbox'}); toggle.checked=!!G3D.on; toggle.onchange=()=>{ if(toggle.checked){ if(g3dKey())g3dStart(); else { toggle.checked=false; status.textContent=b2('Save a Google Maps key first.','احفظ مفتاح Google Maps الأول.'); } } else g3dStop(); syxMenuRender(); };
+ g3.append(gtitle);
+ g3.append(el('label',{class:'syxMenuRow'},toggle,el('span',{text:b2('Google 3D tiles','صور Google 3D')})));
+ const key=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform')});
+ const status=el('div',{class:'syxMenuStatus',text:G3D.err||(G3D.on?b2('On','شغال'):b2('Off','مقفول'))});
+ g3.append(el('div',{class:'syxMenuKey'},key,el('button',{type:'button',text:b2('Save','حفظ'),onclick:()=>{ const v=key.value.trim(); if(!v)return; try{ localStorage.setItem('xto-g3d-key',v); }catch(e){} key.value=''; status.textContent=b2('Key saved in this browser.','المفتاح اتحفظ في المتصفح ده.'); if(toggle.checked)g3dStart(); syxMenuRender(); }})),status);
+ Q.popup.replaceChildren(title,layers,view,g3); return Q;
+}
 /* Dec 20 rev 19: the buttons are made once and only their text and colour change, so a tap is never lost while models load (the bar used to be rebuilt on every download step). */
 function syxBar(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode, M=SYX.meta; let bar=SYX.bar; if(!PX.cur||!M||!host){ if(bar)bar.remove(); SYX.bar=null; if(SYX.fs){ syxFs(false); } if(SYX.fsTop)SYX.fsTop.style.display='none'; return null; }
 if(!bar)bar=SYX.bar=el('div',{id:'pxSys',style:'position:absolute;left:8px;bottom:44px;z-index:5;display:flex;gap:4px;flex-wrap:wrap;font-size:12px;max-width:calc(100% - 16px)'});
@@ -12637,7 +12680,7 @@ if(syxSmall()){ const bs='border-radius:12px;padding:6px 14px;border:1px solid v
  lb.style.cssText=bs+(SYX.barOpen?'#1e88e5':'rgba(0,0,0,.6)'); const lt=b2('☰ Layers','☰ الطبقات')+' ('+nOn+')'+(anyBusy?b2(' · loading…',' · بيحمّل…'):''); if(lb.firstChild.textContent!==lt)lb.firstChild.textContent=lt;
  bar.style.maxHeight='46vh'; bar.style.overflowY='auto'; bar.style.bottom='calc(44px + env(safe-area-inset-bottom, 0px))'; kids=[fb,lb].concat(SYX.barOpen?items:[]); }
 const cur=[...bar.children]; if(cur.length!==kids.length||cur.some((c,i)=>c!==kids[i]))bar.replaceChildren(...kids);
-syxFsTop(host); return bar; }
+syxFsTop(host); syxMenuRender(); return bar; }
 function syxFsTop(host){ let x=SYX.fsTop; if(!SYX.fs){ if(x)x.style.display='none'; return; }
  if(!x){ x=SYX.fsTop=el('button',{'data-syxfstop':'1','aria-label':'Exit full screen',style:'position:absolute;top:calc(58px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);z-index:30;white-space:nowrap;min-height:44px;padding:8px 20px;border-radius:22px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.72);color:#fff;font-size:16px;font-weight:600;touch-action:manipulation;pointer-events:auto'},el('span',{text:b2('✕ Exit','✕ خروج')}));
   const go=e=>{ e.preventDefault(); e.stopPropagation(); syxFs(false); }; x.addEventListener('click',go); x.addEventListener('pointerup',go); }
