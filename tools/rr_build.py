@@ -3,8 +3,18 @@
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 
 from tools.rr_section import build_section_b
+
+
+@dataclass(frozen=True)
+class CleanoutParameters:
+    """Owner instruction; horizontal drainage remains untouched."""
+    riser_od_m: float = .160
+    cap_radius_m: float = .085
+    cap_tag: str = "typical"
+    source: str = "160 mm: owner; CB504 typical detail says 110 mm"
 
 
 def _length(points):

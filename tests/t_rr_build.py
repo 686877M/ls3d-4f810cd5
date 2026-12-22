@@ -1,9 +1,14 @@
 import unittest
 
-from tools.rr_build import build_segment
+from tools.rr_build import CleanoutParameters, build_segment
 
 
 class RingBuildTests(unittest.TestCase):
+    def test_owner_cleanout_parameter_uses_160mm_riser_and_typical_cap(self):
+        p = CleanoutParameters()
+        self.assertEqual(p.riser_od_m, .160)
+        self.assertEqual(p.cap_radius_m, .085)
+        self.assertEqual(p.cap_tag, "typical")
     def test_inner_curve_has_no_reversed_or_overlapping_faces(self):
         left = [(0, 0, 0), (10, 0, 0), (18, 4, 0), (20, 12, 0), (18, 20, 0)]
         right = [(0, -12, 0), (10, -12, 0), (22, -8, 0), (32, 2, 0), (34, 16, 0)]
