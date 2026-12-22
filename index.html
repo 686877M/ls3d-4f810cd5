@@ -12490,12 +12490,7 @@ const PXLBOTH=k=>k==='stb';
 const pxLSrc=k=>k==='rft'?'rft':k==='str'?'glb':k==='ele'||k==='rt'?'ele':k;
 const pxLTG=(b,k)=>k==='str'?null:pxTG(b,k==='rft'?'rft':k==='rt'||k==='ele'?'ele':k);
 function pxLHas(k){ return PX.bldgs.some(b=>k==='str'?b.glb&&PX.files[b.glb]:pxLTG(b,k)||b.ifc&&b.ifc[pxLSrc(k)]&&PX.files[b.ifc[pxLSrc(k)]]); }
-function pxLBar(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode; if(PXLY.bar){ PXLY.bar.remove(); PXLY.bar=null; } if(!PX.cur||!PX.bldgs.length||!host){ PXLY.btns=[]; if(typeof vuiPaint==='function')vuiPaint(); return null; }
-PXLY.btns=Object.keys(PXLK).map(k=>{ const has=pxLHas(k), none=!has||PXLY.st[k]==='none', busy=PXLY.busy[k], on=PXLY.on[k]&&!none;
-return el('button',{'data-pxlay':k,'aria-pressed':on?'true':'false',disabled:none?'':null,title:none?b2('none in data','مفيش في البيانات'):busy?b2('loading…','بيحمّل…'):PXLK[k][0],
-style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:'+(none?'default':'pointer')+';background:'+(on?'#1e88e5':'rgba(0,0,0,.45)')+';color:#fff;opacity:'+(none?.45:1),onclick:e=>{ e.stopPropagation(); pxLay(k,!PXLY.on[k]).catch(err=>xSt(String(err.message||err))); }},
-el('span',{text:b2(PXLK[k][0],PXLK[k][1])+(none?b2(' · none in data',' · مفيش'):busy?' …':'')})); });
-if(typeof vuiPaint==='function')vuiPaint(); return null; }
+function pxLBar(){ if(PXLY.bar){ PXLY.bar.remove(); PXLY.bar=null; } PXLY.btns=[]; if(typeof vuiPaint==='function')vuiPaint(); return null; }
 /* SYX: per-system filters + 3D models for site projects (tox.systems/1, models/systems.json). Added Dec 17 2026 for الدائري الإقليمي. */
 const SYX={on:{},bar:null,g:null,meta:null,busy:{},hf:null,m:{}};
 function syxMeta(){ const f=PX.files&&PX.files['models/systems.json']; if(!f)return null; try{ const j=JSON.parse(new TextDecoder().decode(f)); return j&&j.schema==='tox.systems/1'&&Array.isArray(j.items)?j:null; }catch(e){ console.warn('syx meta',e); return null; } }
@@ -12630,39 +12625,119 @@ const q=ld.slice(), run=()=>{ const a=q.shift(); if(!a)return Promise.resolve();
 return Promise.all([run(),run(),run(),run()]).then(()=>{ if(on&&!SYX.boot)syxFly(it); }).catch(e=>{ console.warn('syx model',e); xSt(String(e.message||e)); }).finally(()=>{ ld.forEach(x=>{ SYX.busy[x[0].id]=false; }); syxBar(); }); }
 function syxHid(p){ const M=SYX.meta; return !!(M&&(M.items||[]).some(h=>SYX.on[h.id]&&(h.hides||[]).includes(p))); }
 function syxBtn(k,mk){ SYX.btn=SYX.btn||{}; return SYX.btn[k]||(SYX.btn[k]=mk()); }
-/* Dec 20 rev 19: the buttons are made once and only their text and colour change, so a tap is never lost while models load (the bar used to be rebuilt on every download step). */
-const VUI={open:false,focus:'',root:null};
-function vuiCss(){ if(document.getElementById('vuiCss'))return; const s=document.createElement('style'); s.id='vuiCss'; s.textContent='#pxSys,#pxLay,#pxSysOpt,[data-syxfstop]{display:none!important}#vui{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:6px;width:max-content;max-width:min(240px,72%);pointer-events:auto;direction:ltr}#vuiPop{direction:rtl;text-align:right}#vuiBtn{min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:rgba(0,0,0,.72);color:#fff;font:600 13px/1 Arial,Tahoma,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px rgba(0,0,0,.35)}#vui.open #vuiBtn{background:#1e88e5;border-color:#1e88e5}#vuiPop{display:none;width:min(260px,100%);overflow:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#vui.open #vuiPop{display:block}#vuiPop h4{margin:8px 2px 4px;font-size:11px;opacity:.72;font-weight:700}#vuiPop h4:first-child{margin-top:0}#vuiPop .vuirows{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#vuiPop button{min-height:36px;touch-action:manipulation}#vuiPop input{max-width:100%;box-sizing:border-box;margin:4px 0;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:inherit}#vuiPop .hint{font-size:11px;opacity:.78;margin:2px 0 4px;line-height:1.35}@media (max-width:760px),(pointer:coarse){#vuiPop button{min-height:44px}}'; document.head.appendChild(s); }
+/* Layers sit in one bottom-right panel. The list is built once per set of layers; model loads only refresh checkbox state, so a tap is never dropped. */
+const VUI={open:false,focus:'',root:null,sig:'',q:'',rows:[],groups:{},keepOpen:{},fs:null,g3ui:null};
+const VUI_DISC=[['roads','Roads','الطرق'],['bridges','Bridges','الجسور'],['mono','Monorail','المونوريل'],['drain','Drainage','الصرف'],['irr','Irrigation','الري'],['plant','Planting','الزراعة'],['bldg','Buildings','المباني'],['terrain','Terrain','التضاريس'],['surr','Surroundings','المحيط']];
+function vuiDisc(id,en,ar){ const s=((id||'')+' '+(en||'')+' '+(ar||'')).toLowerCase();
+ if(/mono|monorail|مونوريل|قطار/.test(s))return 'mono';
+ if(/bridge|جسر|كوبري|كبري/.test(s))return 'bridges';
+ if(id==='irrigation'||/irrig|الري/.test(s))return 'irr';
+ if(id==='drainage'||id==='plb'||/drain|sewer|صرف/.test(s))return 'drain';
+ if(id==='planting'||/plant|زرع|شجر/.test(s))return 'plant';
+ if(id==='surroundings'||/surround|المحيط/.test(s))return 'surr';
+ if(/^(ground|sat|grading|contours|master)$/.test(id)||/satellite|قمر|grading|تشكيل|contour|كنتور|master|ماستر/.test(s))return 'terrain';
+ if(/^(gov|bv2|str|rft|arc|ele|elp|hvac|rt|stb)$/.test(id)||/building|مبان|capital|عاصمة/.test(s))return 'bldg';
+ if(/road|طريق|odr|ramp|رامب|interchange|تقاطع|curb|حافة/.test(s))return 'roads';
+ return 'terrain'; }
+function vuiCss(){ if(document.getElementById('vuiCss'))return; const s=document.createElement('style'); s.id='vuiCss'; s.textContent=[
+'#pxSys,#pxLay,#pxSysOpt,[data-syxfstop]{display:none!important}',
+'#vui{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:12;display:flex;flex-direction:column;align-items:stretch;gap:6px;width:min(280px,72%);max-width:calc(100% - 16px);max-height:calc(100% - 16px);pointer-events:auto;direction:ltr;box-sizing:border-box}',
+'#vuiPop{direction:rtl;text-align:right;display:none;width:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;min-height:0;background:color-mix(in srgb,var(--panel) 94%,#000);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}',
+'#vui.open #vuiPop{display:block}',
+'#vuiBtn{align-self:flex-end;min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:rgba(0,0,0,.72);color:#fff;font:600 13px/1 Arial,Tahoma,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px rgba(0,0,0,.35)}',
+'#vui.open #vuiBtn{background:#1e88e5;border-color:#1e88e5}',
+'#vuiFind{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:13px/1.3 Arial,Tahoma,sans-serif}',
+'#vuiActs{display:flex;gap:6px;margin:0 0 4px}',
+'#vuiActs button,#vuiPop .vuireset{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;cursor:pointer;touch-action:manipulation;font:600 12px/1.2 Arial,Tahoma,sans-serif}',
+'#vuiPop h4{margin:8px 0 4px;font-size:11px;font-weight:700;opacity:.72}',
+'#vuiPop h4:first-child{margin-top:0}',
+'#vuiPop details{border-top:1px solid var(--line)}',
+'#vuiPop summary{display:flex;align-items:center;gap:8px;min-height:36px;padding:2px 0;cursor:pointer;list-style:none}',
+'#vuiPop summary::-webkit-details-marker{display:none}',
+'#vuiPop summary .vuiNm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}',
+'#vuiPop .vuirow{display:flex;align-items:center;gap:8px;min-height:32px;margin:0;padding:1px 2px 1px 18px;box-sizing:border-box}',
+'#vuiPop .vuirow>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+'#vuiPop .vuirow .sub{flex:0 0 auto;max-width:42%;font-size:11px;opacity:.72}',
+'#vuiPop .vuirow.is-none{opacity:.45}',
+'#vuiPop input[type=checkbox]{width:18px;height:18px;margin:0;flex:0 0 auto;accent-color:#1e88e5}',
+'#vuiPop .vuireset{display:flex;width:100%;align-items:center;justify-content:center;margin-top:4px}',
+'#vuiG3{display:none}',
+'#vuiG3.on{display:block}',
+'#vuiG3 input{display:block;width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:inherit}',
+'#vuiG3 .vuirow input{width:88px;flex:0 0 88px;margin:0}',
+'#vuiPop .hint{font-size:11px;opacity:.78;margin:2px 0 4px;line-height:1.35}',
+'@media (max-width:900px),(pointer:coarse){#vuiFind{font-size:16px;min-height:40px}#vuiActs button,#vuiPop summary,#vuiPop .vuirow,#vuiPop .vuireset{min-height:44px}#vuiPop input[type=checkbox]{width:22px;height:22px}}'
+].join(''); document.head.appendChild(s); }
 function vuiHost(){ return (typeof renderer!=='undefined'&&renderer&&renderer.domElement&&renderer.domElement.parentNode)||null; }
 function vuiWant(){ try{ if(typeof PX==='undefined'||!PX.cur)return false; if(!vuiHost())return false; return !!((typeof SYX!=='undefined'&&SYX.meta)||(PX.bldgs&&PX.bldgs.length)||(typeof g3dGeo==='function'&&g3dGeo())||(typeof syxInfos==='function'&&syxInfos().length)); }catch(e){ return false; } }
-function vuiClose(){ VUI.open=false; if(VUI.root){ VUI.root.classList.remove('open'); const b=VUI.root.querySelector('#vuiBtn'); if(b)b.setAttribute('aria-expanded','false'); const pop=VUI.root.querySelector('#vuiPop'); if(pop)pop.replaceChildren(); } }
-function vuiEnsure(){ vuiCss(); const host=vuiHost(); if(!host||!vuiWant()){ if(VUI.root){ VUI.root.remove(); VUI.root=null; } return null; }
- if(!VUI.root){ VUI.root=el('div',{id:'vui'}); const pop=el('div',{id:'vuiPop',role:'menu'}); const btn=el('button',{id:'vuiBtn',type:'button','aria-haspopup':'menu','aria-expanded':'false','aria-controls':'vuiPop'}); btn.appendChild(el('span',{})); btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); VUI.open=!VUI.open; vuiPaint(); }); VUI.root.append(pop,btn);
+function vuiClose(){ VUI.open=false; if(VUI.root){ VUI.root.classList.remove('open'); const b=VUI.root.querySelector('#vuiBtn'); if(b)b.setAttribute('aria-expanded','false'); } }
+function vuiItems(){ const out=[]; try{ const M=SYX&&SYX.meta; if(M&&M.items)M.items.forEach(it=>out.push({kind:'syx',id:it.id,en:it.en||it.id,ar:it.ar||it.en||it.id,disc:vuiDisc(it.id,it.en,it.ar)})); }catch(e){}
+ try{ if(PX.bldgs&&PX.bldgs.length)Object.keys(PXLK).forEach(k=>{ if(!pxLHas(k))return; out.push({kind:'pxl',id:k,en:PXLK[k][0],ar:PXLK[k][1],disc:vuiDisc(k,PXLK[k][0],PXLK[k][1])}); }); }catch(e){}
+ return out; }
+function vuiSig(){ let opt='0', g3='0'; try{ opt=(typeof syxInfos==='function'&&syxInfos().length)?'1':'0'; }catch(e){} try{ g3=(typeof g3dGeo==='function'&&g3dGeo())?'1':'0'; }catch(e){} return vuiItems().map(i=>i.kind+':'+i.id+':'+i.disc).join('|')+'#'+opt+g3; }
+function vuiState(it){ if(it.kind==='syx'){ const src=SYX.meta&&SYX.meta.items.find(z=>z.id===it.id), none=!!(src&&src.none), busy=!!SYX.busy[it.id], on=!!SYX.on[it.id]&&!none; let sub=''; if(none)sub=b2('none','مفيش'); else if(busy&&src){ try{ sub=syxPct(src); }catch(e){ sub='…'; } } return {none,busy,on,sub}; }
+ const none=!pxLHas(it.id)||PXLY.st[it.id]==='none', busy=!!PXLY.busy[it.id], on=!!PXLY.on[it.id]&&!none; return {none,busy,on,sub:none?b2('none','مفيش'):busy?b2('loading…','بيحمّل…'):''}; }
+function vuiToggle(it,on){ if(it.kind==='syx'){ const q=SYX.meta&&SYX.meta.items.find(z=>z.id===it.id); if(q&&!q.none)syxItem(q,!!on); } else pxLay(it.id,!!on).catch(err=>{ try{ xSt(String(err.message||err)); }catch(e){} }); }
+function vuiGroupSet(disc,on){ VUI.rows.forEach(r=>{ if(r.disc!==disc||r.opt)return; if((VUI.q||'').trim()&&r.row.hidden)return; const st=vuiState(r.it); if(st.none||st.on===!!on)return; vuiToggle(r.it,!!on); }); }
+function vuiSetVisible(on){ VUI.rows.forEach(r=>{ if(r.opt||r.row.hidden)return; const st=vuiState(r.it); if(st.none||st.on===!!on)return; vuiToggle(r.it,!!on); }); }
+function vuiResetView(){ try{ tw=null; }catch(e){} try{ if(typeof PX!=='undefined'&&PX.site&&typeof pxFit==='function'){ pxFit(); return; } }catch(e){} try{ if(typeof SP!=='undefined'&&SP.master&&typeof spPreset==='function'){ spPreset('site'); return; } }catch(e){} try{ if(typeof go==='function'&&typeof views!=='undefined'&&views[0])go(views[0]); }catch(e){} }
+function vuiBuildLayers(){ const box=VUI.root.querySelector('#vuiLayers'); const head=box.querySelector('h4'); box.replaceChildren(head); VUI.rows=[]; VUI.groups={};
+ const items=vuiItems(), site=!!(SYX.meta&&SYX.meta.items&&SYX.meta.items.length);
+ const discs=VUI_DISC.filter(d=>site||items.some(i=>i.disc===d[0]));
+ let optOn=false; try{ optOn=typeof syxInfos==='function'&&syxInfos().length>0; }catch(e){}
+ discs.forEach(d=>{ const mine=items.filter(i=>i.disc===d[0]); const det=el('details',{'data-disc':d[0]}); if(VUI.keepOpen[d[0]])det.open=true; det.addEventListener('toggle',()=>{ VUI.keepOpen[d[0]]=det.open?1:0; });
+  const ck=el('input',{type:'checkbox'}); ck.addEventListener('click',e=>e.stopPropagation()); ck.addEventListener('change',()=>vuiGroupSet(d[0],ck.checked));
+  const nm=el('span',{class:'vuiNm',text:b2(d[1],d[2])}); det.appendChild(el('summary',{},ck,nm)); const body=el('div',{});
+  mine.forEach(it=>{ const ick=el('input',{type:'checkbox'}); const name=el('span',{title:b2(it.en,it.ar),text:b2(it.en,it.ar)}); const sub=el('span',{class:'sub'}); const row=el('label',{class:'vuirow','data-layer':it.kind+':'+it.id},ick,name,sub);
+   ick.addEventListener('change',()=>{ const st=vuiState(it); if(st.none){ ick.checked=false; return; } if(st.on!==ick.checked)vuiToggle(it,ick.checked); }); body.appendChild(row); VUI.rows.push({it,disc:d[0],row,ck:ick,sub}); });
+  if(d[0]==='drain'&&optOn){ [['lab','Labels and levels','أرقام ومناسيب'],['xr','See-through ground','شفافية الأرض'],['boq','Quantities','جدول الكميات']].forEach(o=>{ const ick=el('input',{type:'checkbox'}); const name=el('span',{text:b2(o[1],o[2])}); const sub=el('span',{class:'sub'}); const row=el('label',{class:'vuirow vuiopt','data-layer':'opt:'+o[0]},ick,name,sub);
+    ick.addEventListener('change',()=>{ if(!!SYX.opt[o[0]]!==ick.checked)syxOpt(o[0]); }); body.appendChild(row); VUI.rows.push({it:{id:o[0],en:o[1],ar:o[2]},disc:'drain',opt:o[0],row,ck:ick,sub}); });
+   body.appendChild(el('div',{class:'hint',text:b2('Tap any piece for its data','دوس على أي قطعة تظهر بياناتها')})); }
+  if(!mine.length)body.appendChild(el('div',{class:'hint',text:b2('Nothing in this project','مفيش في المشروع ده')}));
+  det.appendChild(body); box.appendChild(det); VUI.groups[d[0]]={el:det,ck,nm}; });
+ if(!items.length&&!site)box.appendChild(el('div',{class:'hint',text:b2('No layers for this model','مفيش طبقات للموديل ده')})); }
+function vuiBuildG3(box){ box.appendChild(el('h4',{text:b2('Google 3D','جوجل 3D')}));
+ const nm=el('span',{}); const btn=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); try{ if(G3D.on)g3dStop(); else g3dStart(); }catch(err){} }},nm);
+ const hint=el('div',{class:'hint'}); const stt=el('div',{class:'g3dst hint'});
+ const inp=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform')});
+ const save=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); const v=inp.value.trim(); if(!v)return; g3dKeySet(v); inp.value=''; g3dStart(); }},el('span',{text:b2('Save key','حفظ المفتاح')}));
+ const del=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); g3dKeySet(''); try{ if(G3D.on)g3dStop(); }catch(err){} vuiPaint(); }},el('span',{text:b2('Delete key','مسح المفتاح')}));
+ const dh=el('input',{type:'number',step:'0.1',value:String(g3dDh()),'aria-label':b2('Level ± m','تعديل المنسوب ± م')});
+ const level=el('label',{class:'vuirow'},el('span',{text:b2('Level ± m','تعديل المنسوب ± م')}),dh);
+ const apply=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem('xto-g3d-dh',String(+dh.value||0)); }catch(err){} g3dPlace(); }},el('span',{text:b2('Apply','تطبيق')}));
+ const align=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); g3dAlign().then(()=>{ dh.value=String(g3dDh()); }); }},el('span',{text:b2('Auto-align','محاذاة تلقائية')}));
+ box.append(btn,hint,stt,inp,save,del,level,apply,align,el('div',{class:'hint',text:b2('Switch Ground off to see Google under the project.','اقفل الأرض عشان تشوف جوجل تحت المشروع.')}));
+ VUI.g3ui={btn,nm,hint,dh,inp}; try{ G3D.panel=box; }catch(e){} }
+function vuiFilter(){ const q=(VUI.q||'').trim().toLowerCase(); const shown={};
+ VUI.rows.forEach(r=>{ const g=VUI_DISC.find(d=>d[0]===r.disc), gn=g?(g[1]+' '+g[2]).toLowerCase():'', name=(r.it.en+' '+r.it.ar+' '+r.it.id).toLowerCase(); const hit=!q||name.includes(q)||gn.includes(q); r.row.hidden=!hit; if(hit)shown[r.disc]=1; });
+ VUI_DISC.forEach(d=>{ const g=VUI.groups[d[0]]; if(!g)return; const gn=(d[1]+' '+d[2]).toLowerCase(), nameHit=!q||gn.includes(q), any=!!shown[d[0]]; g.el.hidden=!!q&&!(any||nameHit); if(q&&any)g.el.open=true; }); }
+function vuiSync(){ if(!VUI.root)return; VUI.rows.forEach(r=>{ if(r.opt){ const on=!!(SYX.opt&&SYX.opt[r.opt]); if(r.ck.checked!==on)r.ck.checked=on; r.ck.disabled=false; r.row.classList.remove('is-none'); return; }
+  const st=vuiState(r.it); if(r.ck.checked!==st.on)r.ck.checked=st.on; r.ck.disabled=!!st.none; r.row.classList.toggle('is-none',!!st.none); if(r.sub.textContent!==st.sub)r.sub.textContent=st.sub; });
+ VUI_DISC.forEach(d=>{ const g=VUI.groups[d[0]]; if(!g)return; const rows=VUI.rows.filter(r=>r.disc===d[0]&&!r.opt), live=rows.filter(r=>!vuiState(r.it).none), ons=live.filter(r=>vuiState(r.it).on);
+  g.ck.disabled=!live.length; g.ck.indeterminate=ons.length>0&&ons.length<live.length; g.ck.checked=live.length>0&&ons.length===live.length; const label=b2(d[1],d[2])+(rows.length?'  '+rows.length:''); if(g.nm.textContent!==label)g.nm.textContent=label; });
+ if(VUI.fs){ const fs=!!(typeof SYX!=='undefined'&&SYX.fs); if(VUI.fs.ck.checked!==fs)VUI.fs.ck.checked=fs; const t=fs?b2('Exit full screen','خروج من الشاشة الكاملة'):b2('Full screen','شاشة كاملة'); if(VUI.fs.nm.textContent!==t)VUI.fs.nm.textContent=t; VUI.fs.ck.setAttribute('aria-pressed',fs?'true':'false'); }
+ let geo=null; try{ geo=typeof g3dGeo==='function'&&g3dGeo(); }catch(e){} const g3=VUI.root.querySelector('#vuiG3'); if(g3)g3.classList.toggle('on',!!geo);
+ if(geo&&VUI.g3ui){ let g=null; try{ g=G3D; }catch(e){} if(g){ const on=!!g.on, label=b2('Google 3D','جوجل 3D')+(g.busy?' …':''); if(VUI.g3ui.nm.textContent!==label)VUI.g3ui.nm.textContent=label; VUI.g3ui.btn.setAttribute('aria-pressed',on?'true':'false'); VUI.g3ui.btn.style.background=on?'#34a853':''; const has=!!g3dKey(); const ht=has?b2('A key is kept in this tab, or in the passphrase vault when it is unlocked.','المفتاح في التاب ده، أو في خزنة كلمة السر لو مفتوحة.'):b2('Paste a key. It stays in this tab only unless the passphrase vault is unlocked.','الصق المفتاح. هيفضل في التاب ده بس إلا لو خزنة كلمة السر مفتوحة.'); if(VUI.g3ui.hint.textContent!==ht)VUI.g3ui.hint.textContent=ht; } } }
+function vuiFit(){ const host=vuiHost(); if(!host||!VUI.root)return; const pop=VUI.root.querySelector('#vuiPop'), btn=VUI.root.querySelector('#vuiBtn'); if(!pop)return; const h=host.clientHeight||240, bh=(btn&&btn.offsetHeight)||44, room=Math.max(120,h-bh-22), frac=h>=640?.62:.5; pop.style.maxHeight=Math.min(room,Math.round(h*frac))+'px'; }
+function vuiEnsure(){ vuiCss(); const host=vuiHost(); if(!host||!vuiWant()){ if(VUI.root){ VUI.root.remove(); VUI.root=null; VUI.sig=''; VUI.rows=[]; VUI.groups={}; VUI.fs=null; VUI.g3ui=null; } return null; }
+ if(!VUI.root){ VUI.root=el('div',{id:'vui'}); const pop=el('div',{id:'vuiPop',role:'dialog','aria-label':b2('Layers, view and Google 3D','الطبقات والعرض وجوجل 3D')});
+  const find=el('input',{id:'vuiFind',type:'search',autocomplete:'off',placeholder:b2('Search layers','ابحث في الطبقات'),'aria-label':b2('Search layers','ابحث في الطبقات')});
+  find.addEventListener('input',()=>{ VUI.q=find.value; vuiFilter(); }); find.addEventListener('keydown',e=>{ if(e.key!=='Escape')e.stopPropagation(); });
+  const acts=el('div',{id:'vuiActs'});
+  acts.append(el('button',{type:'button',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(true); }},el('span',{text:b2('Select all','تحديد الكل')})),el('button',{type:'button',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(false); }},el('span',{text:b2('None','لا شيء')})));
+  const layers=el('div',{id:'vuiLayers'}); layers.appendChild(el('h4',{text:b2('Layers','الطبقات')}));
+  const view=el('div',{id:'vuiView'}); view.appendChild(el('h4',{text:b2('View','العرض')}));
+  const fsCk=el('input',{type:'checkbox'}); const fsNm=el('span',{}); const fsRow=el('label',{class:'vuirow','data-syxfs':'1'},fsCk,fsNm); fsCk.addEventListener('change',()=>syxFs(!!fsCk.checked)); view.append(fsRow,el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiResetView(); }},el('span',{text:b2('Reset view','إعادة المنظور')}))); VUI.fs={ck:fsCk,nm:fsNm};
+  const g3=el('div',{id:'vuiG3'}); vuiBuildG3(g3); pop.append(find,acts,layers,view,g3);
+  const btn=el('button',{id:'vuiBtn',type:'button','aria-haspopup':'dialog','aria-expanded':'false','aria-controls':'vuiPop'}); btn.appendChild(el('span',{})); btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); VUI.open=!VUI.open; vuiPaint(); });
+  VUI.root.append(pop,btn);
   if(!VUI.hook){ VUI.hook=1; document.addEventListener('pointerdown',e=>{ if(!VUI.open||!VUI.root)return; if(VUI.root.contains(e.target))return; vuiClose(); e.stopPropagation(); },true); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&VUI.open){ e.preventDefault(); e.stopImmediatePropagation(); vuiClose(); } },true); } }
- if(VUI.root.parentNode!==host)host.appendChild(VUI.root); const dock=document.getElementById('ggpBar'); VUI.root.style.bottom=(dock&&dock.classList.contains('ggpF'))?'42px':''; const btn=VUI.root.querySelector('#vuiBtn'), label=b2('Menu','القائمة'); btn.querySelector('span').textContent=label; btn.title=b2('Layers, view and Google 3D','الطبقات والعرض وجوجل 3D'); btn.setAttribute('aria-label',btn.title); btn.setAttribute('aria-expanded',VUI.open?'true':'false'); VUI.root.classList.toggle('open',!!VUI.open); return VUI.root; }
-function vuiSec(pop,en,ar){ const h=el('h4',{text:b2(en,ar)}), box=el('div',{class:'vuirows'}); pop.append(h,box); return box; }
-function vuiPaint(){ const root=vuiEnsure(); if(!root)return; const pop=root.querySelector('#vuiPop'), host=vuiHost(); if(!VUI.open){ pop.replaceChildren(); return; }
- const ae=document.activeElement; if(ae&&root.contains(ae)&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return; const st=pop.scrollTop; pop.replaceChildren();
- if(host){ const h=host.clientHeight||240; pop.style.maxHeight=Math.max(120,Math.min(220,Math.round(h*0.42)))+'px'; pop.style.maxWidth=Math.max(160,(host.clientWidth||260)-16)+'px'; }
- const layers=[].concat(SYX.layerBtns||[],(typeof PXLY!=='undefined'&&PXLY.btns)||[]); if(layers.length){ const box=vuiSec(pop,'Layers','الطبقات'); layers.forEach(b=>box.appendChild(b)); }
- const view=vuiSec(pop,'View','العرض'); const fsOn=!!(typeof SYX!=='undefined'&&SYX.fs); view.appendChild(el('button',{type:'button',class:'chip','data-syxfs':'1','aria-pressed':fsOn?'true':'false',style:'border-radius:12px;padding:4px 12px;border:1px solid var(--line);cursor:pointer;color:#fff;background:'+(fsOn?'#1e88e5':'rgba(0,0,0,.55)'),onclick:e=>{ e.stopPropagation(); syxFs(!SYX.fs); }},el('span',{text:fsOn?b2('Exit full screen','خروج من الشاشة الكاملة'):b2('Full screen','شاشة كاملة')})));
- (SYX.optBtns||[]).forEach(b=>view.appendChild(b)); if(SYX.optHint)view.appendChild(el('div',{class:'hint',text:SYX.optHint}));
- let g3=null; try{ g3=G3D; }catch(e){ g3=null; }
- if(g3&&typeof g3dGeo==='function'&&g3dGeo()){ const box=vuiSec(pop,'Google 3D','جوجل 3D'); if(VUI.focus==='g3d'){ VUI.focus=''; try{ box.scrollIntoView({block:'nearest'}); }catch(e){} }
-  const on=!!g3.on; box.appendChild(el('button',{type:'button','data-syx':'g3d','aria-pressed':on?'true':'false',style:'border-radius:12px;padding:4px 12px;border:1px solid var(--line);cursor:pointer;color:#fff;background:'+(on?'#34a853':'rgba(0,0,0,.55)'),onclick:e=>{ e.stopPropagation(); if(G3D.on)g3dStop(); else g3dStart(); }},el('span',{text:b2('Google 3D','جوجل 3D')+(g3.busy?' …':'')})));
-  const has=!!g3dKey(); box.appendChild(el('div',{class:'hint',text:has?b2('A key is kept in this tab, or in the passphrase vault when it is unlocked.','المفتاح في التاب ده، أو في خزنة كلمة السر لو مفتوحة.'):b2('Paste a key. It stays in this tab only unless the passphrase vault is unlocked.','الصق المفتاح. هيفضل في التاب ده بس إلا لو خزنة كلمة السر مفتوحة.')}));
-  const stt=el('div',{class:'g3dst hint'}); stt.textContent=g3.err||(g3.on?b2('On: tiles load as you move the view.','شغال: الصور بتحمّل وانت بتتحرك.'):''); box.appendChild(stt);
-  const inp=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform')}); box.appendChild(inp);
-  const row=el('div',{class:'vuirows'}); row.append(el('button',{type:'button',style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:pointer;color:#fff;background:rgba(0,0,0,.55)',onclick:e=>{ e.stopPropagation(); const v=inp.value.trim(); if(!v)return; g3dKeySet(v); inp.value=''; g3dStart(); }},el('span',{text:b2('Save key','حفظ المفتاح')})),el('button',{type:'button',style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:pointer;color:#fff;background:rgba(0,0,0,.55)',onclick:e=>{ e.stopPropagation(); g3dKeySet(''); if(G3D.on)g3dStop(); vuiPaint(); }},el('span',{text:b2('Delete key','مسح المفتاح')}))); box.appendChild(row);
-  const dh=el('input',{type:'number',step:'0.1',value:String(g3dDh()),style:'width:88px'}); const row2=el('div',{class:'vuirows'}); row2.append(el('span',{class:'hint',text:b2('Level ± m','تعديل المنسوب ± م')}),dh,el('button',{type:'button',style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:pointer;color:#fff;background:rgba(0,0,0,.55)',onclick:e=>{ e.stopPropagation(); try{ localStorage.setItem('xto-g3d-dh',String(+dh.value||0)); }catch(err){} g3dPlace(); }},el('span',{text:b2('Apply','تطبيق')})),el('button',{type:'button',style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:pointer;color:#fff;background:rgba(0,0,0,.55)',onclick:e=>{ e.stopPropagation(); g3dAlign().then(()=>{ dh.value=String(g3dDh()); }); }},el('span',{text:b2('Auto-align','محاذاة تلقائية')}))); box.appendChild(row2);
-  box.appendChild(el('div',{class:'hint',text:b2('Switch Ground off to see Google under the project.','اقفل الأرض عشان تشوف جوجل تحت المشروع.')})); G3D.panel=box; }
- pop.scrollTop=st; }
+ if(VUI.root.parentNode!==host)host.appendChild(VUI.root); const dock=document.getElementById('ggpBar'); VUI.root.style.bottom=(dock&&dock.classList.contains('ggpF'))?'42px':'';
+ const btn=VUI.root.querySelector('#vuiBtn'), label=b2('Menu','القائمة'); btn.querySelector('span').textContent=label; btn.title=b2('Layers, view and Google 3D','الطبقات والعرض وجوجل 3D'); btn.setAttribute('aria-label',btn.title); btn.setAttribute('aria-expanded',VUI.open?'true':'false'); VUI.root.classList.toggle('open',!!VUI.open); return VUI.root; }
+function vuiPaint(){ const root=vuiEnsure(); if(!root)return; if(!VUI.open)return; vuiFit(); const sig=vuiSig(); if(sig!==VUI.sig){ VUI.sig=sig; vuiBuildLayers(); vuiFilter(); } vuiSync();
+ if(VUI.focus==='g3d'){ VUI.focus=''; const g=root.querySelector('#vuiG3'); try{ if(g)g.scrollIntoView({block:'nearest'}); }catch(e){} } }
 function syxBar(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode, M=SYX.meta; if(SYX.bar){ SYX.bar.remove(); SYX.bar=null; } if(!PX.cur||!M||!host){ SYX.layerBtns=[]; if(SYX.fs)syxFs(false); if(SYX.fsTop){ SYX.fsTop.remove(); SYX.fsTop=null; } vuiPaint(); return null; }
-const items=M.items.map(it=>{ const id=it.id, b=syxBtn('i:'+id,()=>{ const x=el('button',{'data-syx':id},el('span',{})); x.onclick=e=>{ e.stopPropagation(); const q=SYX.meta&&SYX.meta.items.find(z=>z.id===id); if(q&&!q.none)syxItem(q,!SYX.on[id]); }; return x; });
- const none=!!it.none, on=!!SYX.on[id]&&!none, busy=!!SYX.busy[id]; b.setAttribute('aria-pressed',on?'true':'false'); b.disabled=none; b.title=none?b2('none in data','مفيش في البيانات'):busy?b2('loading…','بيحمّل…'):b2(it.en,it.ar);
- b.style.cssText='border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:'+(none?'default':'pointer')+';background:'+(on?'#1e88e5':'rgba(0,0,0,.45)')+';color:#fff;opacity:'+(none?.45:1);
- const t=b2(it.en,it.ar)+(none?b2(' · none in data',' · مفيش'):busy?' '+syxPct(it):''); if(b.firstChild.textContent!==t)b.firstChild.textContent=t; return b; });
-SYX.layerBtns=items; vuiPaint(); return null; }
+SYX.layerBtns=[]; vuiPaint(); return null; }
 function syxFsTop(){ if(SYX.fsTop){ SYX.fsTop.remove(); SYX.fsTop=null; } }
 
 function syxSmall(){ try{ return Math.min(innerWidth,(screen&&screen.width)||innerWidth)<760||(matchMedia('(pointer:coarse)').matches&&innerWidth<1500); }catch(e){ return false; } }
@@ -12706,10 +12781,7 @@ function syxBoq(){ const js=syxInfos(); if(!js.length)return; let h='<b>'+b2('Dr
 js.forEach(j=>(j.boq||[]).forEach(b=>{ h+='<tr style="border-top:1px solid rgba(255,255,255,.15)"><td style="padding:2px 0">'+xEsc(b.code)+'<div style="opacity:.7">'+xEsc(b.desc)+'</div></td><td style="text-align:left;white-space:nowrap">'+(+b.qty).toLocaleString()+' '+xEsc(b.unit)+'</td></tr>'; }));
 h+='</table><div style="opacity:.65;margin-top:6px">'+js.map(j=>(j.assumed||[]).map(xEsc).join('<br>')).join('<br>')+'</div>'; syxPanel(h); }
 function syxOpt(k){ SYX.opt[k]=!SYX.opt[k]; if(k==='lab')syxLabels(SYX.opt.lab); if(k==='xr')syxSeeThrough(SYX.opt.xr); if(k==='boq'){ if(SYX.opt.boq)syxBoq(); else syxPanel(null); } syxOBar(); }
-function syxOBar(){ const host=renderer&&renderer.domElement&&renderer.domElement.parentNode, has=syxInfos().length>0; if(SYX.obar){ SYX.obar.remove(); SYX.obar=null; } if(!PX.cur||!SYX.meta||!host||!has){ SYX.optBtns=[]; SYX.optHint=''; if(SYX.lab&&!has){ SYX.opt.lab=false; syxLabels(false); } if(typeof vuiPaint==='function')vuiPaint(); return; }
-const O=[['lab','1','Labels and levels','أرقام ومناسيب'],['xr','2','See-through ground','شفافية الأرض'],['boq','3','Quantities','جدول الكميات']];
-SYX.optBtns=O.map(o=>{ const on=!!SYX.opt[o[0]]; return el('button',{'data-syxo':o[0],'aria-pressed':on?'true':'false',style:'border-radius:12px;padding:4px 10px;border:1px solid var(--line);cursor:pointer;background:'+(on?'#43a047':'rgba(0,0,0,.45)')+';color:#fff',onclick:e=>{ e.stopPropagation(); syxOpt(o[0]); }},el('span',{text:o[1]+' · '+b2(o[2],o[3])})); });
-SYX.optHint=b2('Tap any piece for its data','دوس على أي قطعة تظهر بياناتها'); if(typeof vuiPaint==='function')vuiPaint(); }
+function syxOBar(){ const has=typeof syxInfos==='function'&&syxInfos().length>0; if(SYX.obar){ SYX.obar.remove(); SYX.obar=null; } if(!has){ SYX.optBtns=[]; SYX.optHint=''; if(SYX.lab){ SYX.opt.lab=false; syxLabels(false); } } else SYX.optHint=b2('Tap any piece for its data','دوس على أي قطعة تظهر بياناتها'); if(typeof vuiPaint==='function')vuiPaint(); }
 { const _si=syxItem; syxItem=function(it,on){ (it.netsOff||[]).forEach(k=>{ SP.nets[k]=false; }); const r=_si.apply(this,arguments); try{ if(it.info){ if(!on){ syxPanel(null); SYX.opt.boq=false; } syxOBar(); } }catch(e){} return r; }; }
 { const _r=syxReset; syxReset=function(){ try{ syxLabels(false); syxPanel(null); }catch(e){} SYX.info={}; SYX.opt={lab:false,xr:false,boq:false}; SYX.lab=null; if(SYX.obar){ SYX.obar.remove(); SYX.obar=null; } return _r.apply(this,arguments); }; }
 { const _sb=spBuild; spBuild=function(){ const r=_sb.apply(this,arguments); try{ if(SYX.meta&&PX.cur&&SYX.opt.lab)syxLabels(true); }catch(e){} return r; }; }
