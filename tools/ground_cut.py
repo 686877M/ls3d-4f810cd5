@@ -30,6 +30,22 @@ def mesh_area(mesh):
     return total
 
 
+def _overlap(tri, quad):
+    """Finite convex-polygon overlap: AABB reject then separating axes."""
+    a = [(p[0], p[2]) for p in tri]
+    b = list(quad)
+    if max(x for x, _ in a) < min(x for x, _ in b) or max(x for x, _ in b) < min(x for x, _ in a) or max(z for _, z in a) < min(z for _, z in b) or max(z for _, z in b) < min(z for _, z in a):
+        return False
+    for poly in (a, b):
+        for p, q in zip(poly, poly[1:] + poly[:1]):
+            axis = (-(q[1] - p[1]), q[0] - p[0])
+            pa = [axis[0] * x + axis[1] * z for x, z in a]
+            pb = [axis[0] * x + axis[1] * z for x, z in b]
+            if max(pa) < min(pb) or max(pb) < min(pa):
+                return False
+    return True
+
+
 def cut_ground(mesh, quads, min_area=0.0001):
     """Remove convex strip quads from a triangle mesh, retaining outside fans."""
     vertices, triangles, removed = [], [], 0.0
@@ -37,6 +53,8 @@ def cut_ground(mesh, quads, min_area=0.0001):
         original = [mesh["vertices"][i] for i in tri]
         pieces = [original]
         for quad in quads:
+            if not _overlap(original, quad):
+                continue
             if _area2([(x, 0, z) for x, z in quad]) < 0:
                 quad = list(reversed(quad))
             next_pieces = []

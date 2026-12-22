@@ -23,6 +23,12 @@ class GroundCutTests(unittest.TestCase):
         result = cut_ground(mesh, [[(2, 2), (3, 2), (3, 3), (2, 3)]])
         self.assertAlmostEqual(mesh_area(result["mesh"]), mesh_area(mesh), delta=1e-9)
 
+    def test_nearby_quad_extended_edges_do_not_split_non_overlapping_triangle(self):
+        mesh = {"vertices": [(0, 0, 0), (8, 0, 0), (0, 0, 8)], "triangles": [(0, 1, 2)]}
+        # Its infinite edge lines cross the triangle, but the finite quad does not.
+        result = cut_ground(mesh, [[(7, 7), (9, 7), (9, 9), (7, 9)]])
+        self.assertEqual(result["mesh"]["triangles"], [(0, 1, 2)])
+
 
 if __name__ == "__main__":
     unittest.main()
