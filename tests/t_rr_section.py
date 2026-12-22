@@ -5,6 +5,7 @@ not enter this repository while uploads are paused.
 """
 
 import json
+import math
 import subprocess
 import tempfile
 import unittest
@@ -33,15 +34,26 @@ class SectionBTests(unittest.TestCase):
                 a, b, c = (mesh["vertices"][i] for i in face[:3])
                 ab = [b[i] - a[i] for i in range(3)]
                 ac = [c[i] - a[i] for i in range(3)]
-                # Points are [x, z, y]; y-up is the x/z-plane normal.
-                self.assertGreater(ab[0] * ac[1] - ab[1] * ac[0], 0.0, side)
+                # Convert [x, z, y] storage to the scene's x/y/z order.
+                ab3, ac3 = (ab[0], ab[2], ab[1]), (ac[0], ac[2], ac[1])
+                self.assertGreater(ab3[2] * ac3[0] - ab3[0] * ac3[2], 0.0, side)
 
     def test_tight_inner_curve_is_clipped_and_reports_length(self):
         # Synthetic 90-degree inside bend of radius below the 25 m strip width.
         edge = [(15.0, 0.0, 0.0), (10.61, 10.61, 0.0), (0.0, 15.0, 0.0)]
-        mesh = build_section_b(edge, side="left")
-        self.assertGreater(mesh["curvature_clipped_length_m"], 0.0)
-        self.assertLess(len(mesh["faces"]), 4)
+        outer = build_section_b(edge, side="left")
+        inner = build_section_b(edge, side="right")
+        self.assertEqual(outer["curvature_clipped_length_m"], 0.0)
+        self.assertGreater(inner["curvature_clipped_length_m"], 0.0)
+
+    def test_gentle_noisy_curve_is_not_clipped(self):
+        # 1 cm alternating lateral noise, sampled each metre on a gentle arc.
+        edge = []
+        for i in range(41):
+            angle = (i - 20) / 2000.0
+            edge.append((2000.0 * math.sin(angle), 2000.0 * (1.0 - math.cos(angle)) + (.01 if i % 2 else -.01), 0.0))
+        self.assertEqual(build_section_b(edge, side="left")["curvature_clipped_length_m"], 0.0)
+        self.assertEqual(build_section_b(edge, side="right")["curvature_clipped_length_m"], 0.0)
 
     def test_corner_join_keeps_perpendicular_widths(self):
         edge = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0)]

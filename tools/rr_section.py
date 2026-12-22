@@ -117,9 +117,24 @@ def build_section_b(
             (x + outer_x, z + outer_z, toe_y),
         ])
 
+    # A 20 m baseline avoids treating survey/sample noise as a tight bend.  A
+    # turn has one inner side only; clipping both sides would remove valid sand.
     tight_segments: set[int] = set()
     for index in range(1, len(edge)-1):
-        if _turn_radius(edge[index-1], edge[index], edge[index+1]) < params.total_width_m:
+        before = index - 1
+        after = index + 1
+        while before > 0 and distances[index] - distances[before] < 10.0:
+            before -= 1
+        while after < len(edge)-1 and distances[after] - distances[index] < 10.0:
+            after += 1
+        if distances[index] - distances[before] < 10.0 or distances[after] - distances[index] < 10.0:
+            continue
+        radius = _turn_radius(edge[before], edge[index], edge[after])
+        dx0, dz0 = edge[index][0] - edge[before][0], edge[index][1] - edge[before][1]
+        dx1, dz1 = edge[after][0] - edge[index][0], edge[after][1] - edge[index][1]
+        turn = dx0 * dz1 - dz0 * dx1
+        inner_side = "right" if turn > 0 else "left"
+        if radius < params.total_width_m and side == inner_side:
             tight_segments.update((index-1, index))
     faces: list[tuple[int, int, int, int]] = []
     for index in range(len(stations) - 1):
@@ -131,8 +146,9 @@ def build_section_b(
         for face in ((row, next_row, next_row + 1, row + 1), (row + 1, next_row + 1, next_row + 2, row + 2)):
             vertices = [point for station in stations for point in station]
             a, b, c = (vertices[i] for i in face[:3])
-            # Vertices are x/z/y, so the y-up normal is the x/z cross product.
-            up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            # Convert x/z/y storage to scene x/y/z; this is the y component
+            # of the full 3D cross product, as used by one-sided materials.
+            up = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1])
             faces.append(face if up > 0 else tuple(reversed(face)))
 
     return {
