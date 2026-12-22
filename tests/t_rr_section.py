@@ -55,6 +55,18 @@ class SectionBTests(unittest.TestCase):
         self.assertEqual(build_section_b(edge, side="left")["curvature_clipped_length_m"], 0.0)
         self.assertEqual(build_section_b(edge, side="right")["curvature_clipped_length_m"], 0.0)
 
+    def test_remaining_faces_never_run_backwards_after_inner_loop_clip(self):
+        edge = [(15.0, 0.0, 0.0), (14.0, 5.0, 0.0), (10.0, 10.61, 0.0), (5.0, 14.0, 0.0), (0.0, 15.0, 0.0)]
+        mesh = build_section_b(edge, side="right")
+        self.assertIn("reversed_clipped_length_m", mesh)
+        for face in mesh["faces"]:
+            station = min(face) // 3
+            if station >= len(edge) - 1:
+                continue
+            road = (edge[station + 1][0] - edge[station][0], edge[station + 1][1] - edge[station][1])
+            outer = (mesh["stations"][station + 1][2][0] - mesh["stations"][station][2][0], mesh["stations"][station + 1][2][1] - mesh["stations"][station][2][1])
+            self.assertGreater(road[0] * outer[0] + road[1] * outer[1], 0.0)
+
     def test_corner_join_keeps_perpendicular_widths(self):
         edge = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0)]
         mesh = build_section_b(edge, side="left")

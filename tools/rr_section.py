@@ -137,9 +137,18 @@ def build_section_b(
         if radius < params.total_width_m and side == inner_side:
             tight_segments.update((index-1, index))
     faces: list[tuple[int, int, int, int]] = []
+    reversed_segments: set[int] = set()
     for index in range(len(stations) - 1):
         midpoint = (distances[index] + distances[index + 1]) / 2
         if index in tight_segments or any(start <= midpoint <= end for start, end in clips):
+            continue
+        # A surviving miter can still fold at the end of a clipped inner loop.
+        # Drop the whole station span if its outer edge runs against the road.
+        road_dx, road_dz = edge[index + 1][0] - edge[index][0], edge[index + 1][1] - edge[index][1]
+        outer_dx = stations[index + 1][2][0] - stations[index][2][0]
+        outer_dz = stations[index + 1][2][1] - stations[index][2][1]
+        if road_dx * outer_dx + road_dz * outer_dz <= 0:
+            reversed_segments.add(index)
             continue
         row = index * 3
         next_row = (index + 1) * 3
@@ -168,6 +177,7 @@ def build_section_b(
         "faces": faces,
         "clipped_intervals_m": clips,
         "curvature_clipped_length_m": sum(math.hypot(edge[i+1][0]-edge[i][0], edge[i+1][1]-edge[i][1]) for i in tight_segments),
+        "reversed_clipped_length_m": sum(math.hypot(edge[i+1][0]-edge[i][0], edge[i+1][1]-edge[i][1]) for i in reversed_segments),
         "estimated": [
             "Tie-ins outside the 25 m owner section require verified ground samples.",
             "Clipping limits must come from verified ramp, structure, drainage, or ROW geometry.",
