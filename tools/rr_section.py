@@ -14,7 +14,7 @@ import argparse
 import json
 import math
 import statistics
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -37,22 +37,40 @@ class SectionBParameters:
         return self.total_width_m - self.slope_width_m
 
 
-def _normal(points: Sequence[Point], index: int, side: str) -> tuple[float, float]:
-    """Return a horizontal unit normal in x/z for the requested road side."""
-    if len(points) < 2:
-        raise ValueError("A road edge needs at least two local-frame samples")
-    before = points[max(0, index - 1)]
-    after = points[min(len(points) - 1, index + 1)]
-    dx, dz = after[0] - before[0], after[1] - before[1]
+def _segment_normal(a: Point, b: Point, side: str) -> tuple[float, float]:
+    """Return the physical left/right normal in x/z (z is negative north)."""
+    dx, dz = b[0] - a[0], b[1] - a[1]
     length = math.hypot(dx, dz)
     if length == 0:
         raise ValueError("Road-edge samples must not repeat at a station")
-    left = (-dz / length, dx / length)
-    if side == "left":
-        return left
-    if side == "right":
-        return (-left[0], -left[1])
-    raise ValueError("side must be 'left' or 'right'")
+    # In E/-N local coordinates, an eastbound road's physical left is -z.
+    left = (dz / length, -dx / length)
+    return left if side == "left" else (-left[0], -left[1])
+
+
+def _offset_vector(points: Sequence[Point], index: int, side: str, width: float) -> tuple[float, float]:
+    """Use a mitered intersection of adjacent parallel offsets at corners."""
+    if len(points) < 2:
+        raise ValueError("A road edge needs at least two local-frame samples")
+    if side not in ("left", "right"):
+        raise ValueError("side must be 'left' or 'right'")
+    if index == 0:
+        nx, nz = _segment_normal(points[0], points[1], side)
+        return nx * width, nz * width
+    if index == len(points) - 1:
+        nx, nz = _segment_normal(points[-2], points[-1], side)
+        return nx * width, nz * width
+    a = _segment_normal(points[index - 1], points[index], side)
+    b = _segment_normal(points[index], points[index + 1], side)
+    mx, mz = a[0] + b[0], a[1] + b[1]
+    scale = math.hypot(mx, mz)
+    if scale < 1e-9:
+        return b[0] * width, b[1] * width
+    mx, mz = mx / scale, mz / scale
+    denom = mx * b[0] + mz * b[1]
+    if denom <= 1e-6:
+        return b[0] * width, b[1] * width
+    return mx * width / denom, mz * width / denom
 
 
 def _station_distances(points: Sequence[Point]) -> list[float]:
@@ -60,6 +78,12 @@ def _station_distances(points: Sequence[Point]) -> list[float]:
     for a, b in zip(points, points[1:]):
         distances.append(distances[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
     return distances
+
+
+def _turn_radius(a: Point, b: Point, c: Point) -> float:
+    ab, bc, ca = math.hypot(b[0]-a[0], b[1]-a[1]), math.hypot(c[0]-b[0], c[1]-b[1]), math.hypot(a[0]-c[0], a[1]-c[1])
+    twice_area = abs((b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]))
+    return math.inf if twice_area < 1e-9 else ab * bc * ca / (2 * twice_area)
 
 
 def build_section_b(
@@ -84,23 +108,32 @@ def build_section_b(
 
     stations: list[list[Point]] = []
     for index, (x, z, y) in enumerate(edge):
-        nx, nz = _normal(edge, index, side)
+        slope_x, slope_z = _offset_vector(edge, index, side, params.slope_width_m)
+        outer_x, outer_z = _offset_vector(edge, index, side, params.total_width_m)
         toe_y = y - params.drop_m
         stations.append([
             (x, z, y),
-            (x + nx * params.slope_width_m, z + nz * params.slope_width_m, toe_y),
-            (x + nx * params.total_width_m, z + nz * params.total_width_m, toe_y),
+            (x + slope_x, z + slope_z, toe_y),
+            (x + outer_x, z + outer_z, toe_y),
         ])
 
+    tight_segments: set[int] = set()
+    for index in range(1, len(edge)-1):
+        if _turn_radius(edge[index-1], edge[index], edge[index+1]) < params.total_width_m:
+            tight_segments.update((index-1, index))
     faces: list[tuple[int, int, int, int]] = []
     for index in range(len(stations) - 1):
         midpoint = (distances[index] + distances[index + 1]) / 2
-        if any(start <= midpoint <= end for start, end in clips):
+        if index in tight_segments or any(start <= midpoint <= end for start, end in clips):
             continue
         row = index * 3
         next_row = (index + 1) * 3
-        faces.extend(((row, next_row, next_row + 1, row + 1),
-                      (row + 1, next_row + 1, next_row + 2, row + 2)))
+        for face in ((row, next_row, next_row + 1, row + 1), (row + 1, next_row + 1, next_row + 2, row + 2)):
+            vertices = [point for station in stations for point in station]
+            a, b, c = (vertices[i] for i in face[:3])
+            # Vertices are x/z/y, so the y-up normal is the x/z cross product.
+            up = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+            faces.append(face if up > 0 else tuple(reversed(face)))
 
     return {
         "section": "B",
@@ -115,8 +148,10 @@ def build_section_b(
         "slope_width": params.slope_width_m,
         "sand_width": params.sand_width_m,
         "stations": stations,
+        "vertices": [point for station in stations for point in station],
         "faces": faces,
         "clipped_intervals_m": clips,
+        "curvature_clipped_length_m": sum(math.hypot(edge[i+1][0]-edge[i][0], edge[i+1][1]-edge[i][1]) for i in tight_segments),
         "estimated": [
             "Tie-ins outside the 25 m owner section require verified ground samples.",
             "Clipping limits must come from verified ramp, structure, drainage, or ROW geometry.",
@@ -145,9 +180,11 @@ def inspect_local_frame(road_edge: Sequence[Point], layer_edge: Sequence[Point],
     errors: list[str] = []
     if abs(statistics.median(vertical)) > tolerance_m:
         errors.append("datum")
-    road_delta = road_edge[-1][1] - road_edge[0][1]
-    layer_delta = layer_edge[-1][1] - layer_edge[0][1]
-    if road_delta and layer_delta and road_delta * layer_delta < 0:
+    rz = [point[1] for point in road_edge]
+    lz = [point[1] for point in layer_edge]
+    rmean, lmean = statistics.mean(rz), statistics.mean(lz)
+    orientation = sum((a-rmean)*(b-lmean) for a, b in zip(rz, lz))
+    if orientation < 0:
         errors.append("north_south")
     return {"valid": not errors, "errors": errors, "vertical_offset_m": statistics.median(vertical),
             "tolerance_m": tolerance_m, "estimated": "Tolerance is a local QA setting; it is not a surveyed level."}
@@ -167,11 +204,19 @@ def main() -> int:
     generate = sub.add_parser("generate", help="sweep Section B from local road-edge samples")
     generate.add_argument("input", type=Path)
     generate.add_argument("--side", choices=("left", "right"), required=True)
+    generate.add_argument("--clip", action="append", default=[], metavar="START:END", help="verified station interval to omit")
     args = parser.parse_args()
     if args.command == "preview":
         print(json.dumps(section_b_preview(), indent=2))
     else:
-        print(json.dumps(build_section_b(_read_points(args.input), side=args.side), indent=2))
+        clips = []
+        for value in args.clip:
+            try:
+                start, end = map(float, value.split(":", 1))
+            except ValueError as exc:
+                raise SystemExit("--clip must be START:END") from exc
+            clips.append((start, end))
+        print(json.dumps(build_section_b(_read_points(args.input), side=args.side, clipped_intervals_m=clips), indent=2))
     return 0
 
 

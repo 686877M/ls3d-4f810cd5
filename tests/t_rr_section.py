@@ -4,7 +4,11 @@ The fixtures are deliberately synthetic: project geometry and survey data must
 not enter this repository while uploads are paused.
 """
 
+import json
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.rr_section import (
     SectionBParameters,
@@ -15,6 +19,50 @@ from tools.rr_section import (
 
 
 class SectionBTests(unittest.TestCase):
+    def test_eastbound_left_is_north_in_local_z_frame(self):
+        edge = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0)]
+        left = build_section_b(edge, side="left")
+        right = build_section_b(edge, side="right")
+        self.assertLess(left["stations"][0][1][1], 0.0)
+        self.assertGreater(right["stations"][0][1][1], 0.0)
+
+    def test_faces_are_upward_on_both_sides(self):
+        for side in ("left", "right"):
+            mesh = build_section_b([(0.0, 0.0, 0.0), (10.0, 0.0, 0.0)], side=side)
+            for face in mesh["faces"]:
+                a, b, c = (mesh["vertices"][i] for i in face[:3])
+                ab = [b[i] - a[i] for i in range(3)]
+                ac = [c[i] - a[i] for i in range(3)]
+                # Points are [x, z, y]; y-up is the x/z-plane normal.
+                self.assertGreater(ab[0] * ac[1] - ab[1] * ac[0], 0.0, side)
+
+    def test_tight_inner_curve_is_clipped_and_reports_length(self):
+        # Synthetic 90-degree inside bend of radius below the 25 m strip width.
+        edge = [(15.0, 0.0, 0.0), (10.61, 10.61, 0.0), (0.0, 15.0, 0.0)]
+        mesh = build_section_b(edge, side="left")
+        self.assertGreater(mesh["curvature_clipped_length_m"], 0.0)
+        self.assertLess(len(mesh["faces"]), 4)
+
+    def test_corner_join_keeps_perpendicular_widths(self):
+        edge = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0)]
+        mesh = build_section_b(edge, side="left")
+        outer = mesh["stations"][1][2]
+        self.assertAlmostEqual(abs(outer[1]), 25.0, delta=0.05)
+        self.assertAlmostEqual(abs(outer[0] - 10.0), 25.0, delta=0.10)
+
+    def test_closed_ring_mirror_is_detected(self):
+        road = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0), (0.0, -10.0, 0.0), (0.0, 0.0, 0.0)]
+        mirrored = [(x, -z, y) for x, z, y in road]
+        result = inspect_local_frame(road, mirrored)
+        self.assertIn("north_south", result["errors"])
+
+    def test_generate_accepts_clip_intervals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            edge = Path(directory) / "synthetic-edge.json"
+            edge.write_text(json.dumps([[0, 0, 0], [20, 0, 0]]), encoding="utf-8")
+            run = subprocess.run(["python3", "tools/rr_section.py", "generate", str(edge), "--side", "left", "--clip", "0:20"], text=True, capture_output=True, check=True)
+        self.assertEqual(json.loads(run.stdout)["faces"], [])
+
     def test_section_b_starts_at_edge_then_drops_one_metre_over_three_m(self):
         params = SectionBParameters()
         left = [(0.0, 0.0, 10.0), (20.0, 0.0, 10.0)]
