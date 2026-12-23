@@ -27,6 +27,11 @@ function cut(t,Q){let pcs=[t];for(const q of Q){const nx=[];for(let poly of pcs)
  const roads=[...fs.readdirSync(A.roads).filter(f=>/_ic_.*\.glb$/.test(f)).flatMap(f=>load(path.join(A.roads,f)).prims)].filter(p=>!/slope|ground|تربة|رمل/i.test(p.name));for(const p of roads)for(let k=0;k<p.i.length;k+=3){const t=[0,1,2].map(q=>p.a[p.i[k+q]]);ri.add(t.map(q=>[q[0],q[2]]),t)}
  console.log('ground files',G.length,'interchange road parts',roads.length,[...new Set(roads.map(p=>p.name))].slice(0,12).join(' '));
  const H=(x,z)=>{let y=null;for(const t of gi.at(x,z)){const h=bary(t,x,z);if(h!=null&&(y==null||h>y))y=h}return y},R=(x,z)=>ri.at(x,z).some(t=>bary(t,x,z)!=null);
+ const sysMeta=JSON.parse(cp.execFileSync('unzip',['-p',A.toxp,'models/systems.json'],{maxBuffer:1e8}).toString('utf8'));
+ const HM=sysMeta.height,hBuf=HM?cp.execFileSync('unzip',['-p',A.toxp,HM.path],{maxBuffer:1e8}):null;
+ const hArr=hBuf?new Uint16Array(hBuf.buffer.slice(hBuf.byteOffset,hBuf.byteOffset+hBuf.length)):null;
+ const Hdem=(x,z)=>{if(!hArr)return null;const u=(x-HM.x0)/HM.dx,v=(z-HM.z0)/HM.dx;if(u<0||v<0||u>=HM.nx-1||v>=HM.nz-1)return null;const i=v|0,j=u|0,a=v-i,b=u-j,q=i*HM.nx+j;return HM.base+HM.scale*(hArr[q]*(1-a)*(1-b)+hArr[q+HM.nx]*a*(1-b)+hArr[q+1]*(1-a)*b+hArr[q+HM.nx+1]*a*b)-HM.datum};
+ const Hend=(x,z)=>{const y=H(x,z);return y!=null?y:Hdem(x,z)};
  /* ring centre line and distance from IN05 */
  const mb=ring.prims.filter(p=>p.name==='ring_median_barrier'),bins=new Map();mb.forEach(p=>p.a.forEach(v=>{const k=Math.round(v[2]/20);(bins.get(k)||bins.set(k,[]).get(k)).push(v)}));const cl=[...bins.values()].map(a=>[0,1,2].map(c=>a.reduce((s,v)=>s+v[c],0)/a.length)).sort((a,b)=>b[2]-a[2]);let S=0;cl.forEach((p,i)=>{if(i)S+=h2(p,cl[i-1]);p.s=S});const o0=cl.reduce((q,p)=>Math.abs(p[2]+1578)<Math.abs(q[2]+1578)?p:q).s;
  const near=(x,z)=>{let b=null,d=1/0,i=0;cl.forEach((p,k)=>{const q=Math.hypot(p[0]-x,p[2]-z);if(q<d){d=q;b=p;i=k}});const a=cl[Math.max(0,i-1)],c=cl[Math.min(cl.length-1,i+1)],l=h2(a,c);return{s:b.s-o0+((x-b[0])*(c[0]-a[0])+(z-b[2])*(c[2]-a[2]))/l,side:((c[0]-a[0])*(z-b[2])-(c[2]-a[2])*(x-b[0]))>0?'right':'left',dir:[(c[0]-a[0])/l,(c[2]-a[2])/l]}};
@@ -46,9 +51,9 @@ function cut(t,Q){let pcs=[t];for(const q of Q){const nx=[];for(let poly of pcs)
    const fs_=has.get(k);if(!fs_||!fs_.length)continue;const at=(x,w)=>{const c=w<=1?[x.e,x.f1,w]:w<=2?[x.f1,x.t,w-1]:[x.t,x.o,(w-2)/22];return[0,1,2].map(i=>c[0][i]+(c[1][i]-c[0][i])*c[2])},W=[0,1,2,4.75,7.5,10.25,13,15.75,18.5,21.25,24];let whole=fs_.length>=3,stop=false;
    for(let i=0;i+1<W.length;i++){const q=[at(a,W[i]),at(b,W[i]),at(b,W[i+1]),at(a,W[i+1])];const pr=[...q,[0,1,2].map(c=>(q[0][c]+q[1][c]+q[2][c]+q[3][c])/4)];if(i>1&&pr.some(p=>R(p[0],p[2])))stop=true;if(stop){rep.cells_removed_for_roads++;whole=false;continue}if(fs_.length<3&&i>1)continue;Qd(sand,...q)}
    rep.strip_m[side]+=L;if(whole){if(ends[k]&&ends[k+1])Qd(tie,a.o,b.o,ends[k+1],ends[k]);else rep.tie_open++}}
-  /* Each free end falls longitudinally at 1V:3H to the shown ground. */
+  /* Each free end falls longitudinally at 1V:3H to the shown ground (with heightfield fallback). */
   for(const [station,direction] of [[st[0],[-(D[1][0]-D[0][0]),-(D[1][2]-D[0][2])]],[st[st.length-1],[D[D.length-1][0]-D[D.length-2][0],D[D.length-1][2]-D[D.length-2][2]]]]){
-   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.f1,station.t,station.o],direction,H,R,{horizontalPerVertical:3,maxDistance:15});
+   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.f1,station.t,station.o],direction,Hend,R,{horizontalPerVertical:3,maxDistance:15});
    if(!cap.closed){rep.end_open_reasons[cap.reason]=(rep.end_open_reasons[cap.reason]||0)+1;continue}
    rep.end_slopes++;for(const f of cap.faces){T(endSlope,...f);let q=f.map(p=>[p[0],p[2]]),ar=area(q);if(Math.abs(ar)>.01)quads.push(ar>0?q:q.reverse())}
   }
