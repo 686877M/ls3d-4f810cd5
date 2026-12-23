@@ -59,20 +59,21 @@ class SectionBTests(unittest.TestCase):
         edge = [(15.0, 0.0, 0.0), (14.0, 5.0, 0.0), (10.0, 10.61, 0.0), (5.0, 14.0, 0.0), (0.0, 15.0, 0.0)]
         mesh = build_section_b(edge, side="right")
         self.assertIn("reversed_clipped_length_m", mesh)
+        stride = mesh.get("points_per_station", 4)
         for face in mesh["faces"]:
-            station = min(face) // 3
+            station = min(face) // stride
             if station >= len(edge) - 1:
                 continue
             road = (edge[station + 1][0] - edge[station][0], edge[station + 1][1] - edge[station][1])
-            outer = (mesh["stations"][station + 1][2][0] - mesh["stations"][station][2][0], mesh["stations"][station + 1][2][1] - mesh["stations"][station][2][1])
+            outer = (mesh["stations"][station + 1][3][0] - mesh["stations"][station][3][0], mesh["stations"][station + 1][3][1] - mesh["stations"][station][3][1])
             self.assertGreater(road[0] * outer[0] + road[1] * outer[1], 0.0)
 
     def test_corner_join_keeps_perpendicular_widths(self):
         edge = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0)]
         mesh = build_section_b(edge, side="left")
-        outer = mesh["stations"][1][2]
-        self.assertAlmostEqual(abs(outer[1]), 25.0, delta=0.05)
-        self.assertAlmostEqual(abs(outer[0] - 10.0), 25.0, delta=0.10)
+        outer = mesh["stations"][1][3]
+        self.assertAlmostEqual(abs(outer[1]), 24.0, delta=0.05)
+        self.assertAlmostEqual(abs(outer[0] - 10.0), 24.0, delta=0.10)
 
     def test_closed_ring_mirror_is_detected(self):
         road = [(0.0, 0.0, 0.0), (10.0, 0.0, 0.0), (10.0, -10.0, 0.0), (0.0, -10.0, 0.0), (0.0, 0.0, 0.0)]
@@ -87,17 +88,22 @@ class SectionBTests(unittest.TestCase):
             run = subprocess.run(["python3", "tools/rr_section.py", "generate", str(edge), "--side", "left", "--clip", "0:20"], text=True, capture_output=True, check=True)
         self.assertEqual(json.loads(run.stdout)["faces"], [])
 
-    def test_section_b_starts_at_edge_then_drops_one_metre_over_three_m(self):
+    def test_section_b_flat_1m_then_1in1_slope_then_22m_sand(self):
         params = SectionBParameters()
         left = [(0.0, 0.0, 10.0), (20.0, 0.0, 10.0)]
         mesh = build_section_b(left, side="left", parameters=params)
 
-        # Cross-section at the first station: road edge, toe, outer sand edge.
+        # Cross-section at the first station: 0 m kerb, 1 m flat, 2 m toe (-1 m), 24 m outer edge (-1 m).
         self.assertEqual(mesh["stations"][0][0][2], 10.0)
-        self.assertAlmostEqual(mesh["stations"][0][1][2], 9.0, places=6)
+        self.assertAlmostEqual(mesh["stations"][0][1][2], 10.0, places=6)
         self.assertAlmostEqual(mesh["stations"][0][2][2], 9.0, places=6)
-        self.assertAlmostEqual(mesh["width"], 25.0, places=6)
-        self.assertAlmostEqual(mesh["slope_width"], 3.0, places=6)
+        self.assertAlmostEqual(mesh["stations"][0][3][2], 9.0, places=6)
+        self.assertAlmostEqual(abs(mesh["stations"][0][1][1]), 1.0, places=6)
+        self.assertAlmostEqual(abs(mesh["stations"][0][2][1]), 2.0, places=6)
+        self.assertAlmostEqual(abs(mesh["stations"][0][3][1]), 24.0, places=6)
+        self.assertAlmostEqual(mesh["width"], 24.0, places=6)
+        self.assertAlmostEqual(mesh["flat_width"], 1.0, places=6)
+        self.assertAlmostEqual(mesh["slope_width"], 1.0, places=6)
         self.assertAlmostEqual(mesh["sand_width"], 22.0, places=6)
 
     def test_section_b_uses_local_frame_and_rejects_reversed_north_south(self):
@@ -114,8 +120,9 @@ class SectionBTests(unittest.TestCase):
     def test_preview_is_section_b_only_and_exposes_owner_parameters(self):
         preview = section_b_preview()
         self.assertEqual(preview["section"], "B")
-        self.assertEqual(preview["parameters"]["total_width_m"], 25.0)
-        self.assertEqual(preview["parameters"]["slope_width_m"], 3.0)
+        self.assertEqual(preview["parameters"]["total_width_m"], 24.0)
+        self.assertEqual(preview["parameters"]["flat_width_m"], 1.0)
+        self.assertEqual(preview["parameters"]["slope_width_m"], 1.0)
         self.assertEqual(preview["parameters"]["sand_width_m"], 22.0)
 
 

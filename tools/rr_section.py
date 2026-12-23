@@ -24,17 +24,25 @@ Point = tuple[float, float, float]  # x, z, y (local scene frame)
 
 @dataclass(frozen=True)
 class SectionBParameters:
-    """Owner-decided geometry.  The toe level is relative to each edge point."""
+    """Owner-confirmed geometry (Saud). Levels are relative to each kerb edge point.
 
-    slope_width_m: float = 3.0
+    0-1 m: flat at road level; 1-2 m: 1:1 slope down 1 m; 2-24 m: flat sand (22 m).
+    """
+
+    flat_width_m: float = 1.0
+    slope_width_m: float = 1.0
     drop_m: float = 1.0
-    total_width_m: float = 25.0
+    total_width_m: float = 24.0
     # This is a validation tolerance, not a road or bridge level.
     frame_tolerance_m: float = 5.0
 
     @property
+    def toe_offset_m(self) -> float:
+        return self.flat_width_m + self.slope_width_m
+
+    @property
     def sand_width_m(self) -> float:
-        return self.total_width_m - self.slope_width_m
+        return self.total_width_m - self.toe_offset_m
 
 
 def _segment_normal(a: Point, b: Point, side: str) -> tuple[float, float]:
@@ -100,20 +108,26 @@ def build_section_b(
     never lays the strip over a ramp, bridge opening, or drainage object.
     """
     params = parameters or SectionBParameters()
-    if params.slope_width_m <= 0 or params.total_width_m <= params.slope_width_m:
-        raise ValueError("Section B requires positive 3 m slope and remaining sand width")
+    if (
+        params.flat_width_m < 0
+        or params.slope_width_m <= 0
+        or params.total_width_m <= params.toe_offset_m
+    ):
+        raise ValueError("Section B requires non-negative flat shelf, positive slope, and remaining sand width")
     edge = [tuple(map(float, point)) for point in road_edge]
     distances = _station_distances(edge)
     clips = tuple((min(a, b), max(a, b)) for a, b in clipped_intervals_m)
 
     stations: list[list[Point]] = []
     for index, (x, z, y) in enumerate(edge):
-        slope_x, slope_z = _offset_vector(edge, index, side, params.slope_width_m)
+        flat_x, flat_z = _offset_vector(edge, index, side, params.flat_width_m)
+        toe_x, toe_z = _offset_vector(edge, index, side, params.toe_offset_m)
         outer_x, outer_z = _offset_vector(edge, index, side, params.total_width_m)
         toe_y = y - params.drop_m
         stations.append([
             (x, z, y),
-            (x + slope_x, z + slope_z, toe_y),
+            (x + flat_x, z + flat_z, y),
+            (x + toe_x, z + toe_z, toe_y),
             (x + outer_x, z + outer_z, toe_y),
         ])
 
@@ -145,15 +159,17 @@ def build_section_b(
         # A surviving miter can still fold at the end of a clipped inner loop.
         # Drop the whole station span if its outer edge runs against the road.
         road_dx, road_dz = edge[index + 1][0] - edge[index][0], edge[index + 1][1] - edge[index][1]
-        outer_dx = stations[index + 1][2][0] - stations[index][2][0]
-        outer_dz = stations[index + 1][2][1] - stations[index][2][1]
+        outer_dx = stations[index + 1][3][0] - stations[index][3][0]
+        outer_dz = stations[index + 1][3][1] - stations[index][3][1]
         if road_dx * outer_dx + road_dz * outer_dz <= 0:
             reversed_segments.add(index)
             continue
-        row = index * 3
-        next_row = (index + 1) * 3
-        for face in ((row, next_row, next_row + 1, row + 1), (row + 1, next_row + 1, next_row + 2, row + 2)):
-            vertices = [point for station in stations for point in station]
+        stride = 4
+        row = index * stride
+        next_row = (index + 1) * stride
+        vertices = [point for station in stations for point in station]
+        for j in range(stride - 1):
+            face = (row + j, next_row + j, next_row + j + 1, row + j + 1)
             a, b, c = (vertices[i] for i in face[:3])
             # Convert x/z/y storage to scene x/y/z; this is the y component
             # of the full 3D cross product, as used by one-sided materials.
@@ -163,13 +179,17 @@ def build_section_b(
     return {
         "section": "B",
         "frame": "local_x_z_y",
+        "points_per_station": 4,
         "parameters": {
+            "flat_width_m": params.flat_width_m,
             "slope_width_m": params.slope_width_m,
+            "toe_offset_m": params.toe_offset_m,
             "drop_m": params.drop_m,
             "total_width_m": params.total_width_m,
             "sand_width_m": params.sand_width_m,
         },
         "width": params.total_width_m,
+        "flat_width": params.flat_width_m,
         "slope_width": params.slope_width_m,
         "sand_width": params.sand_width_m,
         "stations": stations,
@@ -179,7 +199,7 @@ def build_section_b(
         "curvature_clipped_length_m": sum(math.hypot(edge[i+1][0]-edge[i][0], edge[i+1][1]-edge[i][1]) for i in tight_segments),
         "reversed_clipped_length_m": sum(math.hypot(edge[i+1][0]-edge[i][0], edge[i+1][1]-edge[i][1]) for i in reversed_segments),
         "estimated": [
-            "Tie-ins outside the 25 m owner section require verified ground samples.",
+            "Tie-ins outside the 24 m owner section require verified ground samples.",
             "Clipping limits must come from verified ramp, structure, drainage, or ROW geometry.",
         ],
     }
@@ -189,6 +209,7 @@ def section_b_preview(parameters: SectionBParameters | None = None) -> dict:
     """Return a generic local preview; it is not project geometry."""
     mesh = build_section_b([(0.0, 0.0, 0.0), (10.0, 0.0, 0.0)], side="left", parameters=parameters)
     return {"section": "B", "parameters": {"total_width_m": mesh["width"],
+            "flat_width_m": mesh["flat_width"],
             "slope_width_m": mesh["slope_width"], "sand_width_m": mesh["sand_width"]},
             "mesh": mesh}
 

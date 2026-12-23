@@ -26,8 +26,9 @@ def _side(points, side):
     # The section builder rejects folded inner-loop spans. Remaining quads are
     # checked against their road direction before serialising a window.
     reversed_faces = 0
+    stride = mesh.get("points_per_station", 4)
     for face in mesh["faces"]:
-        if min(face) // 3 >= len(points) - 1:
+        if min(face) // stride >= len(points) - 1:
             reversed_faces += 1
     return {"mesh": mesh, "length_m": _length(points), "start_station": tuple(points[0]), "end_station": tuple(points[-1]), "reversed_faces": reversed_faces}
 

@@ -1,6 +1,6 @@
 /* Builds a LOCAL test project file with the new ring road section. Output holds site data: keep it out of every repository.
    node rr_merge.js --toxp r28.toxp --ground <folder of shown ground .glb> --roads <folder of interchange .glb> --ring ring.glb --section rr_section.py --decoder meshopt_decoder.js --out out.toxp
-   Rules: 3 m slope with 1 m drop, 22 m sand, tie-in 1V:3H (max 15 m); no strip where the road is 5 m or more above the ground (slope 1V:2H instead); nothing at the bridge ranges. */
+   Rules: 0-1 m flat at road level, 1-2 m slope down 1 m at 1:1, 2-24 m flat sand (22 m), tie-in 1V:3H (max 15 m); no strip where the road is 5 m or more above the ground (slope 1V:2H instead); nothing at the bridge ranges. */
 const fs=require('fs'),path=require('path'),cp=require('child_process');const {closeStripEnd}=require('./rr_end_slope');const A={};for(let i=2;i<process.argv.length;i+=2)A[process.argv[i].slice(2)]=process.argv[i+1];
 global.window=global;const MD=(m=>global.MeshoptDecoder||m.MeshoptDecoder||m)(require(path.resolve(A.decoder)));const h2=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]);
 const BR=JSON.parse(A.bridges||'[[735,925],[2020,2205],[3770,3917]]'),LIM=5,CLEAR=1;
@@ -38,17 +38,17 @@ function cut(t,Q){let pcs=[t];for(const q of Q){const nx=[];for(let poly of pcs)
  const sand=[],tie=[],slope=[],endSlope=[],quads=[],rep={strip_m:{left:0,right:0},high_m:{left:0,right:0},bridge_m:{left:0,right:0},cells_removed_for_roads:0,tie_open:0,end_slopes:0,end_open_reasons:{},buried:0,checked:0,pieces:pieces.length},T=(arr,a,b,c)=>{const n=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);arr.push(n>=0?[a,b,c]:[a,c,b])},Qd=(arr,a,b,c,d,cutit=true)=>{for(const t of[[a,b,c],[a,c,d]]){T(arr,...t);if(cutit){let q=t.map(p=>[p[0],p[2]]);const ar=area(q);if(Math.abs(ar)>.01)quads.push(ar>0?q:q.reverse())}}};const tmp=fs.mkdtempSync(path.join(require('os').tmpdir(),'rrm-'));
  for(let pc of pieces){if(near(pc[0][0],pc[0][2]).s>near(pc[pc.length-1][0],pc[pc.length-1][2]).s)pc.reverse();const mid=pc[pc.length>>1],side=near(mid[0],mid[2]).side,f=path.join(tmp,'e.json');const D=[pc[0]];for(let k=1;k<pc.length;k++){const a=pc[k-1],b=pc[k],n=Math.ceil(h2(a,b)/8);for(let q=1;q<=n;q++)D.push([0,1,2].map(c=>a[c]+(b[c]-a[c])*q/n))}
   fs.writeFileSync(f,JSON.stringify(D.map(q=>[q[0],q[2],q[1]])));const py=cp.spawnSync('python3',[A.section,'generate',f,'--side',side],{encoding:'utf8',maxBuffer:1e9});if(py.status)throw new Error(py.stderr.slice(-400));const m=JSON.parse(py.stdout),V=m.vertices.map(q=>[q[0],q[2],q[1]]);
-  const st=m.stations.map(s=>{const[e,t,o]=s.map(q=>[q[0],q[2],q[1]]),n=near(e[0],e[2]),hs=[];for(const w of[.1,.3,.5,.7,.9]){const h=H(e[0]+(o[0]-e[0])*w,e[2]+(o[2]-e[2])*w);if(h!=null)hs.push(e[1]-h)}hs.sort((a,b)=>a-b);return{e,t,o,s:n.s,h:hs.length?hs[hs.length>>1]:null,br:BR.some(b=>n.s>=b[0]&&n.s<=b[1])}});
+  const st=m.stations.map(s=>{const[e,f1,t,o]=s.map(q=>[q[0],q[2],q[1]]),n=near(e[0],e[2]),hs=[];for(const w of[.1,.3,.5,.7,.9]){const h=H(e[0]+(o[0]-e[0])*w,e[2]+(o[2]-e[2])*w);if(h!=null)hs.push(e[1]-h)}hs.sort((a,b)=>a-b);return{e,f1,t,o,s:n.s,h:hs.length?hs[hs.length>>1]:null,br:BR.some(b=>n.s>=b[0]&&n.s<=b[1])}});
   st.forEach(x=>{const w=st.filter(y=>Math.abs(y.s-x.s)<=20&&y.h!=null).map(y=>y.h).sort((a,b)=>a-b);x.high=w.length?w[w.length>>1]>=LIM:false});
   const len=k=>h2(st[k].e,st[k+1].e),ends=st.map(x=>{const from=x.high?x.e:x.o,l=h2(x.e,x.o),d=[(x.o[0]-x.e[0])/l,(x.o[2]-x.e[2])/l],k=x.high?2:3,max=x.high?40:15;let sg=null;for(let w=.1;w<=max;w+=.1){const X=from[0]+d[0]*w,Z=from[2]+d[1]*w,h=H(X,Z);if(R(X,Z))return null;if(h==null)continue;if(sg==null)sg=h>from[1]&&!x.high?1:-1;const y=from[1]+sg*w/k;if(sg*(h-y)<=0)return[X,h,Z]}return null});
-  const has=new Map();m.faces.forEach(q=>{const k=Math.min(...q.map(v=>Math.floor(v/3)));(has.get(k)||has.set(k,[]).get(k)).push(q)});
+  const has=new Map();m.faces.forEach(q=>{const k=Math.min(...q.map(v=>Math.floor(v/4)));(has.get(k)||has.set(k,[]).get(k)).push(q)});
   for(let k=0;k+1<st.length;k++){const a=st[k],b=st[k+1],L=len(k);if(a.br||b.br){rep.bridge_m[side]+=L;continue}if(a.high||b.high){rep.high_m[side]+=L;if(ends[k]&&ends[k+1]&&a.high&&b.high)Qd(slope,a.e,b.e,ends[k+1],ends[k]);else if(!ends[k]||!ends[k+1])rep.tie_open++;continue}
-   const fs_=has.get(k);if(!fs_||!fs_.length)continue;const at=(x,w)=>{const c=w<=3?[x.e,x.t,w/3]:[x.t,x.o,(w-3)/22];return[0,1,2].map(i=>c[0][i]+(c[1][i]-c[0][i])*c[2])},W=[0,3,5.75,8.5,11.25,14,16.75,19.5,22.25,25];let whole=fs_.length>=2,stop=false;
-   for(let i=0;i+1<W.length;i++){const q=[at(a,W[i]),at(b,W[i]),at(b,W[i+1]),at(a,W[i+1])];const pr=[...q,[0,1,2].map(c=>(q[0][c]+q[1][c]+q[2][c]+q[3][c])/4)];if(i>0&&pr.some(p=>R(p[0],p[2])))stop=true;if(stop){rep.cells_removed_for_roads++;whole=false;continue}if(fs_.length<2&&i>0)continue;Qd(sand,...q)}
+   const fs_=has.get(k);if(!fs_||!fs_.length)continue;const at=(x,w)=>{const c=w<=1?[x.e,x.f1,w]:w<=2?[x.f1,x.t,w-1]:[x.t,x.o,(w-2)/22];return[0,1,2].map(i=>c[0][i]+(c[1][i]-c[0][i])*c[2])},W=[0,1,2,4.75,7.5,10.25,13,15.75,18.5,21.25,24];let whole=fs_.length>=3,stop=false;
+   for(let i=0;i+1<W.length;i++){const q=[at(a,W[i]),at(b,W[i]),at(b,W[i+1]),at(a,W[i+1])];const pr=[...q,[0,1,2].map(c=>(q[0][c]+q[1][c]+q[2][c]+q[3][c])/4)];if(i>1&&pr.some(p=>R(p[0],p[2])))stop=true;if(stop){rep.cells_removed_for_roads++;whole=false;continue}if(fs_.length<3&&i>1)continue;Qd(sand,...q)}
    rep.strip_m[side]+=L;if(whole){if(ends[k]&&ends[k+1])Qd(tie,a.o,b.o,ends[k+1],ends[k]);else rep.tie_open++}}
   /* Each free end falls longitudinally at 1V:3H to the shown ground. */
   for(const [station,direction] of [[st[0],[-(D[1][0]-D[0][0]),-(D[1][2]-D[0][2])]],[st[st.length-1],[D[D.length-1][0]-D[D.length-2][0],D[D.length-1][2]-D[D.length-2][2]]]]){
-   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.t,station.o],direction,H,R,{horizontalPerVertical:3,maxDistance:15});
+   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.f1,station.t,station.o],direction,H,R,{horizontalPerVertical:3,maxDistance:15});
    if(!cap.closed){rep.end_open_reasons[cap.reason]=(rep.end_open_reasons[cap.reason]||0)+1;continue}
    rep.end_slopes++;for(const f of cap.faces){T(endSlope,...f);let q=f.map(p=>[p[0],p[2]]),ar=area(q);if(Math.abs(ar)>.01)quads.push(ar>0?q:q.reverse())}
   }
@@ -72,7 +72,7 @@ function cut(t,Q){let pcs=[t];for(const q of Q){const nx=[];for(let poly of pcs)
 import sys,json,zipfile,hashlib
 src,tmp,out=sys.argv[1:];L=json.load(open(tmp+'/list.json'));z=zipfile.ZipFile(src);P=json.loads(z.read('project.json'));S=json.loads(z.read('models/systems.json'))
 new={k:open(tmp+'/'+k,'rb').read() for k in L}
-S['items'].append({'id':'rr_new_section','ar':'الدائري - القطاع الجديد (تجربة)','en':'Ring road - new section (test)','models':['models/rr_new_section_test.glb'],'groups':[],'on':True,'attr':'Owner: 3 m slope with 1 m drop, 22 m sand, clean-out blocks 15 cm above the sand. Tie-in and embankment slopes estimated.'})
+S['items'].append({'id':'rr_new_section','ar':'الدائري - القطاع الجديد (تجربة)','en':'Ring road - new section (test)','models':['models/rr_new_section_test.glb'],'groups':[],'on':True,'attr':'Owner (Saud): 0-1 m flat at road level, 1-2 m slope 1:1 (-1 m), 2-24 m flat sand (22 m), clean-out blocks 15 cm above sand. Tie-in and embankment slopes estimated.'})
 new['models/systems.json']=json.dumps(S,ensure_ascii=False).encode();P['name']+=' - TEST';P['id']=P['id']+'T';P['privacy']='private';P['rev']={'n':29,'at':'2026-12-23T00:00:00Z','parent':28,'by':'test'}
 drop={'models/rr_ring_continuous.glb.gz'}
 for k in drop:P['files'].pop(k,None)
