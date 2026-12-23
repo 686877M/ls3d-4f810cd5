@@ -12626,7 +12626,7 @@ return Promise.all([run(),run(),run(),run()]).then(()=>{ if(on&&!SYX.boot)syxFly
 function syxHid(p){ const M=SYX.meta; return !!(M&&(M.items||[]).some(h=>SYX.on[h.id]&&(h.hides||[]).includes(p))); }
 function syxBtn(k,mk){ SYX.btn=SYX.btn||{}; return SYX.btn[k]||(SYX.btn[k]=mk()); }
 /* Layers sit in one bottom-right panel. The list is built once per set of layers; model loads only refresh checkbox state, so a tap is never dropped. */
-const VUI={open:false,focus:'',root:null,sig:'',q:'',rows:[],groups:{},keepOpen:{},fs:null,g3ui:null};
+const VUI={open:false,focus:'',root:null,sig:'',q:'',rows:[],groups:{},keepOpen:{},fs:null,g3ui:null,quick:null};
 const VUI_DISC=[['roads','Roads','الطرق'],['bridges','Bridges','الجسور'],['mono','Monorail','المونوريل'],['drain','Drainage','الصرف'],['irr','Irrigation','الري'],['plant','Planting','الزراعة'],['bldg','Buildings','المباني'],['terrain','Terrain','التضاريس'],['surr','Surroundings','المحيط']];
 function vuiDisc(id,en,ar){ const s=((id||'')+' '+(en||'')+' '+(ar||'')).toLowerCase();
  if(/mono|monorail|مونوريل|قطار/.test(s))return 'mono';
@@ -12647,8 +12647,10 @@ function vuiCss(){ if(document.getElementById('vuiCss'))return; const s=document
 '#vuiBtn{align-self:flex-end;min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:rgba(0,0,0,.72);color:#fff;font:600 13px/1 Arial,Tahoma,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px rgba(0,0,0,.35)}',
 '#vui.open #vuiBtn{background:#1e88e5;border-color:#1e88e5}',
 '#vuiFind{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:13px/1.3 Arial,Tahoma,sans-serif}',
-'#vuiActs{display:flex;gap:6px;margin:0 0 4px}',
-'#vuiActs button,#vuiPop .vuireset{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;cursor:pointer;touch-action:manipulation;font:600 12px/1.2 Arial,Tahoma,sans-serif}',
+'#vuiActs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 4px}',
+'#vuiActs button,#vuiPop .vuireset{min-height:36px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:#fff;cursor:pointer;touch-action:manipulation;font:600 12px/1.2 Arial,Tahoma,sans-serif}',
+'#vuiActs button{display:flex;align-items:center;justify-content:center;gap:5px;padding:4px;white-space:nowrap}',
+'#vuiPop .vuiico{display:inline-grid;place-items:center;width:16px;height:16px;font-size:14px;line-height:1}',
 '#vuiPop h4{margin:8px 0 4px;font-size:11px;font-weight:700;opacity:.72}',
 '#vuiPop h4:first-child{margin-top:0}',
 '#vuiPop details{border-top:1px solid var(--line)}',
@@ -12663,10 +12665,13 @@ function vuiCss(){ if(document.getElementById('vuiCss'))return; const s=document
 '#vuiPop .vuireset{display:flex;width:100%;align-items:center;justify-content:center;margin-top:4px}',
 '#vuiG3{display:none}',
 '#vuiG3.on{display:block}',
+'#vuiView summary,#vuiG3 summary{border-top:1px solid var(--line)}',
+'#vuiView summary .vuiNm,#vuiG3 summary .vuiNm{flex:1;font-weight:700}',
 '#vuiG3 input{display:block;width:100%;box-sizing:border-box;margin:4px 0;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:inherit}',
 '#vuiG3 .vuirow input{width:88px;flex:0 0 88px;margin:0}',
 '#vuiPop .hint{font-size:11px;opacity:.78;margin:2px 0 4px;line-height:1.35}',
-'@media (max-width:900px),(pointer:coarse){#vuiFind{font-size:16px;min-height:40px}#vuiActs button,#vuiPop summary,#vuiPop .vuirow,#vuiPop .vuireset{min-height:44px}#vuiPop input[type=checkbox]{width:22px;height:22px}}'
+'@media (max-width:900px),(pointer:coarse){#vuiFind{font-size:16px;min-height:40px}#vuiActs button,#vuiPop summary,#vuiPop .vuirow,#vuiPop .vuireset{min-height:44px}#vuiPop input[type=checkbox]{width:22px;height:22px}}',
+'@media (max-width:390px){#vui{width:min(280px,calc(100% - 16px))}#vuiActs button{font-size:11px}}'
 ].join(''); document.head.appendChild(s); }
 function vuiHost(){ return (typeof renderer!=='undefined'&&renderer&&renderer.domElement&&renderer.domElement.parentNode)||null; }
 function vuiWant(){ try{ if(typeof PX==='undefined'||!PX.cur)return false; if(!vuiHost())return false; return !!((typeof SYX!=='undefined'&&SYX.meta)||(PX.bldgs&&PX.bldgs.length)||(typeof g3dGeo==='function'&&g3dGeo())||(typeof syxInfos==='function'&&syxInfos().length)); }catch(e){ return false; } }
@@ -12696,7 +12701,7 @@ function vuiBuildLayers(){ const box=VUI.root.querySelector('#vuiLayers'); const
   if(!mine.length)body.appendChild(el('div',{class:'hint',text:b2('Nothing in this project','مفيش في المشروع ده')}));
   det.appendChild(body); box.appendChild(det); VUI.groups[d[0]]={el:det,ck,nm}; });
  if(!items.length&&!site)box.appendChild(el('div',{class:'hint',text:b2('No layers for this model','مفيش طبقات للموديل ده')})); }
-function vuiBuildG3(box){ box.appendChild(el('h4',{text:b2('Google 3D','جوجل 3D')}));
+function vuiBuildG3(box){ const head=el('summary',{},el('span',{class:'vuiico',text:'◈'}),el('span',{class:'vuiNm',text:b2('Google 3D','جوجل 3D')})); box.appendChild(head);
  const nm=el('span',{}); const btn=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); try{ if(G3D.on)g3dStop(); else g3dStart(); }catch(err){} }},nm);
  const hint=el('div',{class:'hint'}); const stt=el('div',{class:'g3dst hint'});
  const inp=el('input',{type:'password',autocomplete:'off',spellcheck:'false',placeholder:b2('Google Maps Platform key','مفتاح Google Maps Platform')});
@@ -12706,7 +12711,7 @@ function vuiBuildG3(box){ box.appendChild(el('h4',{text:b2('Google 3D','جوجل
  const level=el('label',{class:'vuirow'},el('span',{text:b2('Level ± m','تعديل المنسوب ± م')}),dh);
  const apply=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); try{ localStorage.setItem('xto-g3d-dh',String(+dh.value||0)); }catch(err){} g3dPlace(); }},el('span',{text:b2('Apply','تطبيق')}));
  const align=el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); g3dAlign().then(()=>{ dh.value=String(g3dDh()); }); }},el('span',{text:b2('Auto-align','محاذاة تلقائية')}));
- box.append(btn,hint,stt,inp,save,del,level,apply,align,el('div',{class:'hint',text:b2('Switch Ground off to see Google under the project.','اقفل الأرض عشان تشوف جوجل تحت المشروع.')}));
+ const body=el('div',{class:'vuiDrop'}); body.append(btn,hint,stt,inp,save,del,level,apply,align,el('div',{class:'hint',text:b2('Switch Ground off to see Google under the project.','اقفل الأرض عشان تشوف جوجل تحت المشروع.')})); box.appendChild(body);
  VUI.g3ui={btn,nm,hint,dh,inp}; try{ G3D.panel=box; }catch(e){} }
 function vuiFilter(){ const q=(VUI.q||'').trim().toLowerCase(); const shown={};
  VUI.rows.forEach(r=>{ const g=VUI_DISC.find(d=>d[0]===r.disc), gn=g?(g[1]+' '+g[2]).toLowerCase():'', name=(r.it.en+' '+r.it.ar+' '+r.it.id).toLowerCase(); const hit=!q||name.includes(q)||gn.includes(q); r.row.hidden=!hit; if(hit)shown[r.disc]=1; });
@@ -12715,7 +12720,7 @@ function vuiSync(){ if(!VUI.root)return; VUI.rows.forEach(r=>{ if(r.opt){ const 
   const st=vuiState(r.it); if(r.ck.checked!==st.on)r.ck.checked=st.on; r.ck.disabled=!!st.none; r.row.classList.toggle('is-none',!!st.none); if(r.sub.textContent!==st.sub)r.sub.textContent=st.sub; });
  VUI_DISC.forEach(d=>{ const g=VUI.groups[d[0]]; if(!g)return; const rows=VUI.rows.filter(r=>r.disc===d[0]&&!r.opt), live=rows.filter(r=>!vuiState(r.it).none), ons=live.filter(r=>vuiState(r.it).on);
   g.ck.disabled=!live.length; g.ck.indeterminate=ons.length>0&&ons.length<live.length; g.ck.checked=live.length>0&&ons.length===live.length; const label=b2(d[1],d[2])+(rows.length?'  '+rows.length:''); if(g.nm.textContent!==label)g.nm.textContent=label; });
- if(VUI.fs){ const fs=!!(typeof SYX!=='undefined'&&SYX.fs); if(VUI.fs.ck.checked!==fs)VUI.fs.ck.checked=fs; const t=fs?b2('Exit full screen','خروج من الشاشة الكاملة'):b2('Full screen','شاشة كاملة'); if(VUI.fs.nm.textContent!==t)VUI.fs.nm.textContent=t; VUI.fs.ck.setAttribute('aria-pressed',fs?'true':'false'); }
+ if(VUI.fs){ const fs=!!(typeof SYX!=='undefined'&&SYX.fs); if(VUI.fs.ck.checked!==fs)VUI.fs.ck.checked=fs; const t=fs?b2('Exit full screen','خروج من الشاشة الكاملة'):b2('Full screen','شاشة كاملة'); if(VUI.fs.nm.textContent!==t)VUI.fs.nm.textContent=t; VUI.fs.ck.setAttribute('aria-pressed',fs?'true':'false'); if(VUI.quick){ const q=fs?b2('Exit','خروج'):b2('Fit','ملاءمة'); if(VUI.quick.txt.textContent!==q)VUI.quick.txt.textContent=q; if(VUI.quick.ico.textContent!==(fs?'⤢':'↺'))VUI.quick.ico.textContent=fs?'⤢':'↺'; VUI.quick.btn.title=fs?t:b2('Reset view','إعادة المنظور'); } }
  let geo=null; try{ geo=typeof g3dGeo==='function'&&g3dGeo(); }catch(e){} const g3=VUI.root.querySelector('#vuiG3'); if(g3)g3.classList.toggle('on',!!geo);
  if(geo&&VUI.g3ui){ let g=null; try{ g=G3D; }catch(e){} if(g){ const on=!!g.on, label=b2('Google 3D','جوجل 3D')+(g.busy?' …':''); if(VUI.g3ui.nm.textContent!==label)VUI.g3ui.nm.textContent=label; VUI.g3ui.btn.setAttribute('aria-pressed',on?'true':'false'); VUI.g3ui.btn.style.background=on?'#34a853':''; const has=!!g3dKey(); const ht=has?b2('A key is kept in this tab, or in the passphrase vault when it is unlocked.','المفتاح في التاب ده، أو في خزنة كلمة السر لو مفتوحة.'):b2('Paste a key. It stays in this tab only unless the passphrase vault is unlocked.','الصق المفتاح. هيفضل في التاب ده بس إلا لو خزنة كلمة السر مفتوحة.'); if(VUI.g3ui.hint.textContent!==ht)VUI.g3ui.hint.textContent=ht; } } }
 function vuiFit(){ const host=vuiHost(); if(!host||!VUI.root)return; const pop=VUI.root.querySelector('#vuiPop'), btn=VUI.root.querySelector('#vuiBtn'); if(!pop)return; const h=host.clientHeight||240, bh=(btn&&btn.offsetHeight)||44, room=Math.max(120,h-bh-22), frac=h>=640?.62:.5; pop.style.maxHeight=Math.min(room,Math.round(h*frac))+'px'; }
@@ -12724,11 +12729,12 @@ function vuiEnsure(){ vuiCss(); const host=vuiHost(); if(!host||!vuiWant()){ if(
   const find=el('input',{id:'vuiFind',type:'search',autocomplete:'off',placeholder:b2('Search layers','ابحث في الطبقات'),'aria-label':b2('Search layers','ابحث في الطبقات')});
   find.addEventListener('input',()=>{ VUI.q=find.value; vuiFilter(); }); find.addEventListener('keydown',e=>{ if(e.key!=='Escape')e.stopPropagation(); });
   const acts=el('div',{id:'vuiActs'});
-  acts.append(el('button',{type:'button',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(true); }},el('span',{text:b2('Select all','تحديد الكل')})),el('button',{type:'button',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(false); }},el('span',{text:b2('None','لا شيء')})));
+  const qico=el('span',{class:'vuiico',text:'↺'}), qtxt=el('span',{text:b2('Fit','ملاءمة')}), qbtn=el('button',{type:'button',title:b2('Reset view','إعادة المنظور'),onclick:e=>{ e.preventDefault(); e.stopPropagation(); if(typeof SYX!=='undefined'&&SYX.fs)syxFs(false); else vuiResetView(); }},qico,qtxt);
+  acts.append(el('button',{type:'button',title:b2('Show all layers','إظهار كل الطبقات'),onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(true); }},el('span',{class:'vuiico',text:'✓'}),el('span',{text:b2('All','الكل')})),el('button',{type:'button',title:b2('Hide visible layers','إخفاء الطبقات الظاهرة'),onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiSetVisible(false); }},el('span',{class:'vuiico',text:'—'}),el('span',{text:b2('None','لا شيء')})),qbtn); VUI.quick={btn:qbtn,ico:qico,txt:qtxt};
   const layers=el('div',{id:'vuiLayers'}); layers.appendChild(el('h4',{text:b2('Layers','الطبقات')}));
-  const view=el('div',{id:'vuiView'}); view.appendChild(el('h4',{text:b2('View','العرض')}));
+  const view=el('details',{id:'vuiView'}); view.appendChild(el('summary',{},el('span',{class:'vuiico',text:'⌗'}),el('span',{class:'vuiNm',text:b2('View','العرض')})));
   const fsCk=el('input',{type:'checkbox'}); const fsNm=el('span',{}); const fsRow=el('label',{class:'vuirow','data-syxfs':'1'},fsCk,fsNm); fsCk.addEventListener('change',()=>syxFs(!!fsCk.checked)); view.append(fsRow,el('button',{type:'button',class:'vuireset',onclick:e=>{ e.preventDefault(); e.stopPropagation(); vuiResetView(); }},el('span',{text:b2('Reset view','إعادة المنظور')}))); VUI.fs={ck:fsCk,nm:fsNm};
-  const g3=el('div',{id:'vuiG3'}); vuiBuildG3(g3); pop.append(find,acts,layers,view,g3);
+  const g3=el('details',{id:'vuiG3'}); vuiBuildG3(g3); pop.append(find,acts,layers,view,g3);
   const btn=el('button',{id:'vuiBtn',type:'button','aria-haspopup':'dialog','aria-expanded':'false','aria-controls':'vuiPop'}); btn.appendChild(el('span',{})); btn.addEventListener('click',e=>{ e.preventDefault(); e.stopPropagation(); VUI.open=!VUI.open; vuiPaint(); });
   VUI.root.append(pop,btn);
   if(!VUI.hook){ VUI.hook=1; document.addEventListener('pointerdown',e=>{ if(!VUI.open||!VUI.root)return; if(VUI.root.contains(e.target))return; vuiClose(); e.stopPropagation(); },true); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&VUI.open){ e.preventDefault(); e.stopImmediatePropagation(); vuiClose(); } },true); } }
