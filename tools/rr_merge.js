@@ -53,8 +53,8 @@ function cut(t,Q){let pcs=[t];for(const q of Q){const nx=[];for(let poly of pcs)
    rep.strip_m[side]+=L;if(whole){if(ends[k]&&ends[k+1])Qd(tie,a.o,b.o,ends[k+1],ends[k]);else rep.tie_open++}}
   /* Each free end falls longitudinally at 1V:3H to the shown ground (with heightfield fallback). */
   for(const [station,direction] of [[st[0],[-(D[1][0]-D[0][0]),-(D[1][2]-D[0][2])]],[st[st.length-1],[D[D.length-1][0]-D[D.length-2][0],D[D.length-1][2]-D[D.length-2][2]]]]){
-   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.f1,station.t,station.o],direction,Hend,R,{horizontalPerVertical:3,maxDistance:15});
-   if(!cap.closed){rep.end_open_reasons[cap.reason]=(rep.end_open_reasons[cap.reason]||0)+1;continue}
+   if(station.br||station.high)continue;const cap=closeStripEnd([station.e,station.f1,station.t,station.o],direction,Hend,R,{horizontalPerVertical:3,maxDistance:20});
+   if(!cap.closed){rep.end_open_reasons[cap.reason]=(rep.end_open_reasons[cap.reason]||0)+1;(rep.end_open_list=rep.end_open_list||[]).push({side,s_m:Math.round(station.s),reason:cap.reason,e_xyz:station.e.map(v=>+v.toFixed(1))});continue}
    rep.end_slopes++;for(const f of cap.faces){T(endSlope,...f);let q=f.map(p=>[p[0],p[2]]),ar=area(q);if(Math.abs(ar)>.01)quads.push(ar>0?q:q.reverse())}
   }
  }
