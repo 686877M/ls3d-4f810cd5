@@ -10,10 +10,10 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 28,
+      "rev": 30,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road landscape in 3D: continuous dual-carriageway OpenDRIVE ring with IN02, IN04, IN05, IN06 and IN08, sourced terrain/buildings, drainage, planting, irrigation and surroundings, per-system loading, and an off-by-default IN05 detailed trial system.",
-      "qa": "projects/rr/rr_revision_28.md"
+      "note": "Regional Ring Road 3D rev 30: confirmed Section B (0-1m flat, 1-2m 1:1 slope, 2-24m textured sand cut under beds), 4 typed planting toggles (groundcover, purple shrub 0.6-0.8m, Ficus hedge 2.5-3.5m, round-crown trees 4-5m), upgraded IN05 twin bridge (girders, crossheads, 1.2m columns, bearings, ribbed parapet, riprap, approach slabs), 1m median barrier, and clean-out risers.",
+      "qa": "docs/rr_revision_30.md"
     },
     {
       "name": "Sewage Lift Station",
