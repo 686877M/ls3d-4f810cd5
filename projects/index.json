@@ -10,10 +10,10 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 32,
+      "rev": 34,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road 3D rev 32: glTF monorail_train_loop path animation (player PR #10), 208 OSM buildings with real bv2/OSM heights (sources in models/rr_buildings_meta.json), 3 remaining non-cut strip ends documented by chainage, IN02 open pending CAD.",
-      "qa": "docs/rr_revision_32.md"
+      "note": "Regional Ring Road 3D rev 34 (F681-3153, 2022-07-21): real CT-table trees (7m/5m, 2,145 kept, 80 removed on roads, no grid), IN08-only planted loop infields + 100mm white gravel/rip-rap, per-interchange m2 & density (APT COR 20/m2, HEM FUL 9/m2), 5+bus+service lane -1% crossfall (pavement TBD), 3-3.5m outer hedge marked from site photos.",
+      "qa": "docs/rr_revision_34.md"
     },
     {
       "name": "Sewage Lift Station",
