@@ -10,10 +10,10 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 19,
+      "rev": 32,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road landscape in 3D: continuous dual-carriageway OpenDRIVE ring with IN02, IN04, IN05, IN06 and IN08, sourced terrain/buildings, drainage, planting, irrigation and surroundings, per-system loading, and an off-by-default IN05 detailed trial system.",
-      "qa": "projects/rr/rr_revision_19.md"
+      "note": "Regional Ring Road 3D rev 32: glTF monorail_train_loop path animation (player PR #10), 208 OSM buildings with real bv2/OSM heights (sources in models/rr_buildings_meta.json), 3 remaining non-cut strip ends documented by chainage, IN02 open pending CAD.",
+      "qa": "docs/rr_revision_32.md"
     },
     {
       "name": "Sewage Lift Station",
