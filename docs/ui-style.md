@@ -30,7 +30,8 @@ These rules govern the 3D viewer control dock (`#vui`, `#vuiBar`, `#vuiPop`) in 
    - **Reset / Exit** (`↺` / `✕`) — resets view, or turns red **Exit** in full screen.
    - **Photos** (`◎`) — opens the site photos gallery.
 4. **Dropdown panel (`#vuiPop`):** Stacked above `#vuiBar` in a flex column so it can never overlap `#vuiBar`. Height is dynamically capped to `host.clientHeight - bar.offsetHeight - 26`.
-5. **Responsive breakpoints:**
-   - **1440 px / 768 px:** Right-aligned auto-width toolbar with horizontal icon + label buttons (`min-width: 44px; height: 44px`).
-   - **≤ 600 px (375 px phone):** Full-width 5-column equal grid (`repeat(5, minmax(0, 1fr))`) spanning `left: 8px; right: 8px` with stacked icon + short label (`10px`, `9.5px` at `≤ 390px`) so all 5 controls stay on one row with zero clipping or overlap.
+5. **Responsive breakpoints (host-width + viewport aware):**
+   - **Host ≥ 560 px (1440 px dashboard & full screen):** Right-aligned auto-width toolbar with horizontal icon + label buttons (`min-width: 44px; height: 44px`).
+   - **Host < 560 px (768 px split dashboard pane & 375 px phone):** JS toggles `.vui-narrow` on `#vui`, compacting `#vuiBar` into a 5-column equal grid (`repeat(5, minmax(0, 1fr))`) with stacked icon + short label (`10px`, `9.5px` at `≤ 390px`).
+   - **Dashboard clearance (`#view:not(.xfs)`):** `#vui` sits at `bottom: 38px` and leaves `left: 48px` clearance (`max-width: calc(100% - 58px)`) so it never collides with the left vertical toolbar (`+ / - / PNG`) or the bottom-left site chip (`الموقع العام`).
 6. **Dismissal & accessibility:** Outside tap (`pointerdown`) and `Escape` close `#vuiPop`; focus rings use `2px solid var(--vui-accent)`; all controls expose `aria-label`, `title`, and `aria-expanded` where applicable.

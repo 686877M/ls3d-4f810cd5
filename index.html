@@ -12675,6 +12675,12 @@ function vuiCss(){ if(document.getElementById('vuiCss'))return; const s=document
 '#vuiG3 input{display:block;width:100%;box-sizing:border-box;margin:4px 0;padding:8px;min-height:40px;border-radius:var(--vui-r);border:1px solid var(--vui-line);background:rgba(0,0,0,.32);color:var(--vui-fg)}',
 '#vuiG3 .vuirow input{width:88px;flex:0 0 88px;margin:0}',
 '#vuiPop .hint{font-size:11px;opacity:.78;margin:2px 0 4px;line-height:1.35}',
+'#view:not(.xfs) #vui{max-width:calc(100% - 58px);bottom:38px}',
+'#vui.vui-narrow{left:48px;right:8px;align-items:stretch}',
+'#view.xfs #vui.vui-narrow{left:8px;right:8px}',
+'#vui.vui-narrow #vuiPop{width:100%}',
+'#vui.vui-narrow #vuiBar{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}',
+'#vui.vui-narrow #vuiBar button{flex-direction:column;gap:2px;padding:4px 2px;font-size:10px;min-width:0}',
 '@media (max-width:600px){#vui{left:8px;right:8px;align-items:stretch}#vuiPop{width:100%}#vuiBar{width:100%;grid-template-columns:repeat(5,minmax(0,1fr))}#vuiBar button{flex-direction:column;gap:2px;padding:4px 2px;font-size:10px;min-width:0}}',
 '@media (max-width:390px){#vuiBar button{font-size:9.5px;height:44px;padding:3px 1px}#vuiActs button{font-size:11px;padding:0 4px}#vuiFind{font-size:16px}}',
 '@media (max-width:900px),(pointer:coarse){#vuiFind{font-size:16px}#vuiPop input[type=checkbox]{width:22px;height:22px}}',
@@ -12737,15 +12743,15 @@ function vuiSync(){ if(!VUI.root)return; VUI.rows.forEach(r=>{ if(r.opt){ const 
  if(VUI.bar&&VUI.bar.reset){ const r=VUI.bar.reset; r.txt.textContent=fs?b2('Exit','خروج'):b2('Reset','إعادة'); r.ico.textContent=fs?'✕':'↺'; r.btn.classList.toggle('is-exit',fs); r.btn.title=fs?b2('Exit full screen','خروج من الشاشة الكاملة'):b2('Reset view','إعادة المنظور'); }
  let geo=null; try{ geo=typeof g3dGeo==='function'&&g3dGeo(); }catch(e){} const g3=VUI.root.querySelector('#vuiG3'); if(g3)g3.classList.toggle('on',!!geo);
  if(geo&&VUI.g3ui){ let g=null; try{ g=G3D; }catch(e){} if(g){ const on=!!g.on, label=b2('Google 3D','جوجل 3D')+(g.busy?' …':''); if(VUI.g3ui.nm.textContent!==label)VUI.g3ui.nm.textContent=label; VUI.g3ui.btn.setAttribute('aria-pressed',on?'true':'false'); VUI.g3ui.btn.style.background=on?'var(--vui-ok)':''; const has=!!g3dKey(); const ht=has?b2('A key is kept in this tab, or in the passphrase vault when it is unlocked.','المفتاح في التاب ده، أو في خزنة كلمة السر لو مفتوحة.'):b2('Paste a key. It stays in this tab only unless the passphrase vault is unlocked.','الصق المفتاح. هيفضل في التاب ده بس إلا لو خزنة كلمة السر مفتوحة.'); if(VUI.g3ui.hint.textContent!==ht)VUI.g3ui.hint.textContent=ht; } } }
-function vuiFit(){ const host=vuiHost(); if(!host||!VUI.root)return; const pop=VUI.root.querySelector('#vuiPop'), bar=VUI.root.querySelector('#vuiBar'); if(!pop)return; const h=host.clientHeight||240, bh=(bar&&bar.offsetHeight)||52, room=Math.max(120,h-bh-26), frac=h>=640?.62:.52; pop.style.maxHeight=Math.min(room,Math.round(h*frac))+'px';
+function vuiFit(){ const host=vuiHost(); if(!host||!VUI.root)return; const hw=host.clientWidth||window.innerWidth||800; const fs=!!(typeof SYX!=='undefined'&&SYX.fs); VUI.root.classList.toggle('vui-narrow',hw<560); const pop=VUI.root.querySelector('#vuiPop'), bar=VUI.root.querySelector('#vuiBar'); if(!pop)return; const h=host.clientHeight||240, bh=(bar&&bar.offsetHeight)||52, room=Math.max(120,h-bh-(fs?24:56)), frac=h>=640?.64:.72; pop.style.maxHeight=Math.min(room,Math.round(h*frac))+'px';
   /* Keep the dock inside the 3D host and clear of the left #tools strip. A dashboard pane can be much narrower than the window. */
   const tools=host.querySelector('#tools'); let inset=8;
-  if(tools){ const hr=host.getBoundingClientRect(), tr=tools.getBoundingClientRect(); if(tr.width>0&&tr.height>0) inset=Math.max(8, Math.round(tr.right-hr.left+6)); }
-  const tight=host.clientWidth<560;
+  if(tools){ const hr=host.getBoundingClientRect(), tr=tools.getBoundingClientRect(); if(tr.width>0&&tr.height>0&&(!fs||tr.bottom>hr.bottom-bh-20)) inset=Math.max(8, Math.round(tr.right-hr.left+6)); }
+  const tight=hw<560;
   VUI.root.style.left=tight?(inset+'px'):'';
   VUI.root.style.right=tight?'8px':'';
   VUI.root.style.maxWidth=tight?'none':'';
-  VUI.root.classList.toggle('icons', host.clientWidth-inset-8<250);
+  VUI.root.classList.toggle('icons', hw-inset-8<250);
 }
 function vuiEnsure(){ vuiCss(); const host=vuiHost(); if(!host||!vuiWant()){ if(VUI.root){ VUI.root.remove(); VUI.root=null; VUI.sig=''; VUI.rows=[]; VUI.groups={}; VUI.fs=null; VUI.g3ui=null; VUI.bar=null; } return null; }
  if(!VUI.root){ VUI.root=el('div',{id:'vui'}); const pop=el('div',{id:'vuiPop',dir:b2('ltr','rtl'),role:'dialog','aria-label':b2('Layers, views and Google 3D','الطبقات والمناظير وجوجل 3D')});
@@ -12769,8 +12775,9 @@ function vuiEnsure(){ vuiCss(); const host=vuiHost(); if(!host||!vuiWant()){ if(
   const bPh=mk('photos','◎','Photos','صور',()=>vuiRunPhotos());
   bar.append(bLay.btn,bVw.btn,bMs.btn,bRs.btn,bPh.btn); VUI.bar={layers:bLay,views:bVw,measure:bMs,reset:bRs,photos:bPh};
   VUI.root.append(pop,bar);
-  if(!VUI.hook){ VUI.hook=1; document.addEventListener('pointerdown',e=>{ if(!VUI.open||!VUI.root)return; if(VUI.root.contains(e.target))return; vuiClose(); e.stopPropagation(); },true); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&VUI.open){ e.preventDefault(); e.stopImmediatePropagation(); vuiClose(); } },true); } }
- if(VUI.root.parentNode!==host)host.appendChild(VUI.root); const dock=document.getElementById('ggpBar'); VUI.root.style.bottom=(dock&&dock.classList.contains('ggpF'))?'46px':'';
+  if(!VUI.hook){ VUI.hook=1; document.addEventListener('pointerdown',e=>{ if(!VUI.open||!VUI.root)return; if(VUI.root.contains(e.target))return; vuiClose(); e.stopPropagation(); },true); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&VUI.open){ e.preventDefault(); e.stopImmediatePropagation(); vuiClose(); } },true); window.addEventListener('resize',()=>{ try{ vuiFit(); }catch(e){} }); } }
+ if(VUI.root.parentNode!==host)host.appendChild(VUI.root); const dock=document.getElementById('ggpBar'); if(dock&&dock.classList.contains('ggpF'))VUI.root.style.bottom='46px'; else VUI.root.style.bottom='';
+ vuiFit();
  if(VUI.bar){ VUI.bar.layers.btn.setAttribute('aria-expanded',VUI.open&&VUI.tab==='layers'?'true':'false'); VUI.bar.layers.btn.setAttribute('data-tab',VUI.tab==='layers'?'1':'0'); VUI.bar.views.btn.setAttribute('aria-expanded',VUI.open&&VUI.tab==='views'?'true':'false'); VUI.bar.views.btn.setAttribute('data-tab',VUI.tab==='views'?'1':'0'); }
  VUI.root.classList.toggle('open',!!VUI.open); return VUI.root; }
 function vuiPaint(){ const root=vuiEnsure(); if(!root)return; vuiSync(); vuiFit(); if(!VUI.open)return; const sig=vuiSig(); if(sig!==VUI.sig){ VUI.sig=sig; vuiBuildLayers(); vuiFilter(); } vuiSync();

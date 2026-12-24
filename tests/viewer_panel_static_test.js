@@ -6,6 +6,8 @@ assert.match(h, /const VUI=.*quick:null.*bar:null/, 'quick options and toolbar s
 assert.match(h, /--vui-h:44px;--vui-gap:6px;--vui-r:10px/, 'unified design tokens present');
 assert.match(h, /#vuiBar\{display:grid;grid-template-columns:repeat\(5,auto\)/, 'five-button quick-options bar');
 assert.match(h, /#vuiActs\{display:grid;grid-template-columns:repeat\(3/, 'three equal quick options inside panel');
+assert.match(h, /#vui\.vui-narrow #vuiBar/, 'host-width narrow dock rule prevents 768px dashboard overlap');
+assert.match(h, /#view:not\(\.xfs\) #vui\{max-width:calc\(100% - 58px\);bottom:38px\}/, 'dashboard clearance keeps left toolbar and site chip clear');
 assert.match(h, /@media \(max-width:600px\)/, 'compact phone toolbar rule');
 assert.match(h, /@media \(max-width:390px\)/, '375/390 px phone width rule');
 assert.match(h, /const view=el\('details',\{id:'vuiView'\}/, 'Views is a collapsible dropdown');
