@@ -10,10 +10,10 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 32,
+      "rev": 33,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road 3D rev 32: glTF monorail_train_loop path animation (player PR #10), 208 OSM buildings with real bv2/OSM heights (sources in models/rr_buildings_meta.json), 3 remaining non-cut strip ends documented by chainage, IN02 open pending CAD.",
-      "qa": "docs/rr_revision_32.md"
+      "note": "Regional Ring Road 3D rev 33: 0.8 m barrier, 3-5 m bare sand strip, all 23 real bed species colored/sized, continuous 3.0-3.5 m outer hedge (pale thin stems), irregular 3-5 m main-line trees, loop bands & white-trunked hedge/trees, haunched monorail viaduct w/ round flared-cap piers, slip-road kerbs, 80 legacy trees + 25,556 bed tris removed from paved roads.",
+      "qa": "docs/rr_revision_33.md"
     },
     {
       "name": "Sewage Lift Station",
