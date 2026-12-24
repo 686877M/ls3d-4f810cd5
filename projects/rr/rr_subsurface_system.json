@@ -1,0 +1,17 @@
+{
+  "item": {
+    "id": "subsurface",
+    "ar": "الصرف تحت السطحي",
+    "en": "Sub-surface drainage",
+    "models": [
+      "models/rr_subsurface.glb"
+    ],
+    "groups": [
+      "sew"
+    ],
+    "on": false,
+    "info": "models/rr_drainage.json"
+  },
+  "ext_key": "models/rr_subsurface.glb",
+  "ext_value": "projects/rr/rr_subsurface.glb.gz?h=ec6be4eb4e59"
+}
