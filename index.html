@@ -2767,7 +2767,7 @@ h2{font-size:14px;font-weight:600;margin:4px 0 6px}h3{font-size:11px;font-weight
 .xb .xi{stroke-width:var(--xsw,1.5)}
 .xw>.hd{height:21px;background:var(--xd2);border-bottom:1px solid #000;font-weight:500}
 #xSt{background:var(--xd);border-top:1px solid #000;color:#97a1ad}
-#tools button{width:30px;height:30px;border-radius:var(--xr,3px);font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent)}#view{background:var(--scene)}
+#tools{max-height:calc(100% - 20px);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#tools::-webkit-scrollbar{display:none}#tools button{width:30px;height:30px;border-radius:var(--xr,3px);font-size:13px;background:color-mix(in srgb,var(--panel) 88%,transparent)}#view{background:var(--scene)}
 .xmenu{padding:3px;font-size:12px}.xmenu .xm{padding:4px 9px;border-radius:2px}.xmenu .hh{text-transform:uppercase;letter-spacing:.4px;font-size:10px}
 .xmini button{width:30px;height:30px}
 .pane{font-size:12.5px}.chips button,.tabs button{border-radius:var(--xr,3px)}.steps button{border-radius:var(--xr,3px)}
@@ -16560,7 +16560,7 @@ const keep=f=>function(){ noDock++; DK.clear(); prev=null; try{ return f.apply(t
 wxPreset=keep(wxPreset); if(typeof wtApply==='function')wtApply=keep(wtApply);
 const _wp=wxPlace; wxPlace=function(id){ const r=_wp.apply(this,arguments), w=WX.win[id], l=WX.lay[id]; if(!w||!l||!l.open||l.max)return r; const [W,H]=G(()=>wxSize())||[innerWidth,innerHeight];
 let ww=Math.min(W,Math.max(parseFloat(w.style.width)||0,W>=600?160:0)), x=Math.max(0,Math.min(parseFloat(w.style.left)||0,W-ww)), y=Math.max(0,Math.min(parseFloat(w.style.top)||0,H-21));
-Object.assign(w.style,{width:Math.round(ww)+'px',left:Math.round(x)+'px',top:Math.round(y)+'px'}); return r; };
+Object.assign(w.style,{width:Math.round(ww)+'px',left:Math.round(x)+'px',top:Math.round(y)+'px'}); /* Dec 28 rev 35: a window widened to its 160px minimum no longer covers the window beside it */ const vy=(a,b)=>a.fy<b.fy+b.fh-1e-3&&b.fy<a.fy+a.fh-1e-3, fit=k=>{ const fw=WX.win[k], fl=WX.lay[k]; if(!fw||!fl||!fl.open||fl.max||fl.min)return; let L=parseFloat(fw.style.left)||0, Wd=parseFloat(fw.style.width)||0; Object.keys(WX.lay).forEach(j=>{ if(j===k)return; const o=WX.lay[j], ow=WX.win[j]; if(!o||!ow||!o.open||o.max||o.min||!vy(o,fl))return; const fr=(o.fx+o.fw)*W, ar=(parseFloat(ow.style.left)||0)+(parseFloat(ow.style.width)||0); if(Math.abs(fr-fl.fx*W)<2&&ar>L+1){ const d=ar-L; L+=d; Wd=Math.max(120,Wd-d); } }); fw.style.left=Math.round(L)+'px'; fw.style.width=Math.round(Wd)+'px'; }; G(()=>{ fit(id); Object.keys(WX.lay).forEach(k=>{ const o=WX.lay[k]; if(k!==id&&o&&o.open&&vy(o,l)&&Math.abs(o.fx*W-(l.fx+l.fw)*W)<2)fit(k); }); }); return r; };
 let rt=0; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ G(()=>Object.keys(WX.lay).forEach(wxPlace)); G(()=>resize()); },150); }); }
 if(typeof PXX!=='undefined'&&typeof PS!=='undefined'){
 const Z=['day','week','month'], say=()=>G(()=>xSt(b2('Timescale: ','مقياس الزمن: ')+PS.zoom)), redraw=()=>{ G(()=>gtRefresh()); G(()=>p6Refresh()); };
