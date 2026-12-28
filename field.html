@@ -169,6 +169,7 @@ function flRender(){ const R=document.getElementById('app'); if(!R)return; const
    h('textarea',{rows:3,placeholder:b2('What did you see?','شفت إيه؟'),oninput:e=>{ FL.note=e.target.value; }},FL.note),
    h('div',{class:'small'},FL.photo?syImg(FL.photo.sha256):'',[FL.photo?b2('photo ✓','صورة ✓'):'',FL.pos?'GPS ±'+Math.round(FL.pos.acc)+' m ('+b2('not for setting-out','مش للتوقيع')+')':'',FL.qr?'QR: '+FL.qr:'',FL.audio?b2('voice ✓','صوت ✓'):''].filter(Boolean).join(' · ')),
    h('button',{class:'big save',text:b2('Save record','احفظ التسجيل'),onclick:flSave}),h('div',{class:'msg',text:FL.msg})),
+  fesSection(),
   h('section',{},h('b',{text:b2('Sync','المزامنة')+' · '+b2('waiting ','منتظر ')+wait}),
    S.token?'':h('div',{},I('url','https://server.company.com'),I('proj',b2('project id','كود المشروع')),I('email','e-mail','email'),I('pw',b2('password','كلمة السر'),'password'),
     h('button',{text:b2('Sign in','دخول'),onclick:async()=>{ try{ await syLogin(S.url,S.email,FL.pw,S.proj); FL.pw=''; FL.msg=''; }catch(e){ FL.msg=String(e.message||e); } flRender(); }})),
@@ -177,6 +178,31 @@ function flRender(){ const R=document.getElementById('app'); if(!R)return; const
    h('div',{class:'small',text:(S.email||'')+(S.dev?' · '+S.dev:'')+(S.stop?' · '+syStopMsg(S.stop):'')+(SY.err?' · '+SY.err:'')+(SY.log[0]?' · '+SY.log[0]:'')})),
   h('section',{},h('b',{text:b2('Records','التسجيلات')+' ('+DATA.field.obs.length+')'}),DATA.field.obs.slice(0,30).map(ob=>h('div',{class:'rec'},ob.photoSha?syImg(ob.photoSha):'',String(ob.at||'').slice(0,16).replace('T',' ')+' · '+(ob.kind||'')+' · '+String(ob.note||'').slice(0,60)+(ob.audioSha?' · 🎙':'')+(ob.pos?' · ±'+Math.round(ob.pos.acc)+' m':'')+' · '+(ob.fromDev?'⇣':ob.synced?'✓':'…')))));
 }
+/* ===== Element status entry (2026-12-28): the site engineer records rebar / formwork / poured per element (building + mark or GlobalId);
+   kept on this phone in localStorage 'xto-field-es' and shared as a CSV that the office imports in T.O X (Element status > Import CSV). ===== */
+const FES={k:'xto-field-es',b:'',el:'',st:'rebar',d:'',list:(()=>{ try{ return JSON.parse(localStorage.getItem('xto-field-es')||'[]'); }catch(e){ return []; } })()};
+const fesToday=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+function fesSave(){ try{ localStorage.setItem(FES.k,JSON.stringify(FES.list)); return true; }catch(e){ flMsg(b2('Phone storage full: share the CSV, then clear.','مساحة الموبايل خلصت: ابعت الـ CSV وبعدين امسح.')); return false; } }
+function fesAdd(){ const b=String(FES.b||'').trim().toUpperCase(), e=String(FES.el||FL.qr||'').trim(), d=FES.d||fesToday();
+ if(!/^\d{1,3}(-?[A-Z])?$/.test(b))return flMsg(b2('Type the building, like 30-L.','اكتب المبنى، زي 30-L.'));
+ if(!e)return flMsg(b2('Type the element mark (like L-CO-0012) or scan its QR.','اكتب علامة العنصر (زي L-CO-0012) أو امسح الـ QR بتاعه.'));
+ FES.list.unshift({date:d,building:b,element:e,stage:FES.st,note:'',source:'field',at:new Date().toISOString()}); if(fesSave()){ FES.el=''; FL.qr=''; FL.msg=b2('Saved: ','اتسجل: ')+b+' '+e; } flRender(); }
+function fesCsv(){ const q=x=>{ x=String(x==null?'':x); return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; };
+ return '\uFEFF'+['date,building,element,stage,note,source'].concat(FES.list.slice().reverse().map(r=>[r.date,r.building,r.element,r.stage,r.note,r.source].map(q).join(','))).join('\r\n')+'\r\n'; }
+async function fesShare(){ if(!FES.list.length)return flMsg(b2('Nothing recorded yet.','لسه مفيش تسجيلات.')); const name='GG_status_field_'+fesToday()+'.csv', blob=new Blob([fesCsv()],{type:'text/csv'});
+ try{ const file=new File([blob],name,{type:'text/csv'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
+ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); }
+function fesSection(){ const ST=[['rebar',b2('Rebar','حديد')],['formwork',b2('Formwork','شدة')],['poured',b2('Poured','اتصب')]];
+ return h('section',{'data-fes':'1'},h('b',{text:b2('Element status','حالة العناصر')+' ('+FES.list.length+')'}),
+  h('div',{class:'row'},h('input',{style:'flex:1;width:auto',value:FES.b,placeholder:b2('Building, like 30-L','المبنى، زي 30-L'),'data-fes':'b',oninput:e=>{ FES.b=e.target.value; }}),
+   h('input',{style:'flex:2;width:auto',value:FES.el||FL.qr||'',placeholder:b2('Element mark or QR','علامة العنصر أو QR'),'data-fes':'el',oninput:e=>{ FES.el=e.target.value; }})),
+  h('div',{class:'row'},...ST.map(([k,t])=>h('button',{'data-fes':'st-'+k,style:FES.st===k?'background:#2a7;border-color:#2a7;color:#fff':'',text:t,onclick:()=>{ FES.st=k; flRender(); }})),
+   h('input',{type:'date',style:'flex:1;width:auto',value:FES.d||fesToday(),'data-fes':'d',onchange:e=>{ FES.d=e.target.value; }})),
+  h('button',{class:'big save','data-fes':'add',text:b2('Record stage','سجّل المرحلة'),onclick:fesAdd}),
+  h('div',{class:'row'},h('button',{'data-fes':'share',text:b2('Share CSV with the office','ابعت CSV للمكتب'),onclick:()=>fesShare().catch(()=>{})}),
+   h('button',{'data-fes':'clear',text:b2('Clear after sending','امسح بعد الإرسال'),onclick:()=>{ if(!FES.list.length||!confirm(b2('Clear the recorded stages from this phone? Share the CSV first.','تمسح التسجيلات من الموبايل ده؟ ابعت الـ CSV الأول.')))return; FES.list=[]; fesSave(); flRender(); }})),
+  h('div',{class:'small',text:b2('The office imports the file in T.O X: Element status, Import CSV. A later stage counts the earlier ones as done.','المكتب بيستورد الملف في T.O X: حالة العناصر، استيراد CSV. المرحلة الأعلى معناها اللي قبلها خلص.')}),
+  FES.list.slice(0,10).map(r=>h('div',{class:'rec'},r.date+' · '+r.building+' · '+r.element+' · '+(ST.find(x=>x[0]===r.stage)||[0,r.stage])[1]))); }
 SY.onDone=flRender; addEventListener('online',flRender); addEventListener('offline',flRender);
 document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 addEventListener('DOMContentLoaded',flRender); if(document.readyState!=='loading')flRender();
