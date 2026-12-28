@@ -6,6 +6,7 @@ site/index.test.html
 # internal: never public (kept in private repo 686877M/tox-private-archive)
 /docs/*
 !/docs/rr_subsurface.md
+!/docs/rr_estimates.md
 /src/
 /tools/
 /skills/
