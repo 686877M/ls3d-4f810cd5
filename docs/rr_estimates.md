@@ -1,10 +1,10 @@
-# Regional Ring Road: estimated numbers in rev 34 and rev 35
+# Regional Ring Road: estimated numbers in rev 34, 35 and 36
 
 One table of every number in the RR model that was not read from a drawing, a survey or a measured data set, with where it came from and what would confirm it. Built from `docs/rr_revision_30.md` to `docs/rr_revision_34.md`, `docs/rr_subsurface.md` and the 64 site photos taken on 2026-12-23.
 
 **About the site photos:** the 64 photos have no GPS and no object of known size next to the hedge or the monorail, so they confirm **shapes only**. No number below was changed from a photo in rev 35. Rev 33 and rev 34 tag the outer hedge "from site photos", but rev 33's own notes say the photo folder was not on disk when it was built, so those heights came from the owner's spec, not from the photos.
 
-**Not touched:** the road cross-section (1 m drop over 3 m then 22 m sand, against 2 m plus 1:1), which waits on the owner's choice.
+**Road-side section (rev 36):** the only section drawing found is the sketch attached to RFI `ME-RR-MEP-RFI-01` (31-07-2022, `SKECH PLAN SEC`): road level, a **3.00 m** slope, a **0.8535 m** level difference, then **22.00 m** flat. Rev 36 uses those three numbers. The sketch draws the planted level **above** the road; the owner's earlier word was a drop below the road, so rev 36 keeps the drop and the direction is still to confirm. No asphalt shop drawing or typical section with pavement layers was found (the sub-surface drainage file has none).
 
 | # | Item | Number in the model | Where it came from | What the photos show | What would confirm it |
 |---:|---|---|---|---|---|
@@ -18,9 +18,10 @@ One table of every number in the RR model that was not read from a drawing, a su
 | 8 | Monorail train | 4 cars, 20 m/s, 711.6 s loop over 7,116 m | Estimated (rev 32) | No train visible in the photos | Operator data, if it matters for the display |
 | 9 | Median barrier | 0.80 m (rev 33, lowered from 1.00 m) | Owner spec | Low concrete barrier at the kerb (photos 52–55, 60–64) | Road furniture standard drawing |
 | 10 | Kerb section | 0.20 × 0.15 m, embedded 0.05 m | Typical value (rev 33) | Concrete kerbs on the slip roads | Road standard drawing |
-| 11 | Bare sand beside the kerb | First 3–5 m | Owner spec (rev 33) | Bare sand strip between the kerb and the planting (photos 2, 10, 13, 14, 52, 53) | Owner's section choice (see "Not touched") |
+| 11 | Road-side strip section | 0–3 m slope from the kerb, 0.85 m below road, then 22 m flat (rev 36) | 2022 RFI sketch for the numbers; owner for the direction | Bare sand between the barrier and the planting; in photo 14 the planting looks higher than the sand at the barrier | Owner to confirm up or down; an approved typical cross-section |
+| 11b | Bare sand beside the kerb | First 3–5 m | Owner spec (rev 33) | Bare sand strip between the kerb and the planting (photos 2, 10, 13, 14, 52, 53) | Approved typical cross-section |
 | 12 | Sand look | Procedural texture, 8 m repeat | Visual estimate (rev 30) | Light beige sand | Not a measured value |
-| 13 | End slopes of the strip | 1V:3H, 20 m reach | Estimated (rev 30–32) | — | Survey at the strip ends; 3 open ends are listed by chainage in rev 32 |
+| 13 | End slopes of the strip | 1V:3H, 20 m reach (top edge moved with the rev 36 strip) | Estimated (rev 30–32) | — | Survey at the strip ends; 3 open ends are listed by chainage in rev 32 |
 | 14 | Main-line trees in front of the hedge | 233 trees, 3.1–5.0 m, 22–44 m spacing | Owner prompt spec (rev 33) | A few young, irregular trees (photos 6, 9, 12) | Planting sheet for the main line |
 | 15 | Interchange loop trees | 9,073 trees, 4.2–5.0 m | Estimated spacing (rev 33) | — | Shrub and tree sheets per interchange |
 | 16 | `MOR OLE` tree height | 5.0 m | Marked "assumed" in `rr_planting.json` | — | Plant schedule |
