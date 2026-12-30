@@ -10,9 +10,9 @@
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 36,
+      "rev": 37,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road 3D rev 36: road-side strip re-shaped to the 2022 section sketch (3 m slope, 0.85 m, then 22 m) and the rev 33/34 sand, hedge, trees and bed layers now load. Rev 35: + sub-surface drainage switch (57 clean-outs, 55 pipes, 504 labels, off at start). Rev 34 (F681-3153, 2022-07-21): real CT-table trees (7m/5m, 2,145 kept, 80 removed on roads, no grid), IN08-only planted loop infields + 100mm white gravel/rip-rap, per-interchange m2 & density (APT COR 20/m2, HEM FUL 9/m2), 5+bus+service lane -1% crossfall (pavement TBD), 3-3.5m outer hedge marked from site photos.",
+      "note": "Regional Ring Road 3D rev 37: IN06 holes at the cut walls and side slopes closed, median barriers in their own concrete colour. Rev 36: road-side strip re-shaped to the 2022 section sketch (3 m slope, 0.85 m, then 22 m) and the rev 33/34 sand, hedge, trees and bed layers now load. Rev 35: + sub-surface drainage switch (57 clean-outs, 55 pipes, 504 labels, off at start). Rev 34 (F681-3153, 2022-07-21): real CT-table trees (7m/5m, 2,145 kept, 80 removed on roads, no grid), IN08-only planted loop infields + 100mm white gravel/rip-rap, per-interchange m2 & density (APT COR 20/m2, HEM FUL 9/m2), 5+bus+service lane -1% crossfall (pavement TBD), 3-3.5m outer hedge marked from site photos.",
       "qa": "docs/rr_revision_34.md"
     },
     {
