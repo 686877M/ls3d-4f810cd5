@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1714"><meta name="x-build" content="20261201-161912"><title>T.O X Field</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#1b1714;color:#eee}
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self'; manifest-src 'self'; frame-src https://tox-6868.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b1714"><meta name="x-build" content="20261201-161912"><title>T.O X Field</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#1b1714;color:#eee}
 header{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#2a231e;position:sticky;top:0}header .sm{margin-inline-start:auto}
 section{padding:10px 12px;border-bottom:1px solid #3a322b}.row{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 button,select,input,textarea{font:inherit;color:inherit;background:#332b25;border:1px solid #5a4d42;border-radius:8px;padding:8px 10px;margin:2px}
@@ -179,19 +179,55 @@ function flRender(){ const R=document.getElementById('app'); if(!R)return; const
   h('section',{},h('b',{text:b2('Records','التسجيلات')+' ('+DATA.field.obs.length+')'}),DATA.field.obs.slice(0,30).map(ob=>h('div',{class:'rec'},ob.photoSha?syImg(ob.photoSha):'',String(ob.at||'').slice(0,16).replace('T',' ')+' · '+(ob.kind||'')+' · '+String(ob.note||'').slice(0,60)+(ob.audioSha?' · 🎙':'')+(ob.pos?' · ±'+Math.round(ob.pos.acc)+' m':'')+' · '+(ob.fromDev?'⇣':ob.synced?'✓':'…')))));
 }
 /* ===== Element status entry (2026-12-28): the site engineer records rebar / formwork / poured per element (building + mark or GlobalId);
-   kept on this phone in localStorage 'xto-field-es' and shared as a CSV that the office imports in T.O X (Element status > Import CSV). ===== */
+   kept on this phone in localStorage 'xto-field-es'. When the phone is online and signed in with Google (same account as T.O X), each entry is also
+   written to Firestore (collection field_status, one document per entry, owner = the signer; rules in firestore.rules). The office pulls them in
+   T.O X (Element status > Pull site entries). The CSV share stays as the offline fallback. ===== */
 const FES={k:'xto-field-es',b:'',el:'',st:'rebar',d:'',list:(()=>{ try{ return JSON.parse(localStorage.getItem('xto-field-es')||'[]'); }catch(e){ return []; } })()};
 const fesToday=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 function fesSave(){ try{ localStorage.setItem(FES.k,JSON.stringify(FES.list)); return true; }catch(e){ flMsg(b2('Phone storage full: share the CSV, then clear.','مساحة الموبايل خلصت: ابعت الـ CSV وبعدين امسح.')); return false; } }
 function fesAdd(){ const b=String(FES.b||'').trim().toUpperCase(), e=String(FES.el||FL.qr||'').trim(), d=FES.d||fesToday();
  if(!/^\d{1,3}(-?[A-Z])?$/.test(b))return flMsg(b2('Type the building, like 30-L.','اكتب المبنى، زي 30-L.'));
  if(!e)return flMsg(b2('Type the element mark (like L-CO-0012) or scan its QR.','اكتب علامة العنصر (زي L-CO-0012) أو امسح الـ QR بتاعه.'));
- FES.list.unshift({date:d,building:b,element:e,stage:FES.st,note:'',source:'field',at:new Date().toISOString()}); if(fesSave()){ FES.el=''; FL.qr=''; FL.msg=b2('Saved: ','اتسجل: ')+b+' '+e; } flRender(); }
+ FES.list.unshift({id:fesId(),date:d,building:b,element:e,stage:FES.st,note:'',source:'field',at:new Date().toISOString(),sent:false}); if(fesSave()){ FES.el=''; FL.qr=''; FL.msg=b2('Saved: ','اتسجل: ')+b+' '+e; } flRender(); fesPush(); }
 function fesCsv(){ const q=x=>{ x=String(x==null?'':x); return /[",\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x; };
  return '\uFEFF'+['date,building,element,stage,note,source'].concat(FES.list.slice().reverse().map(r=>[r.date,r.building,r.element,r.stage,r.note,r.source].map(q).join(','))).join('\r\n')+'\r\n'; }
 async function fesShare(){ if(!FES.list.length)return flMsg(b2('Nothing recorded yet.','لسه مفيش تسجيلات.')); const name='GG_status_field_'+fesToday()+'.csv', blob=new Blob([fesCsv()],{type:'text/csv'});
  try{ const file=new File([blob],name,{type:'text/csv'}); if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); return; } }catch(e){ if(e&&e.name==='AbortError')return; }
  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); }
+
+/* online save: Firebase compat (same project and sign-in as T.O X), loaded only when the page is online */
+const FESO={cfg:{apiKey:'AIzaSyDCCMTc4FkJN8usLiItPMgnbj_acngz5dM',authDomain:'tox-6868.firebaseapp.com',projectId:'tox-6868',appId:'1:205017790188:web:b02a0db3196437479e17c9'},
+ col:'field_status',proj:'garden_gate',fb:null,p:null,u:null,known:false,busy:false,err:'',last:''};
+function fesId(){ try{ if(crypto.randomUUID)return crypto.randomUUID(); }catch(e){} return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); }
+function fesoLoad(){ if(FESO.p)return FESO.p;
+ FESO.p=(async()=>{ for(const m of ['app','auth','firestore'])if(!(window.firebase&&(m==='app'||firebase[m])))await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://www.gstatic.com/firebasejs/11.0.2/firebase-'+m+'-compat.js'; s.onload=res; s.onerror=()=>rej(new Error('net')); document.head.appendChild(s); });
+  if(!firebase.apps.length)firebase.initializeApp(FESO.cfg); const fb={auth:firebase.auth(),db:firebase.firestore()};
+  await new Promise(r=>{ fb.auth.onAuthStateChanged(u=>{ FESO.u=u||null; const first=!FESO.known; FESO.known=true; if(first)r(); else{ flRender(); fesPush(); } }); });
+  return FESO.fb=fb; })();
+ FESO.p.catch(()=>{ FESO.p=null; }); return FESO.p; }
+function fesoWhy(e){ const c=String(e&&(e.code||e.message)||e); return /permission/i.test(c)?b2('The online rules are not published yet. Kept on this phone.','قواعد الحفظ الأونلاين لسه ما اتنشرتش. التسجيلات محفوظة على الموبايل.'):/net|unavailable|offline/i.test(c)?b2('No connection to Google. Kept on this phone.','مفيش اتصال بجوجل. التسجيلات محفوظة على الموبايل.'):c; }
+async function fesPush(){ if(FESO.busy||navigator.onLine===false||!FES.list.some(r=>!r.sent))return; let fb; try{ fb=await fesoLoad(); }catch(e){ FESO.err=fesoWhy(e); flRender(); return; }
+ const u=FESO.u; if(!u)return flRender(); FESO.busy=true; FESO.err=''; let n=0;
+ try{ const ts=firebase.firestore.FieldValue.serverTimestamp();
+  for(const r of FES.list.filter(x=>!x.sent).reverse()){ if(!r.id)r.id=fesId();
+   await fb.db.collection(FESO.col).doc(r.id).set({v:1,project:FESO.proj,uid:u.uid,email:u.email||'',date:r.date,building:r.building,element:r.element,stage:r.stage,note:String(r.note||'').slice(0,500),source:'field',at:ts});
+   r.sent=true; n++; fesSave(); }
+  if(n)FESO.last=b2('Sent online: ','اتبعت أونلاين: ')+n; }
+ catch(e){ FESO.err=fesoWhy(e); } finally{ FESO.busy=false; fesSave(); flRender(); } }
+async function fesSignIn(){ let fb; try{ fb=await fesoLoad(); }catch(e){ FESO.err=fesoWhy(e); return flRender(); }
+ const P=new firebase.auth.GoogleAuthProvider(); try{ await fb.auth.signInWithPopup(P); }
+ catch(e){ const c=String(e&&e.code||''); if(/popup-blocked|operation-not-supported|web-storage/.test(c)){ try{ await fb.auth.signInWithRedirect(P); return; }catch(x){ e=x; } }
+  if(!/popup-closed|cancelled-popup/.test(c))FESO.err=String(e&&e.message||e); }
+ flRender(); fesPush(); }
+function fesOnlineRow(){ const un=FES.list.filter(r=>!r.sent).length, off=navigator.onLine===false;
+ const line=off?b2('Offline: entries wait on this phone and go online by themselves later.','مفيش نت: التسجيلات مستنية على الموبايل وهتتبعت لوحدها بعدين.')
+  :!FESO.known?b2('Checking the online account…','بيشوف الحساب الأونلاين…')
+  :FESO.u?b2('Online as ','أونلاين باسم ')+(FESO.u.email||'')+(un?' · '+un+b2(' waiting',' مستني'):' · '+b2('all sent','كله اتبعت'))
+  :b2('Sign in with Google to save online. Until then entries stay on this phone.','ادخل بجوجل عشان تحفظ أونلاين. لحد ما تدخل التسجيلات على الموبايل بس.');
+ return h('div',{'data-fes':'online',class:'small',style:'margin:4px 0'},line,' ',
+  (!off&&FESO.known&&!FESO.u)?h('button',{'data-fes':'signin',text:b2('Sign in with Google','ادخل بجوجل'),onclick:()=>fesSignIn().catch(()=>{})}):'',
+  (!off&&FESO.u&&un)?h('button',{'data-fes':'push',text:FESO.busy?'…':b2('Send now','ابعت دلوقتي'),onclick:()=>fesPush().catch(()=>{})}):'',
+  FESO.err?h('div',{'data-fes':'err',style:'color:#c33',text:FESO.err}):'', FESO.last&&!FESO.err?h('div',{'data-fes':'last',text:FESO.last}):''); }
 function fesSection(){ const ST=[['rebar',b2('Rebar','حديد')],['formwork',b2('Formwork','شدة')],['poured',b2('Poured','اتصب')]];
  return h('section',{'data-fes':'1'},h('b',{text:b2('Element status','حالة العناصر')+' ('+FES.list.length+')'}),
   h('div',{class:'row'},h('input',{style:'flex:1;width:auto',value:FES.b,placeholder:b2('Building, like 30-L','المبنى، زي 30-L'),'data-fes':'b',oninput:e=>{ FES.b=e.target.value; }}),
@@ -199,11 +235,12 @@ function fesSection(){ const ST=[['rebar',b2('Rebar','حديد')],['formwork',b2
   h('div',{class:'row'},...ST.map(([k,t])=>h('button',{'data-fes':'st-'+k,style:FES.st===k?'background:#2a7;border-color:#2a7;color:#fff':'',text:t,onclick:()=>{ FES.st=k; flRender(); }})),
    h('input',{type:'date',style:'flex:1;width:auto',value:FES.d||fesToday(),'data-fes':'d',onchange:e=>{ FES.d=e.target.value; }})),
   h('button',{class:'big save','data-fes':'add',text:b2('Record stage','سجّل المرحلة'),onclick:fesAdd}),
+  fesOnlineRow(),
   h('div',{class:'row'},h('button',{'data-fes':'share',text:b2('Share CSV with the office','ابعت CSV للمكتب'),onclick:()=>fesShare().catch(()=>{})}),
-   h('button',{'data-fes':'clear',text:b2('Clear after sending','امسح بعد الإرسال'),onclick:()=>{ if(!FES.list.length||!confirm(b2('Clear the recorded stages from this phone? Share the CSV first.','تمسح التسجيلات من الموبايل ده؟ ابعت الـ CSV الأول.')))return; FES.list=[]; fesSave(); flRender(); }})),
-  h('div',{class:'small',text:b2('The office imports the file in T.O X: Element status, Import CSV. A later stage counts the earlier ones as done.','المكتب بيستورد الملف في T.O X: حالة العناصر، استيراد CSV. المرحلة الأعلى معناها اللي قبلها خلص.')}),
-  FES.list.slice(0,10).map(r=>h('div',{class:'rec'},r.date+' · '+r.building+' · '+r.element+' · '+(ST.find(x=>x[0]===r.stage)||[0,r.stage])[1]))); }
-SY.onDone=flRender; addEventListener('online',flRender); addEventListener('offline',flRender);
+   h('button',{'data-fes':'clear',text:b2('Clear after sending','امسح بعد الإرسال'),onclick:()=>{ const un=FES.list.filter(r=>!r.sent).length; if(!FES.list.length||!confirm(un?b2(un+' entries are not online yet. Clear them anyway? Share the CSV first.',un+' تسجيل لسه ما اتبعتش أونلاين. تمسحهم برضو؟ ابعت الـ CSV الأول.'):b2('Clear the recorded stages from this phone? They are saved online.','تمسح التسجيلات من الموبايل ده؟ هي محفوظة أونلاين.')))return; FES.list=[]; fesSave(); flRender(); }})),
+  h('div',{class:'small',text:b2('The office pulls online entries in T.O X: Element status, Pull site entries. Offline, share the CSV and the office imports it. A later stage counts the earlier ones as done.','المكتب بيسحب التسجيلات الأونلاين في T.O X: حالة العناصر، سحب تسجيلات الموقع. من غير نت، ابعت الـ CSV والمكتب يستورده. المرحلة الأعلى معناها اللي قبلها خلص.')}),
+  FES.list.slice(0,10).map(r=>h('div',{class:'rec','data-fes-sent':r.sent?'1':'0'},r.date+' · '+r.building+' · '+r.element+' · '+(ST.find(x=>x[0]===r.stage)||[0,r.stage])[1]+(r.sent?' ✓':'')))); }
+SY.onDone=flRender; addEventListener('online',()=>{ flRender(); fesPush(); }); setTimeout(()=>{ if(navigator.onLine!==false&&/^https?:$/.test(location.protocol))fesoLoad().then(()=>{ flRender(); fesPush(); },e=>{ FESO.known=true; FESO.err=fesoWhy(e); flRender(); }); },0); addEventListener('offline',flRender);
 document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 addEventListener('DOMContentLoaded',flRender); if(document.readyState!=='loading')flRender();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('field_sw.js',{scope:'./field.html'}).catch(()=>{});
