@@ -38,24 +38,22 @@ One table of every number in the RR model that was not read from a drawing, a su
 | 27 | Sub-surface clean-out size | 0.78 m radius (CAD symbol size) | Inferred (rev 35) | Small concrete clean-out boxes in the planting (photos 23–25, 36, 37) | Clean-out chamber detail |
 | 28 | Sub-surface pipes not drawn | 5 of 60 polylines skipped | Diameter or invert unknown (rev 35) | — | Drawing revision |
 
-## Published sources and photo checks (Dec 30, 2026)
+## Published sources for the monorail and the fence (Dec 31, 2026)
 
-No model number was changed in this round. These are the values found, so the next rev can use the sourced ones.
+The owner asked for these values from published sources only, not from the site photos. No number in the model is changed in this PR.
 
-| Item | Model now | Found | Source | Confidence |
+| Item | Model now | Published value | Source | Use in the model |
 |---|---|---|---|---|
-| Monorail guide beam width | one wide deck | 690 mm per track | [Innovia Monorail (Wikipedia)](https://en.wikipedia.org/wiki/Innovia_Monorail), [monorails.org Innovia 300](https://monorails.org/tMspages/TPInnovia300.html), IRJ April 2024 (Hill International PDF) | sourced |
-| Monorail precast span (typical line) | from OSM pier spacing | about 26–30.5 m (precast beams up to 28 m) | [ENR](https://enr.com/articles/54154-worlds-longest-monorail-takes-shape-in-egypt), [Zweig](https://zweiglist.com/paradigm-shifting-infrastructure-in-cairo/) | sourced (spans over the ring road look longer) |
-| Monorail train | 4 cars, 20 m/s | 4-car Innovia 300, up to 80 km/h, 70 trains | [railway-technology](https://www.railway-technology.com/projects/cairo-monorail/), [Railway Gazette](https://www.railwaygazette.com/70670.article) | sourced; model OK |
-| Monorail train length | not set | about 49 m for 4 cars (12.3 m a car, from the São Paulo 7-car train) | [monorails.org](https://monorails.org/tMspages/TPInnovia300.html) | derived |
-| Monorail deck height | deck top about road +7 m | deck top at least 12.4 m, soffit at least 10 m above pier base | Photo 20, sedan beside the pier as scale | photo estimate (lower bound): model looks too low |
-| Monorail deck depth over pier | 2.35 m | about 2.2 m | Photo 20 | photo estimate; model fits |
-| Monorail pier shaft | round, about 1.7 m across | at least 2.2 m wide, squared with chamfered corners | Photo 20 | photo estimate; shape differs |
-| Monorail pier cap | flared cone, 4.3 m across | hammerhead at least 4.35 m wide, about 2.2 m tall | Photo 20 | photo estimate; shape differs |
-| Outer hedge height | 3.0–3.5 m | about 2.7–3.3 m | Photo 54, two workers at the hedge foot (person taken as 1.70 m) | photo estimate |
-| Median barrier | 0.80 m | 0.81 m standard Jersey barrier; site wall looks near-vertical | [Jersey wall (Wikipedia)](https://en.wikipedia.org/wiki/Jersey_wall), photo 14 | general standard, not an Egyptian spec |
+| Monorail guide beam width | one 4.6 m deck (2.2 m soffit) | 690 mm per track | [Innovia Monorail (Wikipedia)](https://en.wikipedia.org/wiki/Innovia_Monorail), [monorails.org Innovia 300](https://monorails.org/tMspages/TPInnovia300.html), IRJ April 2024 (Hill International PDF) | Needs a layout of the two tracks on the pier head, which no source gives; deck kept |
+| Monorail precast span (typical line) | from the OSM pier positions | about 26–30.5 m, precast beams up to 28 m | [ENR](https://enr.com/articles/54154-worlds-longest-monorail-takes-shape-in-egypt), [Zweig](https://zweiglist.com/paradigm-shifting-infrastructure-in-cairo/) | Spans over the ring road are longer special spans; pier positions kept |
+| Train cars | one 12.25 m × 4.33 m box | 4-car Innovia 300 trains, 70 trains | [railway-technology](https://www.railway-technology.com/projects/cairo-monorail/), [Railway Gazette](https://www.railwaygazette.com/70670.article) | Next rev: 4 cars |
+| Train length and width | 12.25 m long, 4.33 m wide | about 12.3 m a car (49 m for 4), car width 3.142 m | [monorails.org Innovia 300](https://monorails.org/tMspages/TPInnovia300.html) (São Paulo 7-car train 86.0 m) | Next rev: 49 m × 3.14 m |
+| Train speed | 20 m/s (72 km/h) | up to 80 km/h | [railway-technology](https://www.railway-technology.com/projects/cairo-monorail/) | No change |
+| Median barrier | 0.80 m | 0.81 m standard concrete (Jersey) barrier | [Jersey wall (Wikipedia)](https://en.wikipedia.org/wiki/Jersey_wall) | No change; a general standard, not an Egyptian spec |
+| Outer hedge (fence) height | 3.0–3.5 m | none published | Searched English and Arabic | Owner value kept |
+| Monorail deck height, pier and cap shape | deck top about road +7 m, round piers, cone caps | none published | – | Kept; needs the NAT or contractor drawing |
 
-Not found anywhere: a published hedge or screen spec for the ring road, the hedge base stems, the IN08 loop hedge height, and the monorail beam depth. Full notes: `rr-dims/fence_monorail_sources.md` in the project files.
+The train change waits for the RR rev 38 PR, because both edit the same project file.
 
 ## Next numbers the photos could fix
 
