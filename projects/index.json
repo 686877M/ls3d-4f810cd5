@@ -4,7 +4,7 @@
       "name": "Garden Gate",
       "code": "GG",
       "file": "garden_gate.toxp",
-      "note": "16 buildings, structural BIM: concrete, rebar trimmed to the concrete with starter bars on their own switch and markers at column section changes, clashes, schedule, GIS; architecture and MEP (plumbing and HVAC as 3D pipes, electrical in 3D from the per-floor sheets) per building type, each on its own switch; rev 16: surroundings (ground, roads, 131k buildings on their own switch) and 12 Type A masses from the master plan (height assumed G+7); Type H power GF-5th from the real sheets E-200 to E-205",
+      "note": "16 buildings, structural BIM: concrete, rebar trimmed to the concrete with starter bars on their own switch and markers at column section changes, clashes, schedule, GIS; architecture and MEP (plumbing and HVAC as 3D pipes, electrical in 3D from the per-floor sheets) per building type, each on its own switch; rev 16: surroundings (ground, roads, 131k buildings on their own switch) and 12 Type A masses from the master plan (height assumed G+7); Type H power GF-5th from the real sheets E-200 to E-205; Type L power GF-5th from the same sheets",
       "rev": 16
     },
     {
@@ -32,8 +32,8 @@
   "store": true,
   "files": {
     "projects/garden_gate.toxp": {
-      "sha256": "819301c104a2f7e3fa708f8fea04ca41ef10824eadc37b199fd570a3ece74fde",
-      "size": 51910225
+      "sha256": "7485916e1c763623dc4b14cf2e5eed6fdb5a65e68cc2873ea5642d588b14e06c",
+      "size": 51910271
     },
     "projects/gg/GG_Type_H_ARC.glb.gz": {
       "sha256": "e17a240fe7869fa6be9d818a3e4ca0f1e32329e663f370ddce56b5c219b920af",
@@ -60,8 +60,8 @@
       "size": 443133
     },
     "projects/gg/GG_Type_L_ELP.glb.gz": {
-      "sha256": "4961e6ecb4b0d9d7020a7d3df9ff45937f5ff54a60cc54cf44292e7d31e89a54",
-      "size": 53887
+      "sha256": "a6392dba11f41e0c9c47724cd1f1eafc984f964cce5709e7eaef5f0a2caece0f",
+      "size": 131696
     },
     "projects/gg/GG_Type_L_HVAC.glb.gz": {
       "sha256": "55d0c18c0f6d44a57e7059dd6f4e62edec28c92db6c116993751edfbdb7cf84f",
