@@ -1,14 +1,17 @@
 rules_version = '2';
 // T.O X, Firebase project tox-6868, Cloud Storage bucket tox-6868.firebasestorage.app.
 // Paste the whole file in Firebase console > Storage > Rules, then Publish. It replaces the rules there.
-// The site only downloads project files from Storage (big models), it never uploads them.
-// So: anyone signed in with a verified Google account may read; nobody may write from the site.
-// Files are uploaded by the owner from the Firebase console, which ignores these rules.
+// Anyone signed in with a verified Google account may read. Only the admin may write, and only under projects/,
+// from the admin page's upload tab. The Firebase console ignores these rules.
 service firebase.storage {
   match /b/{bucket}/o {
     match /{allPaths=**} {
       allow read: if request.auth != null && request.auth.token.email_verified == true;
-      allow write: if false;
+    }
+    // Jan 2 2027: only the admin may upload project files, from the admin page (tab "رفع المشاريع").
+    match /projects/{p=**} {
+      allow write: if request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == 'saudmoto6868@gmail.com';
     }
   }
 }
