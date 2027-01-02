@@ -4,15 +4,15 @@
       "name": "Garden Gate",
       "code": "GG",
       "file": "garden_gate.toxp",
-      "note": "16 buildings, structural BIM: concrete, rebar trimmed to the concrete with starter bars on their own switch and markers at column section changes, clashes, schedule, GIS; architecture and MEP (plumbing and HVAC as 3D pipes, electrical in 3D from the per-floor sheets) per building type, each on its own switch; rev 16: surroundings (ground, roads, 131k buildings on their own switch) and 12 Type A masses from the master plan (height assumed G+7)",
+      "note": "16 buildings, structural BIM: concrete, rebar trimmed to the concrete with starter bars on their own switch and markers at column section changes, clashes, schedule, GIS; architecture and MEP (plumbing and HVAC as 3D pipes, electrical in 3D from the per-floor sheets) per building type, each on its own switch; rev 16: surroundings (ground, roads, 131k buildings on their own switch) and 12 Type A masses from the master plan (height assumed G+7); Type H power GF-5th from the real sheets E-200 to E-205",
       "rev": 16
     },
     {
       "name": "الدائري الإقليمي",
       "code": "RR",
-      "rev": 39,
+      "rev": 40,
       "file": "regional_ring_road.toxp",
-      "note": "Regional Ring Road 3D rev 39: monorail train as 4 cars (12 m each, 48.9 m). Rev 38: road-side strip 1 m ABOVE road level (owner, Dec 31): 1 m slope at 1:1 from the kerb, then the ~22 m raised flat with its planting and the hedge at the far end (about 25 m kerb to hedge). Planting layout on the strip is still estimated: no design sheet for it found yet. Rev 37: IN06 gaps read as sand, median barriers in their own colour. Rev 36: road-side strip re-shaped to the 2022 section sketch (3 m slope, 0.85 m, then 22 m) and the rev 33/34 sand, hedge, trees and bed layers now load. Rev 35: + sub-surface drainage switch (57 clean-outs, 55 pipes, 504 labels, off at start). Rev 34 (F681-3153, 2022-07-21): real CT-table trees (7m/5m, 2,145 kept, 80 removed on roads, no grid), IN08-only planted loop infields + 100mm white gravel/rip-rap, per-interchange m2 & density (APT COR 20/m2, HEM FUL 9/m2), 5+bus+service lane -1% crossfall (pavement TBD), 3-3.5m outer hedge marked from site photos.",
+      "note": "Regional Ring Road 3D rev 40: trees of the area (about 12,700, one per green Sentinel-2 pixel within 7 km of the CBD, off at start). Rev 39: monorail train as 4 cars (12 m each, 48.9 m). Rev 38: road-side strip 1 m ABOVE road level (owner, Dec 31): 1 m slope at 1:1 from the kerb, then the ~22 m raised flat with its planting and the hedge at the far end (about 25 m kerb to hedge). Planting layout on the strip is still estimated: no design sheet for it found yet. Rev 37: IN06 gaps read as sand, median barriers in their own colour. Rev 36: road-side strip re-shaped to the 2022 section sketch (3 m slope, 0.85 m, then 22 m) and the rev 33/34 sand, hedge, trees and bed layers now load. Rev 35: + sub-surface drainage switch (57 clean-outs, 55 pipes, 504 labels, off at start). Rev 34 (F681-3153, 2022-07-21): real CT-table trees (7m/5m, 2,145 kept, 80 removed on roads, no grid), IN08-only planted loop infields + 100mm white gravel/rip-rap, per-interchange m2 & density (APT COR 20/m2, HEM FUL 9/m2), 5+bus+service lane -1% crossfall (pavement TBD), 3-3.5m outer hedge marked from site photos.",
       "qa": "docs/rr_revision_34.md"
     },
     {
@@ -32,20 +32,16 @@
   "store": true,
   "files": {
     "projects/garden_gate.toxp": {
-      "sha256": "2dc2b7cab91e00cfa78468312e0f2f9f8ce3d660ba8bf59556a740ba9a2ff29e",
-      "size": 50656579
+      "sha256": "819301c104a2f7e3fa708f8fea04ca41ef10824eadc37b199fd570a3ece74fde",
+      "size": 51910225
     },
     "projects/gg/GG_Type_H_ARC.glb.gz": {
       "sha256": "e17a240fe7869fa6be9d818a3e4ca0f1e32329e663f370ddce56b5c219b920af",
       "size": 355312
     },
     "projects/gg/GG_Type_H_ELP.glb.gz": {
-      "sha256": "7b66f585b56eff7a4d753e778b0bbd2fb9a7ab5c6f5a44ddccefafc7c87619d1",
-      "size": 341896
-    },
-    "projects/gg/GG_Type_H_ELP_est.glb.gz": {
-      "sha256": "57cf76abc6213544d7855c3d296009220ddd3f4a7c95e8b4cca9c821e706566c",
-      "size": 76843
+      "sha256": "2d696468319cbfe8e3ed3b43a0bbe6f6ce30a4f0f8d8b4b2f5d9d71d039ce764",
+      "size": 429520
     },
     "projects/gg/GG_Type_H_HVAC.glb.gz": {
       "sha256": "00486c3082da1bbfaf5d122b30d68268ca813fb6450fee8518067fd597848639",
@@ -88,8 +84,8 @@
       "size": 302292
     },
     "projects/regional_ring_road.toxp": {
-      "sha256": "76199632c26ac1caced51320ce54e6ca1e377308fcd3f9f503f515144eb88302",
-      "size": 6923310
+      "sha256": "139899003b32d4ef275c23b558081808a6cea1f8c2b4c209a0ad3625c5e49905",
+      "size": 6923440
     },
     "projects/rr/bv2/bv2_index.json": {
       "sha256": "1c739d1711b76c97a912a188ba66d1647e5ea9deb19be89d533e0ae2a1704192",
@@ -3066,6 +3062,10 @@
     "projects/rr/bv2/tiles/bv2_t9_8.glb.gz": {
       "sha256": "1bf89065dd48c87d7e96986561d8299e247d523ef2cd7d1d2756d320725a2476",
       "size": 964
+    },
+    "projects/rr/rr_area_trees.glb.gz": {
+      "sha256": "dca3f4b370d4fd5aab5a2e6376ec3be4a55c31acbfae187a7a14910158a5c23d",
+      "size": 1628397
     },
     "projects/rr/rr_beds_aptcor_r33.glb.gz": {
       "sha256": "de13aa52d59c599abf7e22a98f0435f9be0a12ab3fd06a972a02a82d746acb57",
